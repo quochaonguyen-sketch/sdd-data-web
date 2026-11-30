@@ -116,6 +116,12 @@ def execute(settings, source, day, boundary, *, root=ROOT):
             else:
                 boundary.control.rpc('publish_wh_tracking', p_job=boundary.job, p_worker=boundary.worker,
                     p_station=settings.station_id, p_rows=rows, p_at=stamp.isoformat())
+                from .wh_terminal import reconcile_wh_terminal
+                try:
+                    stack.enter_context(RunLock(Path(root) / 'data' / 'wh-terminal-reconciliation.lock'))
+                    reconcile_wh_terminal(settings, boundary.control)
+                except Exception as error:
+                    logging.warning('WH snapshot published; terminal reconciliation will retry (%s).', type(error).__name__)
         elif source == 'linehaul':
             from .linehaul import prepare_linehaul
             rows, stamp = prepare_linehaul(settings, root=root)

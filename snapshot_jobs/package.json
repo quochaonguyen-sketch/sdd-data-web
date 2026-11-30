@@ -3,5 +3,11 @@
   "private": true,
   "devDependencies": {
     "wrangler": "4.166.0"
+  },
+  "dependencies": {
+    "@next/env": "16.4.6",
+    "@supabase/supabase-js": "2.107.0",
+    "typescript": "5.9.3",
+    "xlsx": "0.18.5"
   }
 }

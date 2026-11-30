@@ -11,7 +11,7 @@ import sys
 from tempfile import NamedTemporaryFile
 from time import monotonic
 
-from parcel_measurements import add_measurements, parcel_measurements
+from parcel_measurements import add_measurements
 
 
 VN = timezone(timedelta(hours=7))
@@ -47,6 +47,7 @@ def summarize(histories, cot, observed, parse_time):
     missing_history = 0
     for order_id, history in histories:
         latest = None
+        latest_points = {}
         has_hold = False
         for action in history:
             if action.get("pickup_result") != "pickup on_hold":
@@ -67,9 +68,15 @@ def summarize(histories, cot, observed, parse_time):
                 raise RuntimeError("SPX trả thông tin OH khác nhau cho cùng đơn và thời điểm.")
             if latest is None or latest[0] < held_at:
                 latest = held_at, event
+                latest_points.clear()
+            if latest[0] == held_at and (point_id := field(action, "pickup_point_id")):
+                latest_points[point_id] = field(action, "shop_name") or None
         missing_history += not has_hold
         if latest:
-            selected.append(latest[1])
+            order = latest[1]
+            if len(latest_points) == 1:
+                order["pickup_point_id"], order["shop_name"] = next(iter(latest_points.items()))
+            selected.append(order)
     selected.sort(key=lambda event: (event["onhold_at"], event["order_id"]))
     by_rider = defaultdict(Counter)
     for event in selected:
@@ -108,6 +115,12 @@ def read_report(worker_dir, cot, now):
         client.cache_dir = worker_dir / "data"
         client.deadline = monotonic() + 480
         rows = client.pending_orders(now)
+        point_names = {field(row, "pickup_point_id"): field(row, "pickup_point_name") for row in rows
+                       if field(row, "pickup_point_id") and field(row, "pickup_point_name")}
+        points_by_order = defaultdict(set)
+        for row in rows:
+            if point := field(row, "pickup_point_id"):
+                points_by_order[field(row, "pickup_order_id")].add(point)
         order_ids = {field(row, "pickup_order_id") for row in rows if is_pickup_hold(row)}
         if "" in order_ids:
             raise RuntimeError("Đơn OH thiếu mã Pickup.")
@@ -118,14 +131,19 @@ def read_report(worker_dir, cot, now):
             info = detail.get("pickup_info_list")
             if detail.get("shipment_id") != order_id or not isinstance(info, list):
                 raise RuntimeError("SPX trả lịch sử Pickup không hợp lệ.")
-            events = [event for item in info for event in (item.get("pickup_order_tracking") or [])]
+            fallback = points_by_order.get(order_id, set())
+            events = []
+            for item in info:
+                point = field(item, "pickup_point_id") or (next(iter(fallback)) if len(fallback) == 1 else "")
+                events.extend({**event, "pickup_point_id": point, "shop_name": point_names.get(point)}
+                              for event in (item.get("pickup_order_tracking") or []))
             return order_id, events
 
         with ThreadPoolExecutor(max_workers=min(6, settings.inventory_workers)) as pool:
             report = summarize(pool.map(history, sorted(order_ids)), cot, now, as_datetime)
         if order_ids and report["source_orders_missing_onhold_history"] == len(order_ids):
             raise RuntimeError("SPX có đơn OH nhưng chưa trả được thao tác OH trong lịch sử Pickup.")
-        add_measurements(client, report["orders"], now, max(1, min(6, settings.inventory_workers)))
+        add_measurements(client, report["orders"], now, max(1, min(6, settings.inventory_workers)), include_length=False)
         return report
     finally:
         client.close()
@@ -185,7 +203,7 @@ def main():
     mode.add_argument("--dry-run", action="store_true", help="Đọc SPX và in số liệu kiểm tra, không lưu báo cáo.")
     mode.add_argument("--archive-only", action="store_true", help="Xếp hàng lưu các file báo cáo đã có lên Cloudflare.")
     mode.add_argument("--measurements-only", type=date.fromisoformat, metavar="YYYY-MM-DD",
-                      help="Bổ sung số đo SPX cho đúng tập mã đơn đã chốt, theo thời điểm bắt đầu phiên.")
+                      help="Bổ sung Weight SPX cho đúng tập mã đơn đã chốt, theo thời điểm bắt đầu phiên.")
     args = parser.parse_args()
     if not args.archive_only and args.cot is None:
         parser.error("Cần --cot để đọc SPX.")
@@ -211,7 +229,7 @@ def main():
             settings = Settings.load(worker_dir)
             client = RealtimeClient(settings)
             try:
-                add_measurements(client, report["orders"], observed, max(1, min(6, settings.inventory_workers)))
+                add_measurements(client, report["orders"], observed, max(1, min(6, settings.inventory_workers)), include_length=False)
             finally:
                 client.close()
             save_report(path, report)

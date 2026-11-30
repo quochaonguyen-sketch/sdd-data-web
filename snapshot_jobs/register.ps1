@@ -1,4 +1,4 @@
-param([switch]$RunPickupDaily)
+param([switch]$RunPickupDaily, [switch]$RegisterDataSyncOnly)
 
 $ErrorActionPreference = 'Stop'
 $worker = Split-Path $PSScriptRoot -Parent
@@ -6,8 +6,6 @@ $python = (Resolve-Path -LiteralPath (Join-Path $worker '.venv\Scripts\python.ex
 $node = (Get-Command node.exe).Source
 $vietnam = [TimeZoneInfo]::FindSystemTimeZoneById('SE Asia Standard Time')
 $now = [TimeZoneInfo]::ConvertTime([DateTimeOffset]::Now, $vietnam)
-$null = Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules\wrangler\bin\wrangler.js')
-
 if ($RunPickupDaily) {
     $day = $now.Date.AddDays(-1).ToString('yyyy-MM-dd')
     $snapshot = Join-Path $worker "data\pickup-daily\$day.json"
@@ -40,6 +38,35 @@ function PythonAction([string]$file, [string]$arguments) {
     return New-ScheduledTaskAction -Execute $python -WorkingDirectory $worker `
         -Argument ('-X utf8 "{0}" {1}' -f $script, $arguments)
 }
+
+function SetDataSyncTask($name, $action, $trigger, $taskSettings) {
+    $existing = Get-ScheduledTask -TaskName $name -TaskPath '\' -ErrorAction SilentlyContinue
+    if ($existing.State -eq 'Running') { throw "Wait for the active task to finish: $name" }
+    if ($existing) {
+        Set-ScheduledTask -TaskName $name -TaskPath '\' -Action $action
+    } else {
+        Register-ScheduledTask -TaskName $name -Trigger $trigger -Action $action -Settings $taskSettings
+    }
+}
+
+function NodeAction([string]$file) {
+    return New-ScheduledTaskAction -Execute $node -WorkingDirectory $worker `
+        -Argument ('"{0}"' -f (Join-Path $PSScriptRoot $file))
+}
+
+SetDataSyncTask 'SDD LOST - 06h' (NodeAction 'sync-lost.cjs') (DailyTrigger 6 0) $settings
+SetDataSyncTask 'SDD On-Hold Archive' (NodeAction 'sync-onhold-archive.mts') (DailyTrigger 0 15) $settings
+
+$terminalAction = New-ScheduledTaskAction -Execute $python -WorkingDirectory $worker `
+    -Argument '-X utf8 -m sdd_data.wh_terminal'
+$terminalTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(5) `
+    -RepetitionInterval (New-TimeSpan -Minutes 5)
+$terminalSettings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable `
+    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 4)
+SetDataSyncTask 'SDD WH Terminal Reconciliation' $terminalAction $terminalTrigger $terminalSettings
+
+if ($RegisterDataSyncOnly) { return }
+$null = Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules\wrangler\bin\wrangler.js')
 
 foreach ($slot in @(@{Cot='COT1'; Hour=13}, @{Cot='COT2'; Hour=17})) {
     Register-ScheduledTask -TaskName ("SDD Pickup On Hold " + $slot.Cot) -Trigger (DailyTrigger $slot.Hour 0) `
