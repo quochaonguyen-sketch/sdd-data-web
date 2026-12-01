@@ -168,6 +168,9 @@ def prepare_onhold_observations(settings, day, *, overnight=False, through_day=N
             })
             if overnight:
                 events[-1]['delivering_at'] = as_datetime(row['delivering_time']).isoformat()
+            elif cell['hour'] >= 0:
+                held = as_datetime(row.get('on_hold_time') or row.get('onhold_time'))
+                events[-1]['onhold_at'] = held.isoformat()
         logging.info('OH cumulative scan: input=%s eligible=%s excluded=%s', len(rows), len(events), len(rows)-len(events))
         return events, {'input':len(rows), 'excluded':len(rows)-len(events), 'scan_started_at':started}
     finally:

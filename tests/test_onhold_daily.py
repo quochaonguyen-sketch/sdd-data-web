@@ -59,6 +59,7 @@ class OHTests(unittest.TestCase):
             events,_=prepare_onhold_observations(SimpleNamespace(station_id='4232'),today,overnight=True)
         self.assertEqual([e['order_code'] for e in events],['NIGHT','OLD'])
         self.assertEqual(events[0]['status'],1)
+        self.assertTrue(all('onhold_at' not in event for event in events))
         self.assertEqual(datetime.fromisoformat(events[1]['delivering_at']).date(), today.fromordinal(today.toordinal()-1))
         self.assertEqual(datetime.fromisoformat(events[0]['delivering_at']).date(),today)
 
@@ -141,7 +142,7 @@ class OHTests(unittest.TestCase):
     def test_publisher_payload_has_stable_day_digest_dimensions_and_english_reason(self):
         today=datetime.now(TZ).date()
         stamp=int(datetime.combine(today,datetime.min.time(),TZ).timestamp())+3600
-        source=order('PRIVATE-ORDER-ABC',delivering_time=stamp,on_hold_time=stamp,driver_id=123,driver_name='Test Rider')
+        source=order('PRIVATE-ORDER-ABC',delivering_time=stamp,on_hold_time=stamp+1234,driver_id=123,driver_name='Test Rider')
         settings=SimpleNamespace(station_id='4232')
         with patch('sdd_data.onhold_daily.load_coverage',return_value={}),patch('sdd_data.onhold_daily.OnholdClient') as client:
             client.return_value.fetch.return_value=[source]
@@ -153,6 +154,7 @@ class OHTests(unittest.TestCase):
         self.assertNotIn('shipment_id',str(events))
         self.assertEqual(events[0]['reason_label'],'Recipient unavailable for parcel')
         self.assertEqual(events[0]['rider_code'],'123')
+        self.assertEqual(datetime.fromisoformat(events[0]['onhold_at']), datetime.fromtimestamp(stamp+1234,TZ))
         self.assertEqual(stats['input'],1)
 
 if __name__=='__main__':unittest.main()
