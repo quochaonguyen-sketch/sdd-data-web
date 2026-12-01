@@ -143,7 +143,6 @@ def read_report(worker_dir, cot, now):
             report = summarize(pool.map(history, sorted(order_ids)), cot, now, as_datetime)
         if order_ids and report["source_orders_missing_onhold_history"] == len(order_ids):
             raise RuntimeError("SPX có đơn OH nhưng chưa trả được thao tác OH trong lịch sử Pickup.")
-        add_measurements(client, report["orders"], now, max(1, min(6, settings.inventory_workers)), include_length=False)
         return report
     finally:
         client.close()

@@ -78,12 +78,10 @@ $archive = New-ScheduledTaskAction -Execute (Join-Path $PSHOME 'powershell.exe')
 Register-ScheduledTask -TaskName 'SDD Pickup Daily Cloudflare Archive' -Trigger (DailyTrigger 0 15) `
     -Action $archive -Settings $settings -Force
 
-Register-ScheduledTask -TaskName 'SDD Delivery Backlog Measurements' -Trigger (DailyTrigger 17 45) `
-    -Action (PythonAction 'delivery-backlog-measurements.py' '--only history') -Settings $settings -Force
-
-$liveStart = $now.Date.AddMinutes((1 + [Math]::Floor($now.TimeOfDay.TotalMinutes / 10)) * 10)
-$liveUtc = [TimeZoneInfo]::ConvertTimeToUtc($liveStart, $vietnam)
-$live = New-ScheduledTaskTrigger -Once -At $liveUtc.ToLocalTime() -RepetitionInterval (New-TimeSpan -Minutes 10)
-$live.StartBoundary = $liveUtc.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'")
-Register-ScheduledTask -TaskName 'SDD Delivery Live Measurements' -Trigger $live `
-    -Action (PythonAction 'delivery-backlog-measurements.py' '--only live --scheduled-live') -Settings $settings -Force
+foreach ($name in @('SDD Delivery Backlog Measurements', 'SDD Delivery Live Measurements')) {
+    $task = Get-ScheduledTask -TaskName $name -TaskPath '\' -ErrorAction SilentlyContinue
+    if ($task -and $task.State -ne 'Disabled') {
+        if ($task.State -eq 'Running') { Stop-ScheduledTask -InputObject $task }
+        Disable-ScheduledTask -InputObject $task | Out-Null
+    }
+}

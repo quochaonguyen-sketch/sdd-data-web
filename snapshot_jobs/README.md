@@ -11,8 +11,6 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File snapshot_jobs/register.p
 | --- | --- |
 | 00:15 | Báo cáo mã đơn Pickup của ngày trước. File local ở `data/pickup-daily/` và bản lưu web ở Cloudflare D1 `sdd-pickup-daily`. |
 | 13:00 và 17:00 | Pickup On Hold COT1 và COT2. File local ở `data/pickup-onhold/`. Outbox chuyển các bản đã chốt sang D1 `sdd-backlog-history`. |
-| 17:45 | Cân nặng Delivery từ hai bản chốt 13:30 và 17:30, lưu ở D1 `sdd-backlog-history`. |
-| Mỗi 10 phút, 06:00–22:59 | Bổ sung cân nặng đơn tồn Delivery hiện tại từ API danh sách SPX. |
 | 06:00 | Đồng bộ tab LOST và bổ sung kết quả tra SPX. |
 | 00:15 | Sao lưu On-Hold và lịch sử vận hành vào Supabase lưu trữ. |
 | Mỗi 5 phút | Đối soát trạng thái cuối của các đơn WH chưa kết thúc. |
