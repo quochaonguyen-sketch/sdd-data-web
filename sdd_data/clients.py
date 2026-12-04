@@ -290,6 +290,9 @@ class SpxClient:
         finish = int((datetime.combine(day + timedelta(days=1), time(), TZ)).timestamp()) - 1
         if day == datetime.now(TZ).date():
             finish = min(finish, int(datetime.now(TZ).timestamp()) - 2)
+        if kind == "pickup" and getattr(self, "checkpoint_root", None):
+            from .volume_checkpoint import fetch_resumable
+            return fetch_resumable(self, report_date, start, finish)
         windows = []
         while start <= finish:
             end = min(start + 3599, finish)
@@ -390,6 +393,9 @@ class WebsiteStore:
         areas = (*self.settings.areas, UNRESOLVED_AREA) if kind == "pickup" else self.settings.areas
         if len(ids) != len(rows) or any(row["report_date"] != day or row["area"] not in areas or row["total_orders"] <= 0 for row in rows):
             raise ValueError("Snapshot có ID trùng hoặc dòng ngoài phạm vi ngày/KV.")
+        if kind == "pickup" and getattr(self, "checkpoint_root", None):
+            from .volume_checkpoint import publish_resumable
+            return publish_resumable(self, day, rows)
         table = JOBS[kind]
         stale = self.existing_ids(table, day) - ids
         size = self.settings.batch_size

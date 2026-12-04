@@ -145,6 +145,8 @@ def run(settings: Settings, kind: str, day: str, *, dry_run=False, mapping_csv=N
                 seller_wards = f_sel.result()
     fixture = json.loads(Path(orders_json).read_text(encoding="utf-8-sig")) if orders_json else None
     client = SpxClient(settings) if not orders_json and volume_jobs else None
+    if client is not None and not dry_run:
+        client.checkpoint_root = root / "data" / "volume-progress"
     volume_orders = {}
 
     def _execute_job(job):
@@ -207,10 +209,14 @@ def run(settings: Settings, kind: str, day: str, *, dry_run=False, mapping_csv=N
                     raise RuntimeError("Không có dòng phù hợp. Giữ nguyên dữ liệu web; không tự xoá ngày rỗng.")
                 store = WebsiteStore(settings)
                 try:
+                    if job == "pickup":
+                        store.checkpoint_root = root / "data" / "volume-progress"
                     result["sync"] = store.commit_snapshot(job, day, rows)
                     if job == "pickup":
                         from .pickup_points import publish_daily
                         result["shop_volume"] = publish_daily(settings, day, orders)
+                        from .volume_checkpoint import clear_completed
+                        clear_completed(client, store, day)
                 finally:
                     store.close()
                 result["status"] = "synced"
@@ -221,6 +227,7 @@ def run(settings: Settings, kind: str, day: str, *, dry_run=False, mapping_csv=N
             return result
 
     all_results, errors = [], []
+    error_causes = []
     try:
         # Nếu có cả volume jobs và performance, chạy volume trước để lấy thông tin đơn hàng phân loại COT
         v_jobs = [j for j in jobs if j in JOBS]
@@ -236,6 +243,7 @@ def run(settings: Settings, kind: str, day: str, *, dry_run=False, mapping_csv=N
                     except Exception as exc:
                         log.error("%s thất bại: %s", j, exc)
                         errors.append(f"{j}: {exc}")
+                        error_causes.append(exc)
         elif len(v_jobs) == 1:
             j = v_jobs[0]
             try:
@@ -243,6 +251,7 @@ def run(settings: Settings, kind: str, day: str, *, dry_run=False, mapping_csv=N
             except Exception as exc:
                 log.error("%s thất bại: %s", j, exc)
                 errors.append(f"{j}: {exc}")
+                error_causes.append(exc)
 
         if has_perf:
             try:
@@ -250,6 +259,7 @@ def run(settings: Settings, kind: str, day: str, *, dry_run=False, mapping_csv=N
             except Exception as exc:
                 log.error("performance thất bại: %s", exc)
                 errors.append(f"performance: {exc}")
+                error_causes.append(exc)
 
         for j in jobs:
             if j in job_results:
@@ -259,5 +269,5 @@ def run(settings: Settings, kind: str, day: str, *, dry_run=False, mapping_csv=N
             client.close()
 
     if errors:
-        raise RuntimeError(" | ".join(errors))
+        raise RuntimeError(" | ".join(errors)) from error_causes[0]
     return all_results

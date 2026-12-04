@@ -19,7 +19,7 @@ from .source_control import Control, SOURCES
 from .session_control import SessionControl
 
 log = logging.getLogger(__name__)
-WORKER_VERSION = "1.6-pick13-lh-unseal-wh1-r1"
+WORKER_VERSION = "1.6-pick13-lh-unseal-wh1-r2"
 
 
 @dataclass

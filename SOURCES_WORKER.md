@@ -1,5 +1,17 @@
 # Worker nguồn dữ liệu
 
+## Sản lượng Pickup: chia lô và chạy tiếp
+
+Bản `1.6-pick13-lh-unseal-wh1-r2` lưu tiến độ ở `data/volume-progress/` trên máy chạy worker:
+
+- Lấy SPX theo các khoảng thời gian nhỏ, tự chia tiếp khi một khoảng vượt một trang. Mỗi lô hợp lệ được lưu ngay bằng SQLite; tối đa 4 yêu cầu đồng thời.
+- Lỗi hoặc dừng giữa chừng vẫn giữ các lô đã hoàn tất. Lần chạy lại cùng ngày và station chỉ đọc các lô còn thiếu. Với ngày hiện tại, phần thời gian mới được nối thêm.
+- Ghi bảng sản lượng tối đa 200 dòng mỗi lô, lưu vị trí ghi sau mỗi lần được máy chủ xác nhận. Nếu mất phản hồi, gửi lại cùng khóa `summary_id` nên không cộng trùng sản lượng.
+- Chỉ xóa các dòng cũ sau khi toàn bộ lô mới đã ghi thành công. Checkpoint được xóa khi cả sản lượng tổng hợp và sản lượng theo shop đã hoàn tất; lượt đồng bộ kế tiếp sẽ lấy dữ liệu mới.
+- Nhật ký `logs/source-<job UUID>.log` ghi số lô đã lưu, tổng số lô và số dòng đã ghi. Lỗi lấy dữ liệu tạm thời được cơ chế retry hiện có thử lại; sau lỗi ở bước ghi, bấm **Chạy ngay** cho cùng ngày để tiếp tục.
+
+Đồng bộ thư mục `sdd_data/` đã sửa sang máy chủ (gồm file mới `volume_checkpoint.py`), giữ nguyên `.env`, cookies và thư mục `data/` trên máy chủ. Để các tác vụ đang ghi hoàn tất, dùng `stop_worker.cmd` rồi bật lại `run_worker.cmd`. Không chép `data/` từ máy khác đè lên checkpoint đang có.
+
 ## Khung giờ và số luồng
 
 Lịch theo chu kỳ có giờ **Bắt đầu/Kết thúc** riêng từng nguồn trên web, theo giờ Việt Nam. Bắt đầu được tính vào khung; kết thúc không nhận lượt mới. Khung qua đêm được hỗ trợ; hai giờ bằng nhau là cả ngày. Tác vụ đang chạy được hoàn tất, tác vụ tự động còn xếp hàng khi hết khung bị hủy và chờ khung sau. Chạy một lần luôn có thể chạy ngoài khung. Lịch giờ cố định mỗi ngày dùng trực tiếp giờ đã chọn, không áp dụng khung của chế độ chu kỳ.
