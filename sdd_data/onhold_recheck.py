@@ -1,0 +1,64 @@
+"""Read-only recheck of stored OH orders; source payloads remain in RAM."""
+import json
+import sys
+from urllib.parse import urlparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from .config import Settings
+from .onhold_daily import first, current_station_matches, load_station_riders, OnholdClient, select_onhold_rider
+from .transform import as_datetime, TZ
+
+
+def recheck(settings, orders):
+    roster = load_station_riders(settings)
+    def check(batch):
+        client = OnholdClient(settings)
+        try:
+            codes = [o['order_code'] for o in batch]
+            body = client.post({'count': 24, 'page_no': 1, 'search_id_list': codes})
+            if int(body['total']) != len(batch) or len(body['list']) != len(batch):
+                raise RuntimeError('Incomplete OH lookup; no changes made.')
+            matched = {}
+            for row in body['list']:
+                found = {first(row, 'shipment_id'), first(row, 'sls_tracking_number')} & set(codes)
+                if len(found) != 1 or next(iter(found)) in matched:
+                    raise RuntimeError('Ambiguous OH lookup; no changes made.')
+                matched[next(iter(found))] = row
+            results = []
+            for order in batch:
+                row = matched[order['order_code']]
+                other = not current_station_matches(row, settings.station_id, '52-HCM SDD-01 Hub')
+                received = as_datetime(row.get('current_station_received_time'))
+                captured = datetime.fromisoformat(order['created_at'].replace('Z', '+00:00'))
+                # A later transfer cannot establish station membership at capture time.
+                proven = other and bool(received and received <= captured)
+                event_code = None
+                if proven and order.get('onhold_at'):
+                    sid = first(row, 'shipment_id', 'sls_tracking_number')
+                    held = datetime.fromisoformat(order['onhold_at'].replace('Z', '+00:00')).timestamp()
+                    event = select_onhold_rider(client.recipient_onhold(sid), {'on_hold_time': held})
+                    event_code = event['driver_id']
+                results.append({'order_key': order['order_key'], 'outside_roster': order['rider_code'] not in roster,
+                                'other_station_now': other, 'other_station_at_capture': proven,
+                                'unverified_event': proven and event_code is None,
+                                'remove': proven and event_code is not None and event_code not in roster})
+            return results
+        finally:
+            client.close()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = [r for batch in pool.map(check, [orders[i:i+24] for i in range(0,len(orders),24)]) for r in batch]
+    return {'day': str(datetime.now(TZ).date()), 'project': urlparse(settings.supabase_url).hostname.split('.')[0],
+            'station': str(settings.station_id), 'checked': len(results),
+            'outside_roster': sum(r['outside_roster'] for r in results),
+            'other_station_now': sum(r['other_station_now'] for r in results),
+            'uncertain_non_sdd': sum(r['outside_roster'] and r['other_station_now'] and not r['other_station_at_capture'] for r in results),
+            'unverified_events': sum(r['unverified_event'] for r in results),
+            'remove_keys': [r['order_key'] for r in results if r['remove']]}
+
+
+if __name__ == '__main__':
+    try:
+        print(json.dumps(recheck(Settings.load(), json.load(sys.stdin))))
+    except Exception:
+        print('OH recheck failed; retained existing data. Check SPX session/connection.', file=sys.stderr)
+        sys.exit(1)

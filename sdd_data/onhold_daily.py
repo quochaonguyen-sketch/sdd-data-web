@@ -19,8 +19,8 @@ def first(row, *keys):
 
 
 def current_station_matches(row, station, home):
-    return (str(row.get('current_station_id') or '') == str(station)
-            or first(row, 'current_station_name', 'station_name', 'current_station') == home)
+    station_id = first(row, 'current_station_id')
+    return station_id == str(station) if station_id else first(row, 'current_station_name', 'station_name', 'current_station') == home
 
 
 class OnholdRosterStore(WebsiteStore):

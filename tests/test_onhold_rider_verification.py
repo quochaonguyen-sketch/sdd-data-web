@@ -71,11 +71,11 @@ class VerificationFlowTests(unittest.TestCase):
         client.recipient_onhold.assert_not_called()
         roster.assert_not_called()
 
-    def test_station_name_legacy_behavior_unchanged(self):
-        (_, stats), client, roster = self.run_scan([order(current_station_name='52-HCM SDD-01 Hub')], [])
+    def test_station_id_takes_priority_over_conflicting_name(self):
+        (_, stats), client, roster = self.run_scan([order(current_station_name='52-HCM SDD-01 Hub')], [event()])
         self.assertEqual(stats['excluded'], 0)
-        client.recipient_onhold.assert_not_called()
-        roster.assert_not_called()
+        client.recipient_onhold.assert_called_once()
+        roster.assert_called_once()
 
     def test_external_member_uses_event_driver_instead_of_current_assignment(self):
         (events, stats), client, roster = self.run_scan([order()], [event()])
