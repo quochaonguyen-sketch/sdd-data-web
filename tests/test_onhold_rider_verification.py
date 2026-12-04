@@ -95,11 +95,17 @@ class VerificationFlowTests(unittest.TestCase):
         self.assertEqual(events[0]['rider_code'], '101')
         self.assertEqual(events[0]['rider_name'], 'Chưa rõ rider')
 
-    def test_old_station_date_filter_still_applies_without_requests(self):
-        (events, _), client, roster = self.run_scan([order(current_station_received_time=STAMP+100)], [event()])
-        self.assertEqual(events, [])
-        client.recipient_onhold.assert_not_called()
-        roster.assert_not_called()
+    def test_receive_time_never_excludes_external_station_before_rider_verification(self):
+        for received in (None, STAMP-86400, STAMP+100):
+            with self.subTest(received=received):
+                (events, _), client, roster = self.run_scan([order(current_station_received_time=received)], [event()])
+                self.assertEqual(events[0]['rider_code'], '101')
+                client.recipient_onhold.assert_called_once()
+                roster.assert_called_once()
+
+    def test_external_missing_hold_time_is_unverified_error_not_silent_exclusion(self):
+        with self.assertRaisesRegex(RuntimeError, 'missing On_Hold event'):
+            self.run_scan([order(on_hold_time=None)], [event()])
 
     def test_scan_cache_deduplicates_shipment_and_concurrency_is_bounded(self):
         client = Mock()

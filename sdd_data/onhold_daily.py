@@ -23,15 +23,6 @@ def current_station_matches(row, station, home):
             or first(row, 'current_station_name', 'station_name', 'current_station') == home)
 
 
-def station_matches(row, station, home, day):
-    # Same rule as legacy launcher, but compare to requested report day for backfills.
-    if current_station_matches(row, station, home):
-        return True
-    received = as_datetime(row.get('current_station_received_time'))
-    held = as_datetime(row.get('on_hold_time') or row.get('onhold_time'))
-    return bool(received and held and received.date() == day and received > held)
-
-
 class OnholdRosterStore(WebsiteStore):
     tables = ('riders',)
 
@@ -99,9 +90,10 @@ def verify_external_riders(client, rows, settings, day):
     candidates = {}
     for row in rows:
         delivered = as_datetime(row.get('delivering_time'))
+        # Receive timestamps do not prove station ownership. Every external order
+        # in the OH day/status scope needs the event rider checked against roster.
         if (int(row.get('order_status') or 0) in (1, 5) and delivered and delivered.date() == day
-                and not current_station_matches(row, settings.station_id, '52-HCM SDD-01 Hub')
-                and station_matches(row, settings.station_id, '52-HCM SDD-01 Hub', day)):
+                and not current_station_matches(row, settings.station_id, '52-HCM SDD-01 Hub')):
             sid = first(row, 'shipment_id', 'sls_tracking_number').upper()
             if not sid:
                 raise RuntimeError('OH verification: missing shipment ID.')
@@ -215,7 +207,7 @@ def aggregate(rows, mapping, day, station, home, *, include_previous=False, veri
         status = int(row.get('order_status') or 0)
         delivered = as_datetime(row.get('delivering_time'))
         valid_day = delivered and (delivered.date() <= day if include_previous else delivered.date() == day)
-        if status not in (1, 5) or not valid_day or not station_matches(row, station, home, day):
+        if status not in (1, 5) or not valid_day:
             stats['excluded'] += 1
             continue
         if not current_station_matches(row, station, home):

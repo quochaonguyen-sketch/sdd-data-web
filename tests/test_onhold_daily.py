@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime, date, timedelta
 from types import SimpleNamespace
 from unittest.mock import patch, Mock
-from sdd_data.onhold_daily import aggregate, OnholdClient, station_matches, prepare_onhold_observations
+from sdd_data.onhold_daily import aggregate, OnholdClient, current_station_matches, prepare_onhold_observations
 from sdd_data.transform import TZ
 
 DAY = date(2026, 10, 25)
@@ -87,16 +87,15 @@ class OHTests(unittest.TestCase):
     def test_scope_status_date_station_and_unknown_are_explicit(self):
         rows=[order('A'),order('B',order_status=2),order('C',delivering_time=epoch(8,24)),
               order('D',current_station_id=1),order('E',on_hold_time=epoch(10,24))]
-        pivot,stats=aggregate(rows,{},DAY,4232,'Home')
+        pivot,stats=aggregate(rows,{},DAY,4232,'Home',verified_riders={})
         self.assertEqual(stats['included'],2)
         self.assertEqual(stats['excluded'],3)
         self.assertEqual(stats['unmapped'],2)
         self.assertEqual({c['hour'] for c in pivot},{10,-1})
 
-    def test_legacy_cross_station_rule_compares_report_day(self):
+    def test_external_station_is_not_current_station_even_when_received_after_oh(self):
         row=order(current_station_id=1,current_station_received_time=epoch(11))
-        self.assertTrue(station_matches(row,4232,'Home',DAY))
-        self.assertFalse(station_matches(row,4232,'Home',date(2026,10,24)))
+        self.assertFalse(current_station_matches(row,4232,'Home'))
 
     def test_fetch_rejects_duplicates_and_incomplete_pages(self):
         client=object.__new__(OnholdClient);client.settings=SimpleNamespace(workers=2,station_id='4232')
