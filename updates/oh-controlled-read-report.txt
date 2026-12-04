@@ -1,0 +1,76 @@
+Controlled OH read and external-station scope correction
+Date: 2026-12-04
+Repository: C:/code/sdd-web-data
+Branch: fix/oh-cross-station-rider
+Preceding implementation commit: 87119ff
+
+Read-only evidence
+Ran .venv/Scripts/python.exe -X utf8 updates/controlled_read_oh.py with existing
+Settings and authenticated OnholdClient, with all logging suppressed and only
+derived checks printed. No cookie/token/raw recipient payload was printed or
+saved. The probe performs one recipient_info GET for the user-supplied sample,
+one exact-shipment tracking_list/search POST with count=1, and read-only paged
+roster GETs. There were no application retries observed or extra shipment scans.
+No snapshot preparation/publication function was called.
+
+Observed output before the code correction:
+  recipient_read: success
+  event_count: 1
+  sequence_numeric: true
+  roster_read: success
+  events_with_roster_driver: 1
+  source_total: 1
+  source_exact_match: true
+  source_has_delivery_time: true
+  source_in_oh_status_scope: true
+  current_station: true
+  legacy_station_rule_accepts: true
+  exact_ctime_selection: success
+  selected_driver_in_roster: true
+  matching_ctime_events: 1
+
+Interpretation and boundaries
+The sample is available; the actual recipient On_Hold event's ctime exactly
+matches the actual tracking-list on_hold_time through the existing parser.
+select_onhold_rider succeeds and its driver_id is in the configured hub roster.
+Sequence is present/numeric, but one event cannot establish sequence ordering
+semantics or confirm the highest-sequence tie breaker on real multi-event data.
+The sample is currently at this station; this read does not demonstrate the
+external-station branch in live data. Both boundaries remain explicit instead
+of inferring evidence from this sample. No extra customer samples were queried.
+
+Scope defect found and fixed
+In commit 87119ff, verify_external_riders required station_matches before any
+recipient lookup, and aggregate also required that legacy predicate. For external
+orders it required received.date()==report_day and received>on_hold_time.
+Consequently an otherwise eligible OH order belonging to a roster rider could
+be discarded before driver verification if received time was absent, on a prior
+day or before OH. Receive time does not establish rider's station membership.
+Removed that legacy receive-time gate in both candidate selection and aggregate;
+all external orders in the existing delivery-day/status OH scope now require
+event-rider verification. Current-station and overnight behavior is unchanged.
+Missing on_hold_time on an external candidate now fails verification explicitly
+instead of silently discarding the order. Existing date, statuses and source
+on_hold_times scope remain unchanged.
+
+Verification after correction
+  .venv/Scripts/python.exe -X utf8 -m unittest discover -s tests -p 'test_onhold*.py'
+  Result: 35 tests passed.
+Added regression assertions for missing receive time, prior-day receive time,
+received-before-OH and missing on_hold_time. Existing current-station, member,
+nonmember, multiple events, API errors, publication safety and overnight tests
+pass. git diff --check passes. Unrelated suite was not rerun because this change
+is contained in OH and all callers of the removed helper were checked.
+
+Data implications
+Existing cumulative records accepted under old logic remain; this correction
+does not delete/recompute old events or backfill historical days. A later scan
+may add newly eligible orders for the current day, whereas previously incorrect
+records already accumulated need separately reviewed historical repair.
+Roster uses current registered hub profiles, including inactive entries, within
+the configured KV scope. It has no historical station-assignment ledger: a rider
+deleted or transferred since the event may be absent or misrepresent membership
+at the event time. This work cannot reconstruct historical membership.
+
+No production DB writes, deployment, worker restart, merge, push or PR.
+Review changes with git show HEAD after the follow-up commit.
