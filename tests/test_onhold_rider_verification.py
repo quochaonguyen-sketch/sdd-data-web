@@ -238,6 +238,14 @@ class RecipientApiTests(unittest.TestCase):
                 client.recipient_onhold('SYNTHETIC')
             self.assertNotIn('sensitive-data', str(raised.exception))
 
+    @patch('sdd_data.onhold_daily.wait_before_retry')
+    def test_authenticated_403_is_rate_limit_not_invalid_login(self, wait):
+        client = self.client()
+        client.session().get.side_effect = [self.response({'is_login':True,'retcode':90309999},403),
+            self.response({'retcode':0,'data':{'recipient':{'On_Hold':[]}}})]
+        self.assertEqual(client.recipient_onhold('SYNTHETIC'),[])
+        wait.assert_called_once()
+
 
 if __name__ == '__main__':
     unittest.main()

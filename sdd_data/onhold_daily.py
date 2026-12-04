@@ -6,6 +6,7 @@ import logging
 import hashlib
 from .clients import SpxClient, WebsiteStore, AuthenticationError, load_coverage
 from .retry import RETRYABLE_HTTP, wait_before_retry
+from .auth import is_rate_limited
 from .transform import TZ, as_datetime, match_zone, operating_area
 
 REASONS = {'169': 'Recipient unavailable for parcel', '170': 'Recipient reschedule', '172': 'Recipient reject',
@@ -127,6 +128,11 @@ class OnholdClient(SpxClient):
                     raise RuntimeError('OH recipient_info: connection failed; keeping previous report.') from None
                 wait_before_retry(attempt)
                 continue
+            if is_rate_limited(response):
+                if attempt < 2:
+                    wait_before_retry(attempt, response)
+                    continue
+                raise RuntimeError('OH recipient_info: rate limited (90309999); keeping previous report.')
             if response.status_code in (401, 403) or 300 <= response.status_code < 400:
                 raise AuthenticationError('OH recipient_info: invalid SPX session.')
             if response.status_code in RETRYABLE_HTTP and attempt < 2:

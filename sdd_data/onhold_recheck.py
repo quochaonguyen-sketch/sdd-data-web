@@ -4,6 +4,7 @@ import sys
 from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+import time
 from .config import Settings
 from .onhold_daily import first, current_station_matches, load_station_riders, OnholdClient, select_onhold_rider
 from .transform import as_datetime, TZ
@@ -37,6 +38,7 @@ def recheck(settings, orders):
                     sid = first(row, 'shipment_id', 'sls_tracking_number')
                     held = datetime.fromisoformat(order['onhold_at'].replace('Z', '+00:00')).timestamp()
                     history = client.recipient_onhold(sid)
+                    time.sleep(0.35)
                     try:
                         event = select_onhold_rider(history, {'on_hold_time': held})
                         event_code = event['driver_id']
@@ -50,7 +52,7 @@ def recheck(settings, orders):
             return results
         finally:
             client.close()
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=1) as pool:
         results = [r for batch in pool.map(check, [orders[i:i+24] for i in range(0,len(orders),24)]) for r in batch]
     return {'day': str(datetime.now(TZ).date()), 'project': urlparse(settings.supabase_url).hostname.split('.')[0],
             'station': str(settings.station_id), 'checked': len(results),
