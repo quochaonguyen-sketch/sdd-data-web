@@ -36,8 +36,13 @@ def recheck(settings, orders):
                 if proven and order.get('onhold_at'):
                     sid = first(row, 'shipment_id', 'sls_tracking_number')
                     held = datetime.fromisoformat(order['onhold_at'].replace('Z', '+00:00')).timestamp()
-                    event = select_onhold_rider(client.recipient_onhold(sid), {'on_hold_time': held})
-                    event_code = event['driver_id']
+                    history = client.recipient_onhold(sid)
+                    try:
+                        event = select_onhold_rider(history, {'on_hold_time': held})
+                        event_code = event['driver_id']
+                    except RuntimeError:
+                        # Missing/ambiguous historical events cannot justify deleting a saved observation.
+                        pass
                 results.append({'order_key': order['order_key'], 'outside_roster': order['rider_code'] not in roster,
                                 'other_station_now': other, 'other_station_at_capture': proven,
                                 'unverified_event': proven and event_code is None,
@@ -59,6 +64,8 @@ def recheck(settings, orders):
 if __name__ == '__main__':
     try:
         print(json.dumps(recheck(Settings.load(), json.load(sys.stdin))))
-    except Exception:
+    except Exception as error:
+        if isinstance(error, RuntimeError) and str(error).startswith('OH '):
+            print(str(error), file=sys.stderr)
         print('OH recheck failed; retained existing data. Check SPX session/connection.', file=sys.stderr)
         sys.exit(1)
