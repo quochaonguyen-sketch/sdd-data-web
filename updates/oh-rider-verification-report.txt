@@ -1,0 +1,89 @@
+OH external-station rider verification
+
+FOLLOW-UP: This first-commit report is superseded for controlled-read evidence
+and the legacy receive-time filter by updates/oh-controlled-read-report.txt.
+
+Repository: C:/code/sdd-web-data
+Branch: fix/oh-cross-station-rider
+Commit: 87119ff (Verify external-station OH events against hub rider roster)
+Files committed:
+  C:/code/sdd-web-data/sdd_data/onhold_daily.py
+  C:/code/sdd-web-data/tests/test_onhold_rider_verification.py
+Review: git show 87119ff
+
+Placement and scope
+The coordinator explicitly authorized this backend workspace after the ingestion
+was traced from sdd_data/source_job.py to prepare_onhold_observations and then
+record_central_onhold. There was no applicable AGENTS.md in this repository or
+its ancestors. Initial branch was main, tracked files were clean, and updates/
+was already untracked; its existing archive was not modified. No files in the
+sterlet frontend workspace or Pickup implementation were changed.
+
+Before and after
+Previously, a non-current-station order could qualify from its receive/OH times
+alone: received on report day and received after OH. That existing condition,
+delivery day and statuses remain, with an additional recipient_info check for
+external-station candidates in both daily pivot and cumulative observations.
+Current-station acceptance (including legacy station-name fallback), assignment
+and overnight capture behavior remain unchanged and require no new requests.
+
+Identity and occurrence selection
+GET /api/fleet_order/order/detail/recipient_info uses shipment_id and station_type=12.
+Only retcode=0 and a valid data.recipient.On_Hold list are accepted.
+Select the occurrence whose ctime exactly matches the listing's on_hold_time
+(or onhold_time), with existing timestamp parser supporting seconds/milliseconds.
+Never accept merely because any earlier historical event has a station rider.
+For multiple records at that timestamp, require numeric sequence and select the
+highest sequence; conflicting driver IDs at the winning sequence are an error.
+Compare numeric driver_id, normalized to a decimal string, with the website
+Supabase riders.rider_code in settings.areas (KV1-KV5 by default), following the
+existing pickup_realtime roster convention. Names never decide membership.
+External accepted observations use the selected OH rider ID/name rather than
+the order's possibly unrelated current assignment. Missing event name is unknown.
+Inactive roster entries are retained because the event may precede deactivation.
+The website roster has no station column and is a single-hub source: reject its
+use for station IDs other than the configured project's hub 4232. No example
+rider ID or shipment ID is hardcoded in implementation.
+
+Failures and request limits
+Empty/missing/malformed On_Hold, absent exact-time match, absent driver ID,
+ambiguous sequence, API failures and unavailable/empty roster raise explicit,
+redacted exceptions before boundary.begin or the publication RPC. Keep previous
+report rather than publish an incomplete result or assume station membership.
+A successfully identified nonmember is excluded and included in aggregate logs
+as outside_roster. Logs contain counts and static failure reasons, never response
+payload, names, cookies, tokens or recipient data.
+Use the existing authenticated SpxClient thread-local sessions and CookieManager;
+GET timeout=(10,30), up to three outer attempts, existing retry/backoff including
+Retry-After and 90309999, with the session's existing auth refresh/rate-limit
+handling underneath. Concurrent verification is min(4, settings.workers).
+Deduplicate shipment candidates and fetch each once per scan; load roster once
+per scan. No cross-scan or disk cache of recipient data and no stale roster reuse.
+Existing source retry classification is preserved for network/timeout/HTTP and
+90309999; incomplete or ambiguous evidence requires investigation, not acceptance.
+
+Validation (mocked, no live requests or production writes)
+  .venv/Scripts/python.exe -X utf8 -m unittest discover -s tests -p 'test_onhold*.py'
+  Result: 34 passed.
+  .venv/Scripts/python.exe -X utf8 -m unittest discover -s tests
+  Result: 305 run, OK, 1 skipped by existing configuration.
+  git diff --cached --check
+  Result: passed before commit.
+Coverage includes current station with no detail/roster requests, member and
+nonmember with identical names, unrelated historical events, sequence ordering
+and conflicts, missing event name, milliseconds, empty/malformed/unmatched data,
+roster pagination and scope, bounded concurrency/deduplication, API parameters,
+timeout/HTTP/retcode/invalid JSON, retry bounds and no publication on failure.
+Existing overnight tests and all other backend tests also pass.
+
+Limitations and remaining operational work
+No live SPX validation was run: exact ctime equality and sequence semantics are
+conservative assumptions to confirm on a controlled read before rollout; a
+timestamp discrepancy fails explicitly instead of choosing a nearby event.
+Current roster is not a historical station-assignment ledger; a transferred or
+deleted rider cannot be reconstructed without an authoritative historical source.
+The added filter preserves the old external-station time rule; it does not add
+orders that were outside the original OH scope. Existing cumulative records
+already counted by older ingestion are not automatically removed or backfilled.
+No production deployment, worker restart, bulk DB write, push, merge or PR was
+performed. A controlled rollout and any historical repair remain coordinator work.

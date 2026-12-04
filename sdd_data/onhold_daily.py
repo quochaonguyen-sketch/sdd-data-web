@@ -4,7 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, time, timedelta
 import logging
 import hashlib
-from .clients import SpxClient, load_coverage
+from .clients import SpxClient, WebsiteStore, AuthenticationError, load_coverage
+from .retry import RETRYABLE_HTTP, wait_before_retry
 from .transform import TZ, as_datetime, match_zone, operating_area
 
 REASONS = {'169': 'Recipient unavailable for parcel', '170': 'Recipient reschedule', '172': 'Recipient reject',
@@ -17,16 +18,141 @@ def first(row, *keys):
     return next((str(row[k]).strip() for k in keys if row.get(k) is not None and str(row[k]).strip()), '')
 
 
-def station_matches(row, station, home, day):
-    # Same rule as legacy launcher, but compare to requested report day for backfills.
-    if str(row.get('current_station_id') or '') == str(station) or first(row, 'current_station_name', 'station_name', 'current_station') == home:
-        return True
-    received = as_datetime(row.get('current_station_received_time'))
+def current_station_matches(row, station, home):
+    return (str(row.get('current_station_id') or '') == str(station)
+            or first(row, 'current_station_name', 'station_name', 'current_station') == home)
+
+
+class OnholdRosterStore(WebsiteStore):
+    tables = ('riders',)
+
+
+def load_station_riders(settings):
+    """The website's hub roster, using the same KV scope as pickup realtime.
+
+    Keep inactive profiles: a rider may have gone inactive after the OH event.
+    This database is single-hub; do not reuse its roster for a different station.
+    """
+    if str(settings.station_id) != '4232':
+        raise RuntimeError('OH roster: website roster is scoped to hub 4232.')
+    store = OnholdRosterStore(settings)
+    try:
+        codes, offset = set(), 0
+        while True:
+            page = store.request('GET', 'riders', {'select': 'rider_code,kv', 'order': 'id.asc',
+                                 'offset': str(offset), 'limit': '500'})
+            if not isinstance(page, list) or any(not isinstance(p, dict) for p in page):
+                raise RuntimeError('OH roster: invalid page; keeping previous report.')
+            for profile in page:
+                code = first(profile, 'rider_code')
+                if profile.get('kv') in settings.areas and code.isascii() and code.isdigit() and int(code) > 0:
+                    codes.add(str(int(code)))
+            if len(page) < 500:
+                break
+            offset += len(page)
+        if not codes:
+            raise RuntimeError('OH roster: no station driver IDs; keeping previous report.')
+        return codes
+    finally:
+        store.session.close()
+
+
+def select_onhold_rider(events, row):
+    """Match the OH occurrence, never any historical rider who happens to be ours."""
     held = as_datetime(row.get('on_hold_time') or row.get('onhold_time'))
-    return bool(received and held and received.date() == day and received > held)
+    if not isinstance(events, list) or not events or not held:
+        raise RuntimeError('OH verification: missing On_Hold event; keeping previous report.')
+    matches = []
+    for event in events:
+        if not isinstance(event, dict) or not as_datetime(event.get('ctime')):
+            raise RuntimeError('OH verification: malformed On_Hold event; keeping previous report.')
+        if as_datetime(event['ctime']) == held:
+            matches.append(event)
+    if not matches:
+        raise RuntimeError('OH verification: no event matching on_hold_time; keeping previous report.')
+    # Multiple records at the same timestamp need an explicit sequence ordering.
+    if len(matches) > 1:
+        sequences = [first(e, 'sequence') for e in matches]
+        if any(not s.isascii() or not s.isdigit() for s in sequences):
+            raise RuntimeError('OH verification: ambiguous event sequence; keeping previous report.')
+        latest = max(map(int, sequences))
+        matches = [e for e, s in zip(matches, sequences) if int(s) == latest]
+    codes = {first(e, 'driver_id') for e in matches}
+    if len(codes) != 1:
+        raise RuntimeError('OH verification: conflicting event riders; keeping previous report.')
+    code = codes.pop()
+    if not code.isascii() or not code.isdigit() or int(code) <= 0:
+        raise RuntimeError('OH verification: event has no driver ID; keeping previous report.')
+    return {**matches[0], 'driver_id': str(int(code))}
+
+
+def verify_external_riders(client, rows, settings, day):
+    candidates = {}
+    for row in rows:
+        delivered = as_datetime(row.get('delivering_time'))
+        # Receive timestamps do not prove station ownership. Every external order
+        # in the OH day/status scope needs the event rider checked against roster.
+        if (int(row.get('order_status') or 0) in (1, 5) and delivered and delivered.date() == day
+                and not current_station_matches(row, settings.station_id, '52-HCM SDD-01 Hub')):
+            sid = first(row, 'shipment_id', 'sls_tracking_number').upper()
+            if not sid:
+                raise RuntimeError('OH verification: missing shipment ID.')
+            candidates.setdefault(sid, row)
+    if not candidates:
+        return {}
+    roster = load_station_riders(settings)  # Once per scan; never use a stale disk roster.
+    def verify(item):
+        sid, row = item
+        event = select_onhold_rider(client.recipient_onhold(sid), row)
+        return sid, event
+    # Each shipment is fetched once per scan. No personal recipient payload is persisted.
+    with ThreadPoolExecutor(max_workers=min(4, settings.workers)) as pool:
+        verified = dict(pool.map(verify, candidates.items()))
+    included = {sid: event for sid, event in verified.items() if event['driver_id'] in roster}
+    logging.info('OH external rider verification: candidates=%s verified_station=%s outside_roster=%s',
+                 len(candidates), len(included), len(verified)-len(included))
+    return included
 
 
 class OnholdClient(SpxClient):
+    def recipient_onhold(self, sid):
+        import requests
+        url = 'https://spx.shopee.vn/api/fleet_order/order/detail/recipient_info'
+        for attempt in range(3):
+            try:
+                response = self.session().get(url, params={'shipment_id': sid, 'station_type': 12},
+                                              timeout=(10, 30), allow_redirects=False)
+            except requests.RequestException:
+                if attempt == 2:
+                    raise RuntimeError('OH recipient_info: connection failed; keeping previous report.') from None
+                wait_before_retry(attempt)
+                continue
+            if response.status_code in (401, 403) or 300 <= response.status_code < 400:
+                raise AuthenticationError('OH recipient_info: invalid SPX session.')
+            if response.status_code in RETRYABLE_HTTP and attempt < 2:
+                wait_before_retry(attempt, response)
+                continue
+            if response.status_code != 200:
+                raise RuntimeError(f'OH recipient_info: HTTP {response.status_code}; keeping previous report.')
+            try:
+                body = response.json()
+            except ValueError:
+                raise RuntimeError('OH recipient_info: invalid JSON; keeping previous report.') from None
+            if not isinstance(body, dict):
+                raise RuntimeError('OH recipient_info: invalid response; keeping previous report.')
+            if str(body.get('retcode')) == '90309999' and attempt < 2:
+                wait_before_retry(attempt, response)
+                continue
+            if str(body.get('retcode')) == '90309999':
+                raise RuntimeError('OH recipient_info: rate limited (90309999); keeping previous report.')
+            if body.get('retcode') not in (0, '0') or body.get('is_login') is False:
+                raise RuntimeError('OH recipient_info: unsuccessful retcode/session; keeping previous report.')
+            data = body.get('data')
+            recipient = data.get('recipient') if isinstance(data, dict) else None
+            if not isinstance(recipient, dict) or not isinstance(recipient.get('On_Hold'), list):
+                raise RuntimeError('OH recipient_info: missing On_Hold list; keeping previous report.')
+            return recipient['On_Hold']
+
     def fetch(self, day):
         start = int(datetime.combine(day, time.min, TZ).timestamp())
         end = min(int((datetime.combine(day + timedelta(days=1), time.min, TZ)).timestamp()) - 1,
@@ -67,7 +193,7 @@ class OnholdClient(SpxClient):
 
 
 
-def aggregate(rows, mapping, day, station, home, *, include_previous=False):
+def aggregate(rows, mapping, day, station, home, *, include_previous=False, verified_riders=None):
     counts, seen = Counter(), set()
     stats = {'input': len(rows), 'included': 0, 'excluded': 0, 'unmapped': 0}
     for row in rows:
@@ -81,9 +207,15 @@ def aggregate(rows, mapping, day, station, home, *, include_previous=False):
         status = int(row.get('order_status') or 0)
         delivered = as_datetime(row.get('delivering_time'))
         valid_day = delivered and (delivered.date() <= day if include_previous else delivered.date() == day)
-        if status not in (1, 5) or not valid_day or not station_matches(row, station, home, day):
+        if status not in (1, 5) or not valid_day:
             stats['excluded'] += 1
             continue
+        if not current_station_matches(row, station, home):
+            if verified_riders is None:
+                raise RuntimeError('OH verification required for external station; keeping previous report.')
+            if sid not in verified_riders:
+                stats['excluded'] += 1
+                continue
         zone = first(row, 'zone_id', 'zone_name', 'receiver_zone_id', 'buyer_zone_id')
         district = first(row, 'buyer_addr_district', 'receiver_district_name', 'buyer_district_name', 'delivery_district_name')
         ward = first(row, 'lowest_buyer_address_name', 'receiver_ward_name', 'buyer_ward_name')
@@ -114,7 +246,8 @@ def prepare_onhold(settings, day):
     client = OnholdClient(settings)
     try:
         rows = client.fetch(day)
-        pivot, stats = aggregate(rows, mapping, day, settings.station_id, '52-HCM SDD-01 Hub')
+        verified = verify_external_riders(client, rows, settings, day)
+        pivot, stats = aggregate(rows, mapping, day, settings.station_id, '52-HCM SDD-01 Hub', verified_riders=verified)
         logging.info('OH pivot: input=%s included=%s excluded=%s unmapped=%s cells=%s',
                      stats['input'], stats['included'], stats['excluded'], stats['unmapped'], len(pivot))
         return pivot, stats
@@ -135,6 +268,7 @@ def prepare_onhold_observations(settings, day, *, overnight=False, through_day=N
     client.overnight = overnight
     try:
         rows = client.fetch(through_day or day)
+        verified = {} if overnight else verify_external_riders(client, rows, settings, day)
         events = []
         for row in rows:
             if overnight and (str(row.get('current_station_id') or '') != str(settings.station_id)
@@ -145,7 +279,8 @@ def prepare_onhold_observations(settings, day, *, overnight=False, through_day=N
                     continue
                 # Internal cutoff code 1 means Delivering; SPX uses 2 (1 is hub received).
                 row = {**row, 'order_status': 1 if str(row['order_status']) == '2' else 5}
-            pivot, stats = aggregate([row], mapping, day, settings.station_id, '52-HCM SDD-01 Hub', include_previous=overnight)
+            pivot, stats = aggregate([row], mapping, day, settings.station_id, '52-HCM SDD-01 Hub',
+                                     include_previous=overnight, verified_riders=verified)
             if not stats['included']:
                 continue
             cell = pivot[0]
@@ -154,6 +289,9 @@ def prepare_onhold_observations(settings, day, *, overnight=False, through_day=N
             ward = first(row, 'lowest_buyer_address_name', 'receiver_ward_name', 'buyer_ward_name')
             _, info = match_zone(zone, mapping, ward_hint=ward, district_hint=district)
             sid = first(row, 'shipment_id', 'sls_tracking_number').upper()
+            if sid in verified:
+                row = {**row, 'driver_id': verified[sid]['driver_id'],
+                       'driver_name': first(verified[sid], 'driver_name') or 'Chưa rõ rider'}
             tracking = first(row, 'sls_tracking_number', 'shipment_id').upper()
             order_code = (tracking or sid)[:100]
             events.append({
