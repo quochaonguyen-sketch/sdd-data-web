@@ -6,7 +6,7 @@ import re
 from .transform import normalized, area_code, operating_area
 
 
-def alias_coverage(values, duplicate_policy="last"):
+def alias_coverage(values, duplicate_policy="last", *, prefer_source_area=False):
     columns = defaultdict(list)
     for index, name in enumerate(values[0]):
         columns[normalized(name)].append(index)
@@ -21,7 +21,7 @@ def alias_coverage(values, duplicate_policy="last"):
         district = cell("Quận cũ") or cell("Quận & phường cũ").split("-", 1)[0].strip()
         old_ward, ward = cell("Phường cũ"), cell("Phường mới")
         source = area_code(cell("Khu vực v2", "Khu vực", "Zone"))
-        info = {"area": operating_area(district, old_ward, ward, source), "source_area": source,
+        info = {"area": source if prefer_source_area else operating_area(district, old_ward, ward, source), "source_area": source,
                 "district": district, "old_ward": old_ward, "ward": ward, "canonical_zone": new or old}
         identifiers = {old, new, cell("Zone ID+Hub_Code_NDD")}
         hub = cell("Zone ID+Hub_Code_NDD")

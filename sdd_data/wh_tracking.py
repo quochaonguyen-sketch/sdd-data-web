@@ -1,5 +1,6 @@
 """WH High Value/iPhone tracking from spx_sheet_worker, without Sheet writes."""
 import argparse
+import csv
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import logging
@@ -190,7 +191,7 @@ class WhClient(SpxClient):
             return data['tracking_list']
 
 
-def build_rows(orders, mapping, day):
+def build_rows(orders, mapping, day, *, authoritative_mapping=False):
     result, seen = [], set()
     for order in orders:
         sid = order_id(order)
@@ -219,7 +220,8 @@ def build_rows(orders, mapping, day):
         ward = first(order, 'lowest_buyer_address_name', 'receiver_ward_name', 'buyer_ward_name', 'delivery_ward_name', 'ward_name')
         _, info = match_zone(zone, mapping, ward_hint=ward, district_hint=district)
         district, ward = info.get('district') or district, info.get('old_ward') or info.get('ward') or ward
-        area = operating_area(district, ward, info.get('ward', ''), info.get('area', ''))
+        area = (info.get('area') if authoritative_mapping
+                else operating_area(district, ward, info.get('ward', ''), info.get('area', '')))
         attempts = first(order, 'on_hold_times', 'onhold_times', 'hold_times', 'onHoldTimes', 'onHold_times')
         if attempts and not attempts.isdigit():
             raise ValueError('WH: số lần giao không hợp lệ.')
@@ -284,13 +286,25 @@ def resolve_soc_returns(client, orders, cache, workers):
     return returned
 
 
+def load_wh_coverage(settings, root):
+    source=Path(root)/'config'/'mappings'/'wh-coverage.csv'
+    if source.is_file():
+        from .coverage_aliases import alias_coverage
+        with source.open(encoding='utf-8-sig',newline='') as handle:
+            values=list(csv.reader(handle))
+        mapping=alias_coverage(values,prefer_source_area=True)
+        logging.info('WH coverage: local CSV, rows=%s aliases=%s',len(values)-1,len(mapping))
+        return mapping,True
+    return load_coverage(settings,cache_dir=Path(root)/'data'),False
+
+
 def prepare_wh(settings, root=ROOT):
     day = datetime.now(TZ).date()
     root = Path(root)
     station = ''.join(c for c in str(getattr(settings, 'station_id', 'default')) if c.isalnum() or c in ('-', '_')) or 'default'
     cache_path = root / 'data' / f'wh-tracking-{station}.json'
     cache = load_wh_cache(cache_path, day)
-    mapping = load_coverage(settings, cache_dir=root / 'data')
+    mapping, authoritative = load_wh_coverage(settings,root)
     client = WhClient(settings)
     client.day = day
     client.cache = cache
@@ -311,7 +325,7 @@ def prepare_wh(settings, root=ROOT):
             sid = order_id(row)
             if as_datetime(returned_at[sid]).date() != day:
                 del merged[sid]
-        rows = build_rows(list(merged.values()), mapping, day)
+        rows = build_rows(list(merged.values()), mapping, day,authoritative_mapping=authoritative)
         soc_cache = cache.setdefault('soc_pending', {})
         missing_ids = [r['shipment_id'] for r in rows
                        if r['raw_status'] != STATUSES[SOC_RETURNED] and not soc_cache.get(r['shipment_id'])]
