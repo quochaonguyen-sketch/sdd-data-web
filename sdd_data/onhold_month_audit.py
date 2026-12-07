@@ -11,6 +11,7 @@ import time
 
 from .config import Settings
 from .onhold_daily import OnholdClient, load_station_riders, select_onhold_rider
+from .transform import TZ
 
 
 def normalize_driver(value):
@@ -28,6 +29,8 @@ def classify(order, events, roster):
         return {**base, 'decision': 'unverified', 'reason': 'missing_onhold_at'}
     stamp = datetime.fromisoformat(held.replace('Z', '+00:00'))
     captured = datetime.fromisoformat(order['created_at'].replace('Z', '+00:00'))
+    if stamp.astimezone(TZ).date().isoformat() != base['report_date']:
+        return {**base, 'decision': 'unverified', 'reason': 'event_outside_report_day'}
     if stamp > captured:
         return {**base, 'decision': 'unverified', 'reason': 'event_after_capture'}
     try:
