@@ -109,10 +109,15 @@ def audit(directory, workers=4, interval=.25):
         client = OnholdClient(settings)
         session = client.session()
         get = session.get
+        post = session.post
         def paced(*args, **kwargs):
             limiter.wait()
             return get(*args, **kwargs)
         session.get = paced
+        def paced_post(*args, **kwargs):
+            limiter.wait()
+            return post(*args, **kwargs)
+        session.post = paced_post
         try:
             resolved,events = read_history(client,sid)
             # Only retain fields needed to prove a selected historical rider.
@@ -162,7 +167,8 @@ def audit(directory, workers=4, interval=.25):
                'outside_riders':dict(Counter(r['event_rider'] for r in results if r['decision']=='exclude'))}
     (directory/'plan.json').write_text(json.dumps({'summary':summary,'rows':results},ensure_ascii=False),encoding='utf-8')
     (directory/'summary-before.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
-    print(json.dumps(summary),flush=True)
+    print(json.dumps({**{k:v for k,v in summary.items() if k!='outside_riders'},
+                      'outside_rider_count':len(summary['outside_riders'])}),flush=True)
 
 
 if __name__=='__main__':
