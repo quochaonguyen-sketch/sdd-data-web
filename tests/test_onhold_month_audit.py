@@ -26,6 +26,10 @@ class AuditTests(unittest.TestCase):
     def test_future_event_not_used_for_saved_observation(self):
         self.assertEqual(classify(self.order(created_at='2026-12-01T04:00:00Z'),self.events(999),{'101'})['reason'],'event_after_capture')
 
+    def test_event_on_another_report_day_is_not_changed(self):
+        row=self.order(onhold_at='2026-11-30T05:00:00Z')
+        self.assertEqual(classify(row,self.events(999),{'101'})['reason'],'event_outside_report_day')
+
     def test_id_normalization_never_accepts_names_or_zero(self):
         self.assertEqual(normalize_driver(' 00101 '),'101')
         for value in [None,'unknown','0','name','１２３']:
