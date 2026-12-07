@@ -16,9 +16,11 @@ from .transform import TZ, as_datetime, match_zone, operating_area
 
 TRACKING_INFO = 'https://spx.shopee.vn/api/fleet_order/order/detail/tracking_info'
 SOC_RETURNED = '6'
+SOC_RETURNED_CODES = ('6', '58')
 STATUSES = {
     '0': 'Created', '1': 'LMhub_received', '2': 'Delivering', '4': 'Delivered',
-    '5': 'Onhold', '7': 'SOC_pendingReceive', SOC_RETURNED: 'return_SOC_Returned',
+    '5': 'Onhold', '7': 'SOC_pendingReceive',
+    **{code: 'return_SOC_Returned' for code in SOC_RETURNED_CODES},
 }
 
 
@@ -50,7 +52,7 @@ class WhClient(SpxClient):
     def payload(self, api, page=1, active_only=False):
         return {'count': 24, 'high_value': 1, 'page_no': page, 'pickup_station_ids': '5521',
                 **({'current_station_ids': self.settings.station_id, 'order_status': '1,2,5' if active_only else '1,2,5,4'}
-                   if api == 1 else {'station_ids': self.settings.station_id, 'order_status': f'0,7,{SOC_RETURNED}'})}
+                   if api == 1 else {'station_ids': self.settings.station_id, 'order_status': '0,7,' + ','.join(SOC_RETURNED_CODES)})}
 
     def fetch_api(self, api, active_only=False):
         allowed = set(self.payload(api, active_only=active_only)['order_status'].split(','))
@@ -260,7 +262,9 @@ def resolve_soc_returns(client, orders, cache, workers):
     if missing:
         def milestones(sid):
             events = client.tracking_events(sid)
-            return tracking_timestamp(events, SOC_RETURNED), pending_receive_timestamp(events)
+            returned = max((stamp for code in SOC_RETURNED_CODES
+                            if (stamp := tracking_timestamp(events, code))), default=None)
+            return returned, pending_receive_timestamp(events)
 
         with ThreadPoolExecutor(max_workers=min(4, workers)) as pool:
             for sid, (stamp, inbound) in zip(missing, pool.map(milestones, missing)):
@@ -289,11 +293,11 @@ def prepare_wh(settings, root=ROOT):
             logging.info('WH API%s: %s đơn.', api, len(rows))
             for row in rows:
                 sid = order_id(row)
-                if str(row.get('order_status')) == SOC_RETURNED:
+                if str(row.get('order_status')) in SOC_RETURNED_CODES:
                     merged[sid] = row
                 else:
                     merged.setdefault(sid, row)
-        returns = [row for row in merged.values() if str(row.get('order_status')) == SOC_RETURNED]
+        returns = [row for row in merged.values() if str(row.get('order_status')) in SOC_RETURNED_CODES]
         returned_at = resolve_soc_returns(client, returns, cache, settings.workers)
         for row in returns:
             sid = order_id(row)

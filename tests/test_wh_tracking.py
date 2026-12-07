@@ -26,7 +26,7 @@ class WhTests(unittest.TestCase):
     def test_exact_dual_payload_and_no_volume_account_filter(self):
         client = self.client([])
         self.assertEqual(client.payload(2), {'count': 24, 'high_value': 1, 'page_no': 1,
-            'pickup_station_ids': '5521', 'station_ids': '4232', 'order_status': '0,7,6'})
+            'pickup_station_ids': '5521', 'station_ids': '4232', 'order_status': '0,7,6,58'})
         self.assertEqual(client.payload(1)['current_station_ids'], '4232')
         self.assertNotIn('station_ids', client.payload(1))
         self.assertNotIn('order_account', client.payload(1))
@@ -83,6 +83,24 @@ class WhTests(unittest.TestCase):
         client = self.client([{'total': 1, 'list': [order(create_time=3)]}])
         with self.assertRaisesRegex(RuntimeError, 'không tuân thủ'):
             WhClient.fetch_window(client, 1, 1, 2)
+
+    def test_return_soc_received_58_uses_tracking_time_and_overrides_active(self):
+        returned = order('RETURN_58', 58)
+        client = self.client([{'list':[returned], 'total':1}])
+        self.assertEqual(client.fetch_api(2), [returned])
+        client = Mock()
+        client.fetch_api.side_effect = [[order('RETURN_58',2)], [returned]]
+        day = datetime(2026,12,7,10,0,tzinfo=TZ)
+        client.tracking_events.return_value = [{'status':58,'timestamp':int(day.timestamp())},
+                                               {'status':7,'timestamp':int(day.timestamp())-3600}]
+        with tempfile.TemporaryDirectory() as folder, \
+                patch('sdd_data.wh_tracking.load_coverage',return_value={}), \
+                patch('sdd_data.wh_tracking.datetime',wraps=datetime) as clock, \
+                patch('sdd_data.wh_tracking.WhClient',return_value=client):
+            clock.now.return_value = day
+            rows,_ = prepare_wh(Mock(workers=1,station_id='4232'),Path(folder))
+        self.assertEqual([(r['shipment_id'],r['raw_status']) for r in rows],
+                         [('RETURN_58','return_SOC_Returned')])
 
     def test_current_day_filter_and_current_web_geography(self):
         day = date(2026, 11, 6)

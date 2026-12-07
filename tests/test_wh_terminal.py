@@ -44,10 +44,18 @@ class WhTerminalTests(unittest.TestCase):
     def test_latest_nonterminal_event_does_not_use_old_delivery(self):
         received = datetime.now(TZ) - timedelta(days=2)
         stamp = int((received + timedelta(hours=2)).timestamp())
-        events = [{'status': 4, 'timestamp': stamp}, {'status': 58, 'timestamp': stamp + 1}]
+        events = [{'status': 4, 'timestamp': stamp}, {'status': 10, 'timestamp': stamp + 1}]
         self.assertEqual(terminal_event(events, received), {})
         events.append({'status': 6, 'timestamp': stamp + 2})
         self.assertEqual(terminal_event(events, received)['terminal_status'], 'return_SOC_Returned')
+
+    def test_return_soc_received_58_is_terminal_and_replaces_old_delivery(self):
+        since = datetime.now(TZ) - timedelta(days=2)
+        stamp = int((since + timedelta(hours=2)).timestamp())
+        result = terminal_event([{'status':4,'timestamp':stamp},
+                                 {'status':58,'timestamp':stamp+1}], since)
+        self.assertEqual(result, {'terminal_status':'return_SOC_Returned',
+                                 'terminal_at':datetime.fromtimestamp(stamp+1,TZ).isoformat()})
 
     def test_auto_reroute_audit_does_not_hide_delivery(self):
         received = datetime.now(TZ) - timedelta(days=2)

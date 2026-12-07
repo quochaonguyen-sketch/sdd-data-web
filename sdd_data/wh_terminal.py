@@ -9,9 +9,9 @@ from .config import ROOT, Settings
 from .runner import RunLock, configure_logging
 from .source_control import Control
 from .transform import TZ, as_datetime
-from .wh_tracking import WhClient
+from .wh_tracking import WhClient, SOC_RETURNED_CODES
 
-TERMINAL = {'4': 'Delivered', '6': 'return_SOC_Returned'}
+TERMINAL = {'4': 'Delivered', **{code: 'return_SOC_Returned' for code in SOC_RETURNED_CODES}}
 
 
 def terminal_event(events, tracking_since):
