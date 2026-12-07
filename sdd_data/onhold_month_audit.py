@@ -10,7 +10,7 @@ import threading
 import time
 
 from .config import Settings
-from .onhold_daily import OnholdClient, load_station_riders, select_onhold_rider
+from .onhold_daily import OnholdClient, first, load_station_riders, select_onhold_rider
 from .transform import TZ
 
 
@@ -57,6 +57,23 @@ class RateLimit:
             time.sleep(delay)
 
 
+def read_history(client, code):
+    """Stored SLS aliases must resolve one-to-one to a canonical shipment ID."""
+    try:
+        return code, client.recipient_onhold(code)
+    except RuntimeError:
+        body=client.post({'count':24,'page_no':1,'search_id_list':[code]})
+        if int(body['total'])!=1 or len(body['list'])!=1:
+            raise RuntimeError('OH audit: ambiguous shipment lookup') from None
+        row=body['list'][0]
+        if code not in {first(row,'shipment_id'),first(row,'sls_tracking_number')}:
+            raise RuntimeError('OH audit: lookup did not match stored order') from None
+        sid=first(row,'shipment_id')
+        if not sid or sid==code:
+            raise RuntimeError('OH audit: no alternative shipment identity') from None
+        return sid,client.recipient_onhold(sid)
+
+
 def audit(directory, workers=4, interval=.25):
     snapshot_path = directory / 'snapshot.json'
     snapshot = json.loads(snapshot_path.read_text(encoding='utf-8-sig'))
@@ -97,11 +114,11 @@ def audit(directory, workers=4, interval=.25):
             return get(*args, **kwargs)
         session.get = paced
         try:
-            events = client.recipient_onhold(sid)
+            resolved,events = read_history(client,sid)
             # Only retain fields needed to prove a selected historical rider.
             evidence = [({k: event.get(k) for k in ('ctime','sequence','driver_id','driver_name')}
                          if isinstance(event, dict) else None) for event in events]
-            return {'shipment_id': sid, 'success': True, 'events': evidence,
+            return {'shipment_id': sid, 'resolved_shipment_id':resolved, 'success': True, 'events': evidence,
                     'checked_at': datetime.now().astimezone().isoformat()}
         except Exception as error:
             return {'shipment_id': sid, 'success': False, 'error_type': type(error).__name__,

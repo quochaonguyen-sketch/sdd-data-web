@@ -1,5 +1,6 @@
 import unittest
-from sdd_data.onhold_month_audit import classify, normalize_driver
+from sdd_data.onhold_month_audit import classify, normalize_driver, read_history
+from unittest.mock import Mock
 
 
 class AuditTests(unittest.TestCase):
@@ -34,6 +35,22 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(normalize_driver(' 00101 '),'101')
         for value in [None,'unknown','0','name','１２３']:
             self.assertIsNone(normalize_driver(value))
+
+    def test_sls_alias_resolves_only_from_exact_unique_search_match(self):
+        client=Mock()
+        client.recipient_onhold.side_effect=[RuntimeError('missing event'),self.events(101)]
+        client.post.return_value={'total':1,'list':[{'shipment_id':'canonical','sls_tracking_number':'alias'}]}
+        sid,events=read_history(client,'alias')
+        self.assertEqual(sid,'canonical')
+        self.assertEqual(events,self.events(101))
+        self.assertEqual(client.recipient_onhold.call_args_list[-1].args,('canonical',))
+
+    def test_alias_cannot_be_guessed_from_an_unrelated_or_ambiguous_search(self):
+        for body in [{'total':2,'list':[]},{'total':1,'list':[{'shipment_id':'unrelated'}]}]:
+            client=Mock();client.recipient_onhold.side_effect=RuntimeError('missing event')
+            client.post.return_value=body
+            with self.assertRaisesRegex(RuntimeError,'OH audit:'):
+                read_history(client,'alias')
 
 
 if __name__=='__main__':unittest.main()
