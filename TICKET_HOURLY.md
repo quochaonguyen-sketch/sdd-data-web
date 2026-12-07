@@ -1,0 +1,11 @@
+# Ticket API hourly schedule
+
+The Windows task **SDD Ticket API Hourly** runs every day at 06:00, 07:00, ..., 21:00 in Vietnam time. No new sync starts before 06:00 or from 22:00 onward. The wrapper caps each run at 55 minutes or the remaining time until 22:00, whichever is shorter, and terminates its sync subprocess on timeout. Task Scheduler ignores overlapping starts and does not catch up missed triggers after the machine returns online.
+
+Install or update with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File install_ticket_hourly.ps1`. The installer preserves an existing task definition under `data/task-backups` before updating it. Installation requires the host timezone **SE Asia Standard Time**. The task uses this repository's virtual environment and current Windows user, runs without a console window, and requires the computer to be on and the user logged in. It does not start Chrome or other data jobs through a launcher.
+
+The sync implementation in `snapshot_jobs/ticket-management-sync.py` is the existing production Ticket Management importer copied unchanged from the web release on 2026-12-07. It reads today's tickets and earlier tickets that remain open, verifies detail/events, then upserts verified batches through the existing database RPC. Existing API timeouts, retries, rate limiting and session handling are retained. Database and SPX session settings load from the normal SDD Web Data configuration; no keys or cookies are stored in task arguments.
+
+Run `.venv/Scripts/python.exe -X utf8 -m sdd_data.ticket_hourly --check` for a local configuration/cookie check without calling APIs. Use `Start-ScheduledTask -TaskName 'SDD Ticket API Hourly'` for an extra sync inside the allowed window. View results in `logs/tickets/YYYY-MM-DD.log` and the non-secret status summary `logs/tickets/latest.json`. `Stop-ScheduledTask` affects only this task; `Disable-ScheduledTask` pauses its future schedule.
+
+Verification: `python -m unittest tests.test_ticket_hourly tests.test_ticket_management_sync` checks the 06:00/22:00 boundaries, UTC-to-Vietnam conversion, shortened deadline near 22:00 and the existing ticket normalization/selection cases. Installation verifies all 16 daily triggers and the overlap/catch-up settings.
