@@ -34,20 +34,33 @@ def recheck(settings, orders):
                 # A later transfer cannot establish station membership at capture time.
                 proven = other and bool(received and received <= captured)
                 event_code = None
-                if proven and order.get('onhold_at'):
+                event_name = None
+                held = (datetime.fromisoformat(order['onhold_at'].replace('Z', '+00:00'))
+                        if order.get('onhold_at') else None)
+                if proven and held is None and order.get('hour') == -1:
+                    # Legacy rows intentionally omitted onhold_at for a prior-day OH.
+                    # The latest source OH must predate both report day and capture.
+                    source_held = as_datetime(row.get('on_hold_time') or row.get('onhold_time'))
+                    report_day = datetime.fromisoformat(order['created_at'].replace('Z', '+00:00')).astimezone(TZ).date()
+                    if source_held and source_held <= captured and source_held.date() < report_day:
+                        held = source_held
+                if proven and held is not None:
                     sid = first(row, 'shipment_id', 'sls_tracking_number')
-                    held = datetime.fromisoformat(order['onhold_at'].replace('Z', '+00:00')).timestamp()
                     history = client.recipient_onhold(sid)
                     time.sleep(0.35)
                     try:
-                        event = select_onhold_rider(history, {'on_hold_time': held})
+                        event = select_onhold_rider(history, {'on_hold_time': held.timestamp()})
                         event_code = event['driver_id']
+                        event_name = first(event, 'driver_name') or 'Chưa rõ rider'
                     except RuntimeError:
                         # Missing/ambiguous historical events cannot justify deleting a saved observation.
                         pass
                 results.append({'order_key': order['order_key'], 'outside_roster': order['rider_code'] not in roster,
                                 'other_station_now': other, 'other_station_at_capture': proven,
                                 'unverified_event': proven and event_code is None,
+                                'rider_update': ({'order_key':order['order_key'], 'rider_code':event_code,
+                                                  'rider_name':event_name[:150]}
+                                                 if event_code in roster and event_code != order['rider_code'] else None),
                                 'remove': proven and event_code is not None and event_code not in roster})
             return results
         finally:
@@ -60,6 +73,7 @@ def recheck(settings, orders):
             'other_station_now': sum(r['other_station_now'] for r in results),
             'uncertain_non_sdd': sum(r['outside_roster'] and r['other_station_now'] and not r['other_station_at_capture'] for r in results),
             'unverified_events': sum(r['unverified_event'] for r in results),
+            'rider_updates': [r['rider_update'] for r in results if r['rider_update']],
             'remove_keys': [r['order_key'] for r in results if r['remove']]}
 
 

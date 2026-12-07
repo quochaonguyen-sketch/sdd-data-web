@@ -20,3 +20,31 @@ class RecheckTests(unittest.TestCase):
             client.return_value.post.return_value={'total':0,'list':[]}
             with self.assertRaisesRegex(RuntimeError,'Incomplete'):
                 recheck(SimpleNamespace(station_id='4232'),[{'order_code':'A'}])
+
+    @patch('sdd_data.onhold_recheck.time.sleep')
+    def test_prior_day_oh_recovers_exact_event_and_corrects_assignment(self, sleep):
+        orders=[{'order_key':'a','order_code':'A','rider_code':'999','hour':-1,
+                 'onhold_at':None,'created_at':'2026-12-07T01:00:00Z'}]
+        held=1796554800  # 2026-12-06 19:20 Vietnam
+        source={'shipment_id':'A','current_station_id':9,'current_station_received_time':held+60,
+                'on_hold_time':held}
+        with patch('sdd_data.onhold_recheck.load_station_riders',return_value={'123'}),patch('sdd_data.onhold_recheck.OnholdClient') as client:
+            client.return_value.post.return_value={'total':1,'list':[source]}
+            client.return_value.recipient_onhold.return_value=[{'ctime':held,'driver_id':123,'driver_name':'SDD Rider'}]
+            result=recheck(SimpleNamespace(station_id='4232',supabase_url='https://test.supabase.co'),orders)
+        self.assertEqual(result['remove_keys'],[])
+        self.assertEqual(result['rider_updates'],[{'order_key':'a','rider_code':'123','rider_name':'SDD Rider'}])
+        self.assertEqual(result['unverified_events'],0)
+
+    @patch('sdd_data.onhold_recheck.time.sleep')
+    def test_missing_same_day_time_does_not_guess_from_source(self, sleep):
+        orders=[{'order_key':'a','order_code':'A','rider_code':'999','hour':8,
+                 'onhold_at':None,'created_at':'2026-12-07T01:00:00Z'}]
+        source={'shipment_id':'A','current_station_id':9,'current_station_received_time':1796554860,
+                'on_hold_time':1796554800}
+        with patch('sdd_data.onhold_recheck.load_station_riders',return_value={'123'}),patch('sdd_data.onhold_recheck.OnholdClient') as client:
+            client.return_value.post.return_value={'total':1,'list':[source]}
+            result=recheck(SimpleNamespace(station_id='4232',supabase_url='https://test.supabase.co'),orders)
+            client.return_value.recipient_onhold.assert_not_called()
+        self.assertEqual(result['rider_updates'],[])
+        self.assertEqual(result['unverified_events'],1)

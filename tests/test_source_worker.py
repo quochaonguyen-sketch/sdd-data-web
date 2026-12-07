@@ -15,6 +15,7 @@ class SourceTests(unittest.TestCase):
         self.assertIn("pick13", WORKER_VERSION)
         self.assertIn("lh-unseal", WORKER_VERSION)
         self.assertIn("wh1", WORKER_VERSION)
+        self.assertIn("oh1", WORKER_VERSION)
 
     def test_stop_file_shuts_down_daemon_without_claiming_more_work(self):
         from sdd_data.source_worker import run_worker
