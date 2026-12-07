@@ -88,20 +88,26 @@ def select_onhold_rider(events, row):
 
 
 def verify_external_riders(client, rows, settings, day):
-    candidates = {}
-    for row in rows:
-        delivered = as_datetime(row.get('delivering_time'))
-        # Receive timestamps do not prove station ownership. Every external order
-        # in the OH day/status scope needs the event rider checked against roster.
-        if (int(row.get('order_status') or 0) in (1, 5) and delivered and delivered.date() == day
-                and not current_station_matches(row, settings.station_id, '52-HCM SDD-01 Hub')):
-            sid = first(row, 'shipment_id', 'sls_tracking_number').upper()
-            if not sid:
-                raise RuntimeError('OH verification: missing shipment ID.')
+    eligible = [row for row in rows if int(row.get('order_status') or 0) in (1, 5)
+                and as_datetime(row.get('delivering_time'))
+                and as_datetime(row['delivering_time']).date() == day]
+    if not eligible:
+        return {}
+    roster = load_station_riders(settings)
+    candidates, trusted = {}, {}
+    for row in eligible:
+        sid = first(row, 'shipment_id', 'sls_tracking_number').upper()
+        if not sid:
+            raise RuntimeError('OH verification: missing shipment ID.')
+        raw = first(row, 'driver_id', 'rider_id', 'driverId')
+        code = str(int(raw)) if raw.isascii() and raw.isdigit() and int(raw) > 0 else None
+        # Being physically at our hub never makes an unknown/outside rider ours.
+        if current_station_matches(row, settings.station_id, '52-HCM SDD-01 Hub') and code in roster:
+            trusted[sid] = {'driver_id': code, 'driver_name': first(row, 'driver_name', 'rider_name', 'driverName')}
+        else:
             candidates.setdefault(sid, row)
     if not candidates:
-        return {}
-    roster = load_station_riders(settings)  # Once per scan; never use a stale disk roster.
+        return trusted
     def verify(item):
         sid, row = item
         event = select_onhold_rider(client.recipient_onhold(sid), row)
@@ -112,7 +118,7 @@ def verify_external_riders(client, rows, settings, day):
     included = {sid: event for sid, event in verified.items() if event['driver_id'] in roster}
     logging.info('OH external rider verification: candidates=%s verified_station=%s outside_roster=%s',
                  len(candidates), len(included), len(verified)-len(included))
-    return included
+    return {**trusted, **included}
 
 
 class OnholdClient(SpxClient):
@@ -199,7 +205,7 @@ class OnholdClient(SpxClient):
 
 
 
-def aggregate(rows, mapping, day, station, home, *, include_previous=False, verified_riders=None):
+def aggregate(rows, mapping, day, station, home, *, include_previous=False, verified_riders=None, enforce_roster=False):
     counts, seen = Counter(), set()
     stats = {'input': len(rows), 'included': 0, 'excluded': 0, 'unmapped': 0}
     for row in rows:
@@ -214,6 +220,9 @@ def aggregate(rows, mapping, day, station, home, *, include_previous=False, veri
         delivered = as_datetime(row.get('delivering_time'))
         valid_day = delivered and (delivered.date() <= day if include_previous else delivered.date() == day)
         if status not in (1, 5) or not valid_day:
+            stats['excluded'] += 1
+            continue
+        if enforce_roster and (verified_riders is None or sid not in verified_riders):
             stats['excluded'] += 1
             continue
         if not current_station_matches(row, station, home):
@@ -253,7 +262,7 @@ def prepare_onhold(settings, day):
     try:
         rows = client.fetch(day)
         verified = verify_external_riders(client, rows, settings, day)
-        pivot, stats = aggregate(rows, mapping, day, settings.station_id, '52-HCM SDD-01 Hub', verified_riders=verified)
+        pivot, stats = aggregate(rows, mapping, day, settings.station_id, '52-HCM SDD-01 Hub', verified_riders=verified, enforce_roster=True)
         logging.info('OH pivot: input=%s included=%s excluded=%s unmapped=%s cells=%s',
                      stats['input'], stats['included'], stats['excluded'], stats['unmapped'], len(pivot))
         return pivot, stats
@@ -286,7 +295,7 @@ def prepare_onhold_observations(settings, day, *, overnight=False, through_day=N
                 # Internal cutoff code 1 means Delivering; SPX uses 2 (1 is hub received).
                 row = {**row, 'order_status': 1 if str(row['order_status']) == '2' else 5}
             pivot, stats = aggregate([row], mapping, day, settings.station_id, '52-HCM SDD-01 Hub',
-                                     include_previous=overnight, verified_riders=verified)
+                                     include_previous=overnight, verified_riders=verified, enforce_roster=not overnight)
             if not stats['included']:
                 continue
             cell = pivot[0]

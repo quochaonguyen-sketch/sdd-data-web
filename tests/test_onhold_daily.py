@@ -143,7 +143,7 @@ class OHTests(unittest.TestCase):
         stamp=int(datetime.combine(today,datetime.min.time(),TZ).timestamp())+3600
         source=order('PRIVATE-ORDER-ABC',delivering_time=stamp,on_hold_time=stamp+1234,driver_id=123,driver_name='Test Rider')
         settings=SimpleNamespace(station_id='4232')
-        with patch('sdd_data.onhold_daily.load_coverage',return_value={}),patch('sdd_data.onhold_daily.OnholdClient') as client:
+        with patch('sdd_data.onhold_daily.load_coverage',return_value={}),patch('sdd_data.onhold_daily.load_station_riders',return_value={'123'}),patch('sdd_data.onhold_daily.OnholdClient') as client:
             client.return_value.fetch.return_value=[source]
             events,stats=prepare_onhold_observations(settings,today)
             again,_=prepare_onhold_observations(settings,today)

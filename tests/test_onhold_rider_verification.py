@@ -65,11 +65,26 @@ class VerificationFlowTests(unittest.TestCase):
             result = prepare_onhold_observations(SETTINGS, DAY)
         return result, client, roster
 
-    def test_current_station_keeps_assignment_and_never_reads_roster_or_detail(self):
-        (events, _), client, roster = self.run_scan([order(current_station_id=4232)], [])
-        self.assertEqual(events[0]['rider_code'], '999')
+    def test_current_station_known_roster_id_normalized_without_detail(self):
+        (events, _), client, roster = self.run_scan([order(current_station_id=4232,driver_id='00101')], [])
+        self.assertEqual(events[0]['rider_code'], '101')
         client.recipient_onhold.assert_not_called()
-        roster.assert_not_called()
+        roster.assert_called_once()
+
+    def test_current_station_outside_driver_is_checked_and_excluded(self):
+        (events, stats), client, _ = self.run_scan([order(current_station_id=4232)], [event(driver_id=202)])
+        self.assertEqual(events, [])
+        self.assertEqual(stats['excluded'], 1)
+        client.recipient_onhold.assert_called_once()
+
+    def test_current_station_missing_driver_is_rescued_from_exact_event(self):
+        (events, _), client, _ = self.run_scan([order(current_station_id=4232,driver_id=0)], [event()])
+        self.assertEqual(events[0]['rider_code'], '101')
+        client.recipient_onhold.assert_called_once()
+
+    def test_current_station_unknown_driver_api_error_never_publishes(self):
+        with self.assertRaisesRegex(RuntimeError, 'missing On_Hold event'):
+            self.run_scan([order(current_station_id=4232,driver_id=0)], [])
 
     def test_station_id_takes_priority_over_conflicting_name(self):
         (_, stats), client, roster = self.run_scan([order(current_station_name='52-HCM SDD-01 Hub')], [event()])
