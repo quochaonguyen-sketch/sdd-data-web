@@ -52,6 +52,17 @@ class WhTests(unittest.TestCase):
             datetime.fromtimestamp(ts + 60, TZ).isoformat())
         self.assertIsNone(pending_receive_timestamp([{'status': 7, 'timestamp': 'bad'}]))
 
+    def test_soc_received_is_cached_separately_without_overwriting_pending(self):
+        client=object.__new__(WhClient)
+        client.cache={}
+        ts=1793930400
+        client.tracking_events=Mock(return_value=[{'status':8,'timestamp':ts+60},{'status':7,'timestamp':ts}])
+        self.assertEqual(client.tracking('FIXTURE'),datetime.fromtimestamp(ts,TZ).isoformat())
+        self.assertEqual(client.cache['soc_received']['FIXTURE'],datetime.fromtimestamp(ts+60,TZ).isoformat())
+        client.tracking_events.return_value=[{'status':8,'timestamp':ts}]
+        self.assertIsNone(client.tracking('FALLBACK'))
+        self.assertEqual(client.cache['soc_received']['FALLBACK'],datetime.fromtimestamp(ts,TZ).isoformat())
+
     def test_soc_returned_from_station_search_supersedes_active_status(self):
         returned = order('RETURNED', 6)
         client = self.client([{'list': [returned], 'total': 1}])

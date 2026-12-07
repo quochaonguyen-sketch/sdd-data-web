@@ -146,7 +146,11 @@ class WhClient(SpxClient):
         return rows
 
     def tracking(self, sid):
-        return pending_receive_timestamp(self.tracking_events(sid))
+        events = self.tracking_events(sid)
+        received = tracking_timestamp(events, '8')
+        if received and hasattr(self, 'cache'):
+            self.cache.setdefault('soc_received', {})[sid] = received
+        return pending_receive_timestamp(events)
 
     def tracking_events(self, sid):
         from .retry import RETRYABLE_HTTP, wait_before_retry
@@ -237,6 +241,7 @@ def load_wh_cache(path, day):
     return {
         'day': day.isoformat(),
         'soc_pending': data.get('soc_pending', {}),
+        'soc_received': data.get('soc_received', {}),
         'soc_returned': data.get('soc_returned', {}),
         'known_past_delivered': past,
         'delivered_today': data.get('delivered_today', {}) if cached_day == day.isoformat() else {},
@@ -247,6 +252,7 @@ def save_wh_cache(path, cache):
     payload = {
         'day': cache['day'],
         'soc_pending': cache.get('soc_pending', {}),
+        'soc_received': cache.get('soc_received', {}),
         'soc_returned': cache.get('soc_returned', {}),
         'known_past_delivered': sorted(cache.get('known_past_delivered', set())),
         'delivered_today': cache.get('delivered_today', {}),
@@ -264,15 +270,17 @@ def resolve_soc_returns(client, orders, cache, workers):
             events = client.tracking_events(sid)
             returned = max((stamp for code in SOC_RETURNED_CODES
                             if (stamp := tracking_timestamp(events, code))), default=None)
-            return returned, pending_receive_timestamp(events)
+            return returned, pending_receive_timestamp(events), tracking_timestamp(events, '8')
 
         with ThreadPoolExecutor(max_workers=min(4, workers)) as pool:
-            for sid, (stamp, inbound) in zip(missing, pool.map(milestones, missing)):
+            for sid, (stamp, inbound, received) in zip(missing, pool.map(milestones, missing)):
                 if not stamp:
                     raise RuntimeError('WH: thiếu mốc hoàn SOC; giữ snapshot cũ.')
                 returned[sid] = int(datetime.fromisoformat(stamp).timestamp())
                 if inbound:
                     pending[sid] = inbound
+                if received:
+                    cache.setdefault('soc_received', {})[sid] = received
     return returned
 
 
@@ -315,6 +323,7 @@ def prepare_wh(settings, root=ROOT):
                     soc_cache[sid] = stamp
         for row in rows:
             row['soc_pending_at'] = soc_cache.get(row['shipment_id'])
+            row['soc_received_at'] = cache.get('soc_received', {}).get(row['shipment_id'])
         if datetime.now(TZ).date() != day:
             raise RuntimeError('WH: đổi ngày khi đang lấy dữ liệu; chạy lại.')
         delivered_today = cache.setdefault('delivered_today', {})
