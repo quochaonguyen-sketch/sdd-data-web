@@ -48,3 +48,18 @@ class RecheckTests(unittest.TestCase):
             client.return_value.recipient_onhold.assert_not_called()
         self.assertEqual(result['rider_updates'],[])
         self.assertEqual(result['unverified_events'],1)
+
+    @patch('sdd_data.onhold_recheck.time.sleep')
+    def test_historical_report_day_not_capture_day_controls_missing_time_fallback(self, sleep):
+        orders=[{'order_key':'a','order_code':'A','rider_code':'999','hour':-1,
+                 'onhold_at':None,'created_at':'2026-12-07T01:00:00Z'}]
+        source={'shipment_id':'A','current_station_id':9,'current_station_received_time':1796554860,
+                'on_hold_time':1796554800}
+        progress=[]
+        with patch('sdd_data.onhold_recheck.load_station_riders',return_value={'123'}),patch('sdd_data.onhold_recheck.OnholdClient') as client:
+            client.return_value.post.return_value={'total':1,'list':[source]}
+            result=recheck(SimpleNamespace(station_id='4232',supabase_url='https://test.supabase.co'),orders,'2026-12-06',lambda done,total:progress.append((done,total)))
+            client.return_value.recipient_onhold.assert_not_called()
+        self.assertEqual(result['day'],'2026-12-06')
+        self.assertEqual(result['unverified_events'],1)
+        self.assertEqual(progress,[(1,1)])

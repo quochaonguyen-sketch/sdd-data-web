@@ -3,14 +3,15 @@ import json
 import sys
 from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, date
 import time
 from .config import Settings
 from .onhold_daily import first, current_station_matches, load_station_riders, OnholdClient, select_onhold_rider
 from .transform import as_datetime, TZ
 
 
-def recheck(settings, orders):
+def recheck(settings, orders, day=None, progress=None):
+    report_date = date.fromisoformat(day) if day else datetime.now(TZ).date()
     roster = load_station_riders(settings)
     def check(batch):
         client = OnholdClient(settings)
@@ -41,7 +42,7 @@ def recheck(settings, orders):
                     # Legacy rows intentionally omitted onhold_at for a prior-day OH.
                     # The latest source OH must predate both report day and capture.
                     source_held = as_datetime(row.get('on_hold_time') or row.get('onhold_time'))
-                    report_day = datetime.fromisoformat(order['created_at'].replace('Z', '+00:00')).astimezone(TZ).date()
+                    report_day = report_date if day else captured.astimezone(TZ).date()
                     if source_held and source_held <= captured and source_held.date() < report_day:
                         held = source_held
                 if proven and held is not None:
@@ -66,8 +67,12 @@ def recheck(settings, orders):
         finally:
             client.close()
     with ThreadPoolExecutor(max_workers=1) as pool:
-        results = [r for batch in pool.map(check, [orders[i:i+24] for i in range(0,len(orders),24)]) for r in batch]
-    return {'day': str(datetime.now(TZ).date()), 'project': urlparse(settings.supabase_url).hostname.split('.')[0],
+        results = []
+        for batch in pool.map(check, [orders[i:i+24] for i in range(0,len(orders),24)]):
+            results.extend(batch)
+            if progress:
+                progress(len(results), len(orders))
+    return {'day': str(report_date), 'project': urlparse(settings.supabase_url).hostname.split('.')[0],
             'station': str(settings.station_id), 'checked': len(results),
             'outside_roster': sum(r['outside_roster'] for r in results),
             'other_station_now': sum(r['other_station_now'] for r in results),
@@ -79,7 +84,12 @@ def recheck(settings, orders):
 
 if __name__ == '__main__':
     try:
-        print(json.dumps(recheck(Settings.load(), json.load(sys.stdin))))
+        import argparse
+        parser = argparse.ArgumentParser()
+        parser.add_argument('--day')
+        args = parser.parse_args()
+        print(json.dumps(recheck(Settings.load(), json.load(sys.stdin), args.day,
+            lambda done,total: print(f'OH progress: {done}/{total}', file=sys.stderr, flush=True))))
     except Exception as error:
         if isinstance(error, RuntimeError) and str(error).startswith('OH '):
             print(str(error), file=sys.stderr)
