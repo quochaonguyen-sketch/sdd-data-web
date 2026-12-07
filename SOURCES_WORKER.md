@@ -4,7 +4,7 @@
 
 WH/iPhone ưu tiên `config/mappings/wh-coverage.csv` nếu file tồn tại, không đọc Sheet hoặc cache Coverage SA cho nguồn này. File ngày 07/12/2026 được nhập nguyên bản từ `SDD Hub - Cover new SA DVHC moi (1).csv`, SHA256 `e4b310098045bf1ca260665178dd6ecab9d7cd18e7218530def08f133f237fa5`.
 
-Khu vực lấy trực tiếp từ cột `Khu vực v2`, không áp lại bảng chia quận cũ. File có 303 dòng KV1–KV5 và 63 dòng SPF; SPF hoặc mã không khớp được giữ `UNRESOLVED`, không đoán sang KV khác. Nhận cả Zone ID cũ/mới và mã kèm hub; mã có nhiều địa bàn phải khớp thêm quận/phường. Các nguồn khác vẫn dùng mapping trước đó. Đồng bộ cả file CSV và mã nguồn sang máy worker để các lượt WH tiếp theo dùng cùng mapping.
+Khu vực ưu tiên cột `Khu vực v2`, không áp lại bảng chia quận cũ. File có 303 dòng KV1–KV5 và 63 dòng SPF. Nhận cả Zone ID cũ/mới và mã kèm hub; mã có nhiều địa bàn phải khớp thêm quận/phường. Với đơn vẫn chưa có KV, đối chiếu `driver_id` bằng ID số chuẩn hóa với `riders.rider_code` và lấy `riders.kv` duy nhất trong KV1–KV5. Không suy ID từ tên, không đổi KV đã rõ, không suy quận/phường từ rider. ID trống/0, thiếu trong roster hoặc có KV xung đột giữ `UNRESOLVED`. Các nguồn khác vẫn dùng mapping trước đó. Đồng bộ cả file CSV và mã nguồn sang máy worker để các lượt WH tiếp theo dùng cùng mapping.
 
 Lượt chạy một lần được sở hữu riêng trong hàng đợi WH, dùng `sdd_data.wh_once` để giữ heartbeat và thực thi `source_job` hiện có. Không khởi động thêm daemon hoặc nhận tác vụ của nguồn khác. Lịch tự động không thay đổi.
 

@@ -8,7 +8,7 @@ from pathlib import Path
 import time
 import requests
 
-from .clients import AuthenticationError, SpxClient, load_coverage
+from .clients import AuthenticationError, SpxClient, WebsiteStore, load_coverage
 from .config import ROOT, Settings
 from .onhold_daily import first, REASONS
 from .pickup_cache import read_cache, write_cache
@@ -298,6 +298,47 @@ def load_wh_coverage(settings, root):
     return load_coverage(settings,cache_dir=Path(root)/'data'),False
 
 
+def normalized_driver_id(value):
+    code=str(value or '').strip()
+    return str(int(code)) if code.isascii() and code.isdigit() and int(code)>0 else None
+
+
+class WhRiderStore(WebsiteStore):
+    tables=('riders',)
+
+
+def load_wh_rider_areas(settings):
+    store=WhRiderStore(settings)
+    candidates={}
+    try:
+        offset=0
+        while True:
+            page=store.request('GET','riders',{'select':'rider_code,kv','order':'id.asc',
+                                            'offset':str(offset),'limit':'500'})
+            if not isinstance(page,list) or any(not isinstance(row,dict) for row in page):
+                raise RuntimeError('WH: invalid rider directory; retained previous snapshot.')
+            for row in page:
+                code=normalized_driver_id(row.get('rider_code'))
+                if code:
+                    candidates.setdefault(code,set()).add(row.get('kv'))
+            if len(page)<500:break
+            offset+=len(page)
+        areas={code:next(iter(values)) for code,values in candidates.items()
+               if len(values)==1 and next(iter(values)) in ('KV1','KV2','KV3','KV4','KV5')}
+        if not areas:
+            raise RuntimeError('WH: empty rider directory; retained previous snapshot.')
+        return areas
+    finally:
+        store.session.close()
+
+
+def assign_wh_rider_areas(rows,areas):
+    """Only resolve missing geography by exact rider ID, never by rider name."""
+    return [{**row,'area':areas[normalized_driver_id(row.get('driver_id'))]}
+            if row.get('area') not in ('KV1','KV2','KV3','KV4','KV5')
+            and normalized_driver_id(row.get('driver_id')) in areas else row for row in rows]
+
+
 def prepare_wh(settings, root=ROOT):
     day = datetime.now(TZ).date()
     root = Path(root)
@@ -326,6 +367,8 @@ def prepare_wh(settings, root=ROOT):
             if as_datetime(returned_at[sid]).date() != day:
                 del merged[sid]
         rows = build_rows(list(merged.values()), mapping, day,authoritative_mapping=authoritative)
+        if any(row['area']=='UNRESOLVED' for row in rows):
+            rows=assign_wh_rider_areas(rows,load_wh_rider_areas(settings))
         soc_cache = cache.setdefault('soc_pending', {})
         missing_ids = [r['shipment_id'] for r in rows
                        if r['raw_status'] != STATUSES[SOC_RETURNED] and not soc_cache.get(r['shipment_id'])]
