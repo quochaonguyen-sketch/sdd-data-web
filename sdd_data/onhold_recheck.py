@@ -8,6 +8,29 @@ import time
 from .config import Settings
 from .onhold_daily import first, current_station_matches, load_station_riders, OnholdClient, select_onhold_rider
 from .transform import as_datetime, TZ
+from .wh_tracking import WhClient
+
+
+def station_at_capture(events, captured):
+    latest, stations = None, set()
+    pending = list(events)
+    while pending:
+        event = pending.pop()
+        if not isinstance(event, dict):
+            continue
+        for key in ('children', 'event_children'):
+            if isinstance(event.get(key), list):
+                pending.extend(event[key])
+        stamp = as_datetime(event.get('timestamp'))
+        station = str(event.get('station_id') or '')
+        if not stamp or stamp > captured or not station.isdigit() or int(station) <= 0:
+            continue
+        if latest is None or stamp > latest:
+            latest, stations = stamp, set()
+        if stamp == latest:
+            # Only physical receipt milestones establish station membership.
+            stations.add(station if str(event.get('status')) in ('1','8','10','6','58') else None)
+    return next(iter(stations)) if len(stations) == 1 else None
 
 
 def recheck(settings, orders, day=None, progress=None):
@@ -15,6 +38,7 @@ def recheck(settings, orders, day=None, progress=None):
     roster = load_station_riders(settings)
     def check(batch):
         client = OnholdClient(settings)
+        tracking = None
         try:
             codes = [o['order_code'] for o in batch]
             body = client.post({'count': 24, 'page_no': 1, 'search_id_list': codes})
@@ -38,14 +62,14 @@ def recheck(settings, orders, day=None, progress=None):
                 event_name = None
                 held = (datetime.fromisoformat(order['onhold_at'].replace('Z', '+00:00'))
                         if order.get('onhold_at') else None)
-                if proven and held is None and order.get('hour') == -1:
+                if other and held is None and order.get('hour') == -1:
                     # Legacy rows intentionally omitted onhold_at for a prior-day OH.
                     # The latest source OH must predate both report day and capture.
                     source_held = as_datetime(row.get('on_hold_time') or row.get('onhold_time'))
                     report_day = report_date if day else captured.astimezone(TZ).date()
                     if source_held and source_held <= captured and source_held.date() < report_day:
                         held = source_held
-                if proven and held is not None:
+                if other and held is not None:
                     sid = first(row, 'shipment_id', 'sls_tracking_number')
                     history = client.recipient_onhold(sid)
                     time.sleep(0.35)
@@ -56,6 +80,11 @@ def recheck(settings, orders, day=None, progress=None):
                     except RuntimeError:
                         # Missing/ambiguous historical events cannot justify deleting a saved observation.
                         pass
+                if other and not proven and event_code is not None and event_code not in roster:
+                    if tracking is None:
+                        tracking = WhClient(settings)
+                    historical_station = station_at_capture(tracking.tracking_events(first(row,'shipment_id','sls_tracking_number')), captured)
+                    proven = historical_station is not None and historical_station != str(settings.station_id)
                 results.append({'order_key': order['order_key'], 'outside_roster': order['rider_code'] not in roster,
                                 'other_station_now': other, 'other_station_at_capture': proven,
                                 'unverified_event': proven and event_code is None,
@@ -66,6 +95,8 @@ def recheck(settings, orders, day=None, progress=None):
             return results
         finally:
             client.close()
+            if tracking is not None:
+                tracking.close()
     with ThreadPoolExecutor(max_workers=1) as pool:
         results = []
         for batch in pool.map(check, [orders[i:i+24] for i in range(0,len(orders),24)]):
@@ -76,7 +107,7 @@ def recheck(settings, orders, day=None, progress=None):
             'station': str(settings.station_id), 'checked': len(results),
             'outside_roster': sum(r['outside_roster'] for r in results),
             'other_station_now': sum(r['other_station_now'] for r in results),
-            'uncertain_non_sdd': sum(r['outside_roster'] and r['other_station_now'] and not r['other_station_at_capture'] for r in results),
+            'uncertain_non_sdd': sum(r['outside_roster'] and r['other_station_now'] and not r['other_station_at_capture'] and not r['rider_update'] for r in results),
             'unverified_events': sum(r['unverified_event'] for r in results),
             'rider_updates': [r['rider_update'] for r in results if r['rider_update']],
             'remove_keys': [r['order_key'] for r in results if r['remove']]}
