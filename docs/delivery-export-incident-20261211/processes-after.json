@@ -1,0 +1,12 @@
+﻿[
+    {
+        "ProcessId":  20424,
+        "ParentProcessId":  20436,
+        "CommandLine":  "C:\\code\\sdd-web-data\\.venv\\Scripts\\python.exe -u -m sdd_data.source_worker --concurrency 2"
+    },
+    {
+        "ProcessId":  10456,
+        "ParentProcessId":  20424,
+        "CommandLine":  "\"C:\\Users\\SPXVN19681\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -u -m sdd_data.source_worker --concurrency 2"
+    }
+]

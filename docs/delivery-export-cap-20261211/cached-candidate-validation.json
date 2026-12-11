@@ -1,0 +1,348 @@
+[
+  {
+    "job_id": "9c74deca-5448-400e-ab62-c78c276c7e90",
+    "published": false,
+    "network_calls": 0,
+    "physical_rows": 11701,
+    "unique_rows": 11701,
+    "eligible_rows": 11699,
+    "stats": {
+      "input": 11701,
+      "new_ward_matched": 50,
+      "assigned_skipped": 1,
+      "unmapped": 1,
+      "included": 11699,
+      "unmapped_zones": {
+        "XÃ TÂN HÙNG-01": 1
+      },
+      "source_complete": true,
+      "reader": "received_export",
+      "collection_mode": "canonical_local_windows",
+      "actual_export_tasks": 1,
+      "reference_task": 26139745,
+      "canonical": {
+        "task_id": 26139745,
+        "physical_rows": 11701,
+        "unique_rows": 11701,
+        "parts": 1,
+        "part_cap": null,
+        "former_assumed_part_cap": 10000,
+        "assumed_part_cap_disproved": true,
+        "sha256": "24226bb6e986203a4f56b41d52e434578b8831ce2e988494b6a7d728d35e7127",
+        "proof": "successful exact-scope export, checksummed complete file, all physical parts/records strictly parsed within fixed budgets",
+        "evidence_limitation": "No independent server total or task-bound part manifest is available; successful-file provenance is not a server-total proof",
+        "independent_server_count_available": false,
+        "file_record_limit_zero_treated_as_unlimited": false,
+        "source_time_basis": "Received Time",
+        "source_export_created_at": 1796978768,
+        "source_export_updated_at": 1796978899
+      },
+      "temporal_skew": {
+        "collection_unique": 11701,
+        "canonical_unique": 11701,
+        "arrived_since_collection": 0,
+        "removed_since_collection": 0,
+        "changed_common": 0
+      },
+      "fetch": {
+        "source_complete": true,
+        "task_attempts": 10,
+        "initial_windows": 10,
+        "fetch_calls": 10,
+        "resumed_windows": 0,
+        "leaf_windows": [
+          {
+            "start": 1795769169,
+            "stop": 1795890128,
+            "task_id": 26139745,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1795890128,
+            "stop": 1796011088,
+            "task_id": 26139745,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796011088,
+            "stop": 1796132048,
+            "task_id": 26139745,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796132048,
+            "stop": 1796253008,
+            "task_id": 26139745,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796253008,
+            "stop": 1796373968,
+            "task_id": 26139745,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796373968,
+            "stop": 1796494928,
+            "task_id": 26139745,
+            "unique_rows": 5,
+            "csv_rows": 5
+          },
+          {
+            "start": 1796494928,
+            "stop": 1796615888,
+            "task_id": 26139745,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796615888,
+            "stop": 1796736848,
+            "task_id": 26139745,
+            "unique_rows": 10,
+            "csv_rows": 10
+          },
+          {
+            "start": 1796736848,
+            "stop": 1796857808,
+            "task_id": 26139745,
+            "unique_rows": 20,
+            "csv_rows": 20
+          },
+          {
+            "start": 1796857808,
+            "stop": 1796978768,
+            "task_id": 26139745,
+            "unique_rows": 11660,
+            "csv_rows": 11660
+          }
+        ],
+        "unique_rows": 11701
+      },
+      "time_field": "received_time",
+      "input_weight_unit": "kg",
+      "source_window": [
+        1795769169,
+        1796978768
+      ],
+      "coverage_cached_at": 1796971803.210454,
+      "prepare_seconds": 2.344,
+      "timing": {
+        "attempt": "2026-12-11T08:58:15.238183+00:00",
+        "elapsed_seconds": 2.406,
+        "seconds": {
+          "parse_cached_file_started": 0,
+          "parse_cached_file": 0.515,
+          "cached_task_reused": 0,
+          "validate_canonical_started": 0,
+          "validate_canonical": 0.422,
+          "collect_windows_started": 0,
+          "checkpoint_read_started": 0,
+          "checkpoint_read": 0.142,
+          "checkpoint_write_started": 0,
+          "checkpoint_write": 0.529,
+          "collect_windows": 0.734,
+          "transform_inventory_started": 0,
+          "transform_inventory": 0.594,
+          "prepared": 0
+        },
+        "counts": {
+          "parse_cached_file_started": 1,
+          "parse_cached_file": 1,
+          "cached_task_reused": 1,
+          "validate_canonical_started": 1,
+          "validate_canonical": 1,
+          "collect_windows_started": 1,
+          "checkpoint_read_started": 10,
+          "checkpoint_read": 10,
+          "checkpoint_write_started": 10,
+          "checkpoint_write": 10,
+          "collect_windows": 1,
+          "transform_inventory_started": 1,
+          "transform_inventory": 1,
+          "prepared": 1
+        },
+        "timing_note": "Nested spans overlap; server lifecycle is queue plus execution, not separately observable."
+      }
+    },
+    "normalized_output_sha256": "db28761f4fbe01f14d12e7d325bee42d8f68b40dd882bf48a0cea0c85bd7ffc1"
+  },
+  {
+    "job_id": "f27f3945-f46c-4fcf-abc2-1b0974ccb8ec",
+    "published": false,
+    "network_calls": 0,
+    "physical_rows": 13291,
+    "unique_rows": 13291,
+    "eligible_rows": 13289,
+    "stats": {
+      "input": 13291,
+      "new_ward_matched": 52,
+      "assigned_skipped": 1,
+      "unmapped": 1,
+      "included": 13289,
+      "unmapped_zones": {
+        "XÃ TÂN HÙNG-01": 1
+      },
+      "source_complete": true,
+      "reader": "received_export",
+      "collection_mode": "canonical_local_windows",
+      "actual_export_tasks": 1,
+      "reference_task": 26139881,
+      "canonical": {
+        "task_id": 26139881,
+        "physical_rows": 13291,
+        "unique_rows": 13291,
+        "parts": 1,
+        "part_cap": null,
+        "former_assumed_part_cap": 10000,
+        "assumed_part_cap_disproved": true,
+        "sha256": "5343ab7b1f2e56fd7f9b4bb93e74d7ecf1ca81fb53f4363d4f353544ce414fe3",
+        "proof": "successful exact-scope export, checksummed complete file, all physical parts/records strictly parsed within fixed budgets",
+        "evidence_limitation": "No independent server total or task-bound part manifest is available; successful-file provenance is not a server-total proof",
+        "independent_server_count_available": false,
+        "file_record_limit_zero_treated_as_unlimited": false,
+        "source_time_basis": "Received Time",
+        "source_export_created_at": 1796979007,
+        "source_export_updated_at": 1796979153
+      },
+      "temporal_skew": {
+        "collection_unique": 13291,
+        "canonical_unique": 13291,
+        "arrived_since_collection": 0,
+        "removed_since_collection": 0,
+        "changed_common": 0
+      },
+      "fetch": {
+        "source_complete": true,
+        "task_attempts": 10,
+        "initial_windows": 10,
+        "fetch_calls": 10,
+        "resumed_windows": 0,
+        "leaf_windows": [
+          {
+            "start": 1795769407,
+            "stop": 1795890366,
+            "task_id": 26139881,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1795890366,
+            "stop": 1796011326,
+            "task_id": 26139881,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796011326,
+            "stop": 1796132286,
+            "task_id": 26139881,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796132286,
+            "stop": 1796253246,
+            "task_id": 26139881,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796253246,
+            "stop": 1796374206,
+            "task_id": 26139881,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796374206,
+            "stop": 1796495166,
+            "task_id": 26139881,
+            "unique_rows": 5,
+            "csv_rows": 5
+          },
+          {
+            "start": 1796495166,
+            "stop": 1796616126,
+            "task_id": 26139881,
+            "unique_rows": 1,
+            "csv_rows": 1
+          },
+          {
+            "start": 1796616126,
+            "stop": 1796737086,
+            "task_id": 26139881,
+            "unique_rows": 10,
+            "csv_rows": 10
+          },
+          {
+            "start": 1796737086,
+            "stop": 1796858046,
+            "task_id": 26139881,
+            "unique_rows": 20,
+            "csv_rows": 20
+          },
+          {
+            "start": 1796858046,
+            "stop": 1796979006,
+            "task_id": 26139881,
+            "unique_rows": 13250,
+            "csv_rows": 13250
+          }
+        ],
+        "unique_rows": 13291
+      },
+      "time_field": "received_time",
+      "input_weight_unit": "kg",
+      "source_window": [
+        1795769407,
+        1796979006
+      ],
+      "coverage_cached_at": 1796971803.210454,
+      "prepare_seconds": 3.641,
+      "timing": {
+        "attempt": "2026-12-11T08:58:18.374949+00:00",
+        "elapsed_seconds": 3.781,
+        "seconds": {
+          "parse_cached_file_started": 0,
+          "parse_cached_file": 0.719,
+          "cached_task_reused": 0,
+          "validate_canonical_started": 0,
+          "validate_canonical": 0.578,
+          "collect_windows_started": 0,
+          "checkpoint_read_started": 0,
+          "checkpoint_read": 0.126,
+          "checkpoint_write_started": 0,
+          "checkpoint_write": 0.781,
+          "collect_windows": 1.265,
+          "transform_inventory_started": 0,
+          "transform_inventory": 0.89,
+          "prepared": 0
+        },
+        "counts": {
+          "parse_cached_file_started": 1,
+          "parse_cached_file": 1,
+          "cached_task_reused": 1,
+          "validate_canonical_started": 1,
+          "validate_canonical": 1,
+          "collect_windows_started": 1,
+          "checkpoint_read_started": 10,
+          "checkpoint_read": 10,
+          "checkpoint_write_started": 10,
+          "checkpoint_write": 10,
+          "collect_windows": 1,
+          "transform_inventory_started": 1,
+          "transform_inventory": 1,
+          "prepared": 1
+        },
+        "timing_note": "Nested spans overlap; server lifecycle is queue plus execution, not separately observable."
+      }
+    },
+    "normalized_output_sha256": "78905411e1da8376cd7249c921e3e7f8b2612c0d3646c8be5161e3be1b5ba548"
+  }
+]

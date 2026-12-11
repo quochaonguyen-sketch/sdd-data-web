@@ -1,0 +1,86 @@
+--- before/sdd_data/pickup_dual.py
++++ sdd_data/pickup_dual.py
+@@ -1,15 +1,11 @@
+ """Pickup inventory-only durable intent. Source acceptance and dual completion are distinct."""
+ import json
+-import os
++import logging
+ import sqlite3
+ from pathlib import Path
+ from .delivery_dual import DualPending
+ 
+-# Owner-directed defer (2026-12-11): Supabase already accepts pickup publishes but
+-# Cloudflare receipt ACK is stuck. Keep local/server journals pending for later
+-# reconcile; do not block publish completion on Cloudflare. Re-enable dual-write by
+-# setting PICKUP_DEFER_CLOUDFLARE=0 (env) and restarting the worker/job.
+-PICKUP_DEFER_CLOUDFLARE = os.environ.get('PICKUP_DEFER_CLOUDFLARE', '1') == '1'
++log = logging.getLogger(__name__)
+ 
+ 
+ class PickupJournal:
+@@ -50,11 +46,12 @@
+         self.db.close()
+ 
+ 
+-def _deferred_source_commit(receipt):
+-    return (PICKUP_DEFER_CLOUDFLARE
+-            and isinstance(receipt, dict)
+-            and receipt.get('source_committed') is True
+-            and receipt.get('cloudflare_committed') is not True)
++def _pending(receipt):
++    # Only protocol metadata belongs in logs, never the business rows or secrets.
++    log.info('Pickup dual receipt pending: seq=%s parts=%s rows=%s bytes=%s attempts=%s code=%s',
++             receipt.get('seq'), receipt.get('parts'), receipt.get('source_rows'),
++             receipt.get('source_bytes'), receipt.get('attempts'), receipt.get('error_code'))
++    raise DualPending('Cloudflare receipt pending')
+ 
+ 
+ def publish_pickup(boundary, journal, areas, prepare):
+@@ -64,9 +61,7 @@
+             boundary.begin()
+             if journal.receipt(boundary.job, receipt):
+                 return receipt
+-            if _deferred_source_commit(receipt):
+-                return receipt
+-            raise DualPending('Cloudflare receipt pending')
++            _pending(receipt)
+         payload = journal.get(boundary.job)
+         if payload and payload.get('server_accepted'):
+             raise DualPending('Previously accepted server receipt unavailable')
+@@ -83,9 +78,7 @@
+         receipt = boundary.control.rpc('pickup_dual_status', p_job=boundary.job)
+         if receipt and journal.receipt(boundary.job, receipt):
+             return receipt
+-        if _deferred_source_commit(receipt):
+-            return receipt
+-        raise DualPending('Cloudflare receipt pending')
++        _pending(receipt or {})
+     except DualPending:
+         raise
+     except Exception as error:
+--- before/tests/test_pickup_dual.py
++++ tests/test_pickup_dual.py
+@@ -57,6 +57,23 @@
+         self.receipt = {'state': 'complete', 'source_committed': True, 'cloudflare_committed': True}
+         self.assertEqual(publish_pickup(self.boundary, self.j, ('KV1',), self.prepare), self.receipt)
+         self.assertEqual(self.prepared, 0)
++
++    def test_successful_source_response_still_waits_for_cloudflare(self):
++        def rpc(name, **payload):
++            self.calls.append((name, payload))
++            if name == 'pickup_dual_status':
++                return self.receipt
++            self.receipt = {'state': 'pending', 'source_committed': True, 'cloudflare_committed': False}
++            return 1
++
++        self.boundary.control.rpc = rpc
++        with self.assertRaises(DualPending):
++            publish_pickup(self.boundary, self.j, ('KV1',), self.prepare)
++        self.assertEqual(self.j.db.execute('SELECT state FROM intents').fetchone()[0], 'pending')
++        self.receipt = {'state': 'complete', 'source_committed': True, 'cloudflare_committed': True}
++        publish_pickup(self.boundary, self.j, ('KV1',), self.prepare)
++        self.assertEqual(self.prepared, 1)
++        self.assertEqual(sum(name == 'publish_central_pickup' for name, _ in self.calls), 1)
+ 
+     def test_uuid_payload_immutable(self):
+         self.j.save('fixture', {'rows': [], 'snapshot': 'fixture', 'at': '2026-12-10T00:00:00+07:00', 'areas': ['KV1'], 'complete': True})

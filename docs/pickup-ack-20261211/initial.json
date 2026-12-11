@@ -1,0 +1,883 @@
+{
+  "at": "2026-12-11T08:37:37.114Z",
+  "http": [
+    {
+      "resource": "d1/database/92e91228-9558-41c9-8f13-b8b8fc2926f3",
+      "status": 200,
+      "cf_ray": "a6832b1dfdc34098-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "d1/database/92e91228-9558-41c9-8f13-b8b8fc2926f3",
+      "status": 200,
+      "cf_ray": "a6832b21bff54098-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "d1/database/92e91228-9558-41c9-8f13-b8b8fc2926f3",
+      "status": 200,
+      "cf_ray": "a6832b2368fa4098-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "d1/database/92e91228-9558-41c9-8f13-b8b8fc2926f3",
+      "status": 200,
+      "cf_ray": "a6832b24aa314098-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "d1/database/92e91228-9558-41c9-8f13-b8b8fc2926f3",
+      "status": 200,
+      "cf_ray": "a6832b25eafb4098-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "workers/scripts/sdd-pickup-dual-sync",
+      "status": 200,
+      "cf_ray": "a6832b273bb84098-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "workers/scripts/sdd-pickup-dual-sync",
+      "status": 200,
+      "cf_ray": "a6832b3049fa4098-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "workers/scripts/sdd-pickup-dual-sync",
+      "status": 200,
+      "cf_ray": "a6832b36fde04098-SIN",
+      "success": true,
+      "errors": []
+    }
+  ],
+  "publications": [
+    {
+      "seq": "9",
+      "request_id": "2ee9306d-5493-4c4d-890c-e942b9777ca3",
+      "job_id": "2ee9306d-5493-4c4d-890c-e942b9777ca3",
+      "digest": "45ef91b1ffe6d85c1e26f4e742880c2b0398c1ae4abf001152a64db08719109a",
+      "source_checksum": "085f924a4ab3733ec60f0552b5a1424c1fd917ec876e31e3291315f104d70f8a",
+      "source_count": 14168,
+      "source_bytes": 12437568,
+      "parts": 2073,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-10 09:51:08.307249+00",
+      "accepted_at": "2026-12-10 09:51:08.307249+00",
+      "cloudflare_at": "2026-12-10 09:55:21.505692+00",
+      "compacted": true
+    },
+    {
+      "seq": "8",
+      "request_id": "e42dd641-be9c-4037-af4f-4eae27d464f7",
+      "job_id": "e42dd641-be9c-4037-af4f-4eae27d464f7",
+      "digest": "6fe28c890f786180ef375dee89cde8c3eee2c168890572c67bbf95f3a4f6a4c9",
+      "source_checksum": "b12a5f7b5e6324c12d38b8367b8146d79c7499a2af4451f8fed472c17e8d007e",
+      "source_count": 14168,
+      "source_bytes": 12437568,
+      "parts": 2073,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-10 09:29:30.317374+00",
+      "accepted_at": "2026-12-10 09:29:30.317373+00",
+      "cloudflare_at": "2026-12-10 09:33:06.734778+00",
+      "compacted": true
+    },
+    {
+      "seq": "7",
+      "request_id": "6fa7a819-258e-40a4-bb91-a51de35b7765",
+      "job_id": "6fa7a819-258e-40a4-bb91-a51de35b7765",
+      "digest": "cc0afc56d28bad066b321c84765caa45cab0774b142dfd30a8b7c50173418c2e",
+      "source_checksum": "dabe34cd1da6b8d2d5fb095fe6abdca7d5ee1ddc8c808e976d404d69f98ca753",
+      "source_count": 14173,
+      "source_bytes": 12442359,
+      "parts": 2074,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-10 08:51:33.377114+00",
+      "accepted_at": "2026-12-10 08:51:33.377114+00",
+      "cloudflare_at": "2026-12-10 08:55:28.13182+00",
+      "compacted": true
+    },
+    {
+      "seq": "6",
+      "request_id": "9350293d-14b7-473f-9ee4-df5f8c4ae918",
+      "job_id": "9350293d-14b7-473f-9ee4-df5f8c4ae918",
+      "digest": "e75d24bd56f3dd22a376f99185a5e4e58d12b669a57e5c76ec05ac7b3731a5fb",
+      "source_checksum": "d2b7aed7ad5ed32382cfe200f67790bc30876ee72b425f7cd72fcea7d1e65c27",
+      "source_count": 14612,
+      "source_bytes": 12851660,
+      "parts": 2142,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-10 08:29:13.21087+00",
+      "accepted_at": "2026-12-10 08:29:13.21087+00",
+      "cloudflare_at": "2026-12-10 08:33:15.936186+00",
+      "compacted": true
+    },
+    {
+      "seq": "5",
+      "request_id": "aa5ac152-6792-441b-945c-c2cb7ffe4aa4",
+      "job_id": "aa5ac152-6792-441b-945c-c2cb7ffe4aa4",
+      "digest": "4a43206a051431bf9e1409f38b9f536af6c657c7c45c6db4b792645bef7a9627",
+      "source_checksum": "e66600c05cb16d06c86303730cd97392b87788949660788396cffacb8212f99c",
+      "source_count": 17696,
+      "source_bytes": 15760012,
+      "parts": 2627,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-10 08:19:50.048376+00",
+      "accepted_at": "2026-12-10 08:19:50.048376+00",
+      "cloudflare_at": "2026-12-10 08:24:20.003618+00",
+      "compacted": true
+    },
+    {
+      "seq": "4",
+      "request_id": "cb20b4be-15ef-4159-90c3-8ecbf4378941",
+      "job_id": "cb20b4be-15ef-4159-90c3-8ecbf4378941",
+      "digest": "31c0fb3cdddb64da996407e83cb307f7ba1a7721e528c70e78c6925cd288e30b",
+      "source_checksum": "92d3d80c85f036750c3309e4649c75f8d8e81fc05967cd5966c7d723c95868f8",
+      "source_count": 25909,
+      "source_bytes": 23538521,
+      "parts": 3924,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-10 08:04:12.692688+00",
+      "accepted_at": "2026-12-10 08:04:12.692688+00",
+      "cloudflare_at": "2026-12-10 08:11:28.751035+00",
+      "compacted": true
+    },
+    {
+      "seq": "33",
+      "request_id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+      "job_id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+      "digest": "fa987bbb0a96b4ec35261edf7e23d66b212672b7f610622fc74efdf3c9485401",
+      "source_checksum": "e0857a0b54285e45dceb015ae457d502b118a6430a736ac9d588b60ec01aa7e8",
+      "source_count": 14050,
+      "source_bytes": 12329961,
+      "parts": 2056,
+      "state": "pending",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-11 08:35:56.691225+00",
+      "accepted_at": "2026-12-11 08:35:56.691225+00",
+      "cloudflare_at": null,
+      "compacted": false
+    },
+    {
+      "seq": "32",
+      "request_id": "17a4c303-c070-4688-adcc-8e0c37b5fc3b",
+      "job_id": "17a4c303-c070-4688-adcc-8e0c37b5fc3b",
+      "digest": "eec3f5db7056e7bc7d738a451cecba3fccb59dcb8c5d04595cd3f2c84cd36763",
+      "source_checksum": "960eb57c4b65f02c1cca9b2313967ad5996275bb888cf2fd3b685e5dc139e00b",
+      "source_count": 14445,
+      "source_bytes": 12703512,
+      "parts": 2118,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-11 08:27:42.308786+00",
+      "accepted_at": "2026-12-11 08:27:42.308786+00",
+      "cloudflare_at": "2026-12-11 08:31:15.836986+00",
+      "compacted": false
+    },
+    {
+      "seq": "31",
+      "request_id": "9b83d972-b272-4dd8-a0bf-cb65d6a022c6",
+      "job_id": "9b83d972-b272-4dd8-a0bf-cb65d6a022c6",
+      "digest": "e82fb5fdf4a129924c6c99d3c78ddf6e69828637ed6f5ff7a1eecc1e64f0d8b2",
+      "source_checksum": "8ec83132ec577b7c1aa7abc28d95ba0a2c93eaed7b2433e6796b1b3cc46fd1fa",
+      "source_count": 16578,
+      "source_bytes": 14712569,
+      "parts": 2453,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-11 08:19:28.950858+00",
+      "accepted_at": "2026-12-11 08:19:28.950857+00",
+      "cloudflare_at": "2026-12-11 08:23:23.87845+00",
+      "compacted": false
+    },
+    {
+      "seq": "30",
+      "request_id": "5bca9667-74a9-41af-bb5b-b01ffafd8c1a",
+      "job_id": "5bca9667-74a9-41af-bb5b-b01ffafd8c1a",
+      "digest": "39b8e931ec76e37fc09777639d7cbfb2e0362446b77501237ac31a4bd232f9cd",
+      "source_checksum": "792ce727d1398628f921c422c6a97e1f1b0d4fe969c80be91823abbdb9931df5",
+      "source_count": 20380,
+      "source_bytes": 18350534,
+      "parts": 3059,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-11 08:09:31.630533+00",
+      "accepted_at": "2026-12-11 08:09:31.630532+00",
+      "cloudflare_at": "2026-12-11 08:14:25.083092+00",
+      "compacted": true
+    },
+    {
+      "seq": "3",
+      "request_id": "b03db448-8704-41b6-8027-d8a581edcf8b",
+      "job_id": "b03db448-8704-41b6-8027-d8a581edcf8b",
+      "digest": "9d01aff9ea828405d409c55278591c5bd89c33f088019cc64160c71c21b041b6",
+      "source_checksum": "f4f9d08af8749b354e02819b985e77fa2111e284c2f86a101b240c274ca52f2f",
+      "source_count": 29627,
+      "source_bytes": 27089786,
+      "parts": 4516,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-10 07:41:41.901458+00",
+      "accepted_at": "2026-12-10 07:41:41.901457+00",
+      "cloudflare_at": "2026-12-10 07:49:25.298683+00",
+      "compacted": true
+    },
+    {
+      "seq": "29",
+      "request_id": "5a36b490-ee88-4301-ab44-88de976c9a82",
+      "job_id": "5a36b490-ee88-4301-ab44-88de976c9a82",
+      "digest": "d7bdf00e605f3b44dc6845c5a606a262a02859a92fe2acc22efe1d8095431a5a",
+      "source_checksum": "669ebb4874e9a39db5e6d30118ea4d9dd1c2e8f91fcba46f30d3a50d32db81ab",
+      "source_count": 24293,
+      "source_bytes": 22046919,
+      "parts": 3675,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-11 07:58:21.25352+00",
+      "accepted_at": "2026-12-11 07:58:21.25352+00",
+      "cloudflare_at": "2026-12-11 08:04:01.096997+00",
+      "compacted": true
+    },
+    {
+      "seq": "28",
+      "request_id": "5093cbe2-c6a7-46ba-a61b-fd0bc736bbcf",
+      "job_id": "5093cbe2-c6a7-46ba-a61b-fd0bc736bbcf",
+      "digest": "e61ee370810b5c22f456af97793237475f1772f769eb8b1ab8c33d01cb349230",
+      "source_checksum": "76b11ccf226fae4c8db9c63c07ec87f7275330590e7b87c85b26a59b8762f29c",
+      "source_count": 27667,
+      "source_bytes": 25352387,
+      "parts": 4226,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-11 07:41:22.952147+00",
+      "accepted_at": "2026-12-11 07:41:22.952147+00",
+      "cloudflare_at": "2026-12-11 07:48:38.13455+00",
+      "compacted": true
+    },
+    {
+      "seq": "27",
+      "request_id": "9a2616ab-d17e-484e-98b9-5aa250a74597",
+      "job_id": "9a2616ab-d17e-484e-98b9-5aa250a74597",
+      "digest": "5697cbab1ad342d1dbc9dace298738bbc84ec7f11b12c4de267dcbc81c19185c",
+      "source_checksum": "396d912265af15defef0ac8d79db98f1a3e1ea66b87de642e6e79d1c07f6e7d3",
+      "source_count": 29733,
+      "source_bytes": 27234975,
+      "parts": 4540,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "next_attempt_at": "2026-12-11 07:17:11.978204+00",
+      "accepted_at": "2026-12-11 07:17:11.978203+00",
+      "cloudflare_at": "2026-12-11 07:25:51.745441+00",
+      "compacted": true
+    }
+  ],
+  "jobs": [
+    {
+      "detail": {
+        "id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+        "phase": "queued",
+        "events": [
+          {
+            "at": "2026-12-11T08:35:15.356531+00:00",
+            "message": "Đã nhận lệnh chạy từ web"
+          },
+          {
+            "at": "2026-12-11T08:35:15.819092+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:35:43.467457+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:35:57.665888+00:00",
+            "reason": "cloudflare_pending",
+            "message": "Dual write pending",
+            "publication": "0544d6db-2b61-470a-8f13-3cb232d629e6"
+          },
+          {
+            "at": "2026-12-11T08:37:03.036115+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:37:04.527111+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:37:04.773544+00:00",
+            "reason": "cloudflare_pending",
+            "message": "Dual write pending",
+            "publication": "0544d6db-2b61-470a-8f13-3cb232d629e6"
+          }
+        ],
+        "status": "QUEUED",
+        "message": "Supabase đã nhận; Cloudflare đang chờ xác nhận. Giữ nguyên lần ghi để thử lại.",
+        "source_id": "pickup_inventory",
+        "worker_id": null,
+        "started_at": null,
+        "finished_at": null,
+        "lease_until": null,
+        "report_date": "2026-12-11",
+        "retry_count": 2,
+        "requested_at": "2026-12-11T08:35:15.356531+00:00",
+        "requested_by": "643a8c3f-3b70-4b8a-94b8-64c0b713e0c7",
+        "legacy_job_id": "478429ed-7dd4-4b7f-8320-43c67711c9e6",
+        "retry_not_before": "2026-12-11T08:39:04.773575+00:00"
+      }
+    },
+    {
+      "detail": {
+        "id": "17a4c303-c070-4688-adcc-8e0c37b5fc3b",
+        "phase": "finished",
+        "events": [
+          {
+            "at": "2026-12-11T08:26:52.955054+00:00",
+            "message": "Đã nhận lệnh chạy từ web"
+          },
+          {
+            "at": "2026-12-11T08:26:53.201095+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:27:28.129309+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:27:43.072914+00:00",
+            "reason": "cloudflare_pending",
+            "message": "Dual write pending",
+            "publication": "17a4c303-c070-4688-adcc-8e0c37b5fc3b"
+          },
+          {
+            "at": "2026-12-11T08:28:44.356325+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:28:45.771962+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:28:46.055314+00:00",
+            "reason": "cloudflare_pending",
+            "message": "Dual write pending",
+            "publication": "17a4c303-c070-4688-adcc-8e0c37b5fc3b"
+          },
+          {
+            "at": "2026-12-11T08:30:49.347086+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:30:51.048751+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:30:51.369483+00:00",
+            "reason": "cloudflare_pending",
+            "message": "Dual write pending",
+            "publication": "17a4c303-c070-4688-adcc-8e0c37b5fc3b"
+          },
+          {
+            "at": "2026-12-11T08:35:08.556953+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:35:10.182354+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:35:10.430115+00:00",
+            "message": "Đồng bộ thành công"
+          }
+        ],
+        "status": "SUCCEEDED",
+        "message": "Đồng bộ thành công",
+        "source_id": "pickup_inventory",
+        "worker_id": "3KL9XL4-00922945a1fe",
+        "started_at": "2026-12-11T08:35:08.556953+00:00",
+        "finished_at": "2026-12-11T08:35:10.430115+00:00",
+        "lease_until": null,
+        "report_date": "2026-12-11",
+        "retry_count": 3,
+        "requested_at": "2026-12-11T08:26:52.955054+00:00",
+        "requested_by": "643a8c3f-3b70-4b8a-94b8-64c0b713e0c7",
+        "legacy_job_id": "22cd2bb6-d457-4eb1-a8c5-9597914a05f1",
+        "retry_not_before": "2026-12-11T08:34:51.37072+00:00"
+      }
+    },
+    {
+      "detail": {
+        "id": "9b83d972-b272-4dd8-a0bf-cb65d6a022c6",
+        "phase": "finished",
+        "events": [
+          {
+            "at": "2026-12-11T08:18:17.627155+00:00",
+            "message": "Đã nhận lệnh chạy từ web"
+          },
+          {
+            "at": "2026-12-11T08:18:49.508023+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:19:10.657218+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:19:30.899271+00:00",
+            "reason": "cloudflare_pending",
+            "message": "Dual write pending",
+            "publication": "9b83d972-b272-4dd8-a0bf-cb65d6a022c6"
+          },
+          {
+            "at": "2026-12-11T08:20:33.323485+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:20:34.650896+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:20:34.895503+00:00",
+            "reason": "cloudflare_pending",
+            "message": "Dual write pending",
+            "publication": "9b83d972-b272-4dd8-a0bf-cb65d6a022c6"
+          },
+          {
+            "at": "2026-12-11T08:22:40.986641+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:22:42.405853+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:22:42.761153+00:00",
+            "reason": "cloudflare_pending",
+            "message": "Dual write pending",
+            "publication": "9b83d972-b272-4dd8-a0bf-cb65d6a022c6"
+          },
+          {
+            "at": "2026-12-11T08:26:45.939498+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:26:47.234783+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:26:47.525766+00:00",
+            "message": "Đồng bộ thành công"
+          }
+        ],
+        "status": "SUCCEEDED",
+        "message": "Đồng bộ thành công",
+        "source_id": "pickup_inventory",
+        "worker_id": "3KL9XL4-00922945a1fe",
+        "started_at": "2026-12-11T08:26:45.939498+00:00",
+        "finished_at": "2026-12-11T08:26:47.525766+00:00",
+        "lease_until": null,
+        "report_date": "2026-12-11",
+        "retry_count": 3,
+        "requested_at": "2026-12-11T08:18:17.627155+00:00",
+        "requested_by": "643a8c3f-3b70-4b8a-94b8-64c0b713e0c7",
+        "legacy_job_id": "7598c55e-d965-4d32-ac9a-765b60810af2",
+        "retry_not_before": "2026-12-11T08:26:42.761761+00:00"
+      }
+    }
+  ],
+  "locks": [],
+  "pu_head": [
+    {
+      "singleton": 1,
+      "seq": 32,
+      "request_id": "17a4c303-c070-4688-adcc-8e0c37b5fc3b",
+      "version": "960eb57c4b65f02c1cca9b2313967ad5996275bb888cf2fd3b685e5dc139e00b",
+      "rows": 14445
+    }
+  ],
+  "pu_receipts": [
+    {
+      "seq": 32,
+      "request_id": "17a4c303-c070-4688-adcc-8e0c37b5fc3b",
+      "digest": "eec3f5db7056e7bc7d738a451cecba3fccb59dcb8c5d04595cd3f2c84cd36763",
+      "version": "960eb57c4b65f02c1cca9b2313967ad5996275bb888cf2fd3b685e5dc139e00b",
+      "rows": 14445,
+      "accepted_at": "2026-12-11 08:27:42.308786+00"
+    },
+    {
+      "seq": 31,
+      "request_id": "9b83d972-b272-4dd8-a0bf-cb65d6a022c6",
+      "digest": "e82fb5fdf4a129924c6c99d3c78ddf6e69828637ed6f5ff7a1eecc1e64f0d8b2",
+      "version": "8ec83132ec577b7c1aa7abc28d95ba0a2c93eaed7b2433e6796b1b3cc46fd1fa",
+      "rows": 16578,
+      "accepted_at": "2026-12-11 08:19:28.950857+00"
+    },
+    {
+      "seq": 30,
+      "request_id": "5bca9667-74a9-41af-bb5b-b01ffafd8c1a",
+      "digest": "39b8e931ec76e37fc09777639d7cbfb2e0362446b77501237ac31a4bd232f9cd",
+      "version": "792ce727d1398628f921c422c6a97e1f1b0d4fe969c80be91823abbdb9931df5",
+      "rows": 20380,
+      "accepted_at": "2026-12-11 08:09:31.630532+00"
+    },
+    {
+      "seq": 29,
+      "request_id": "5a36b490-ee88-4301-ab44-88de976c9a82",
+      "digest": "d7bdf00e605f3b44dc6845c5a606a262a02859a92fe2acc22efe1d8095431a5a",
+      "version": "669ebb4874e9a39db5e6d30118ea4d9dd1c2e8f91fcba46f30d3a50d32db81ab",
+      "rows": 24293,
+      "accepted_at": "2026-12-11 07:58:21.25352+00"
+    },
+    {
+      "seq": 28,
+      "request_id": "5093cbe2-c6a7-46ba-a61b-fd0bc736bbcf",
+      "digest": "e61ee370810b5c22f456af97793237475f1772f769eb8b1ab8c33d01cb349230",
+      "version": "76b11ccf226fae4c8db9c63c07ec87f7275330590e7b87c85b26a59b8762f29c",
+      "rows": 27667,
+      "accepted_at": "2026-12-11 07:41:22.952147+00"
+    },
+    {
+      "seq": 27,
+      "request_id": "9a2616ab-d17e-484e-98b9-5aa250a74597",
+      "digest": "5697cbab1ad342d1dbc9dace298738bbc84ec7f11b12c4de267dcbc81c19185c",
+      "version": "396d912265af15defef0ac8d79db98f1a3e1ea66b87de642e6e79d1c07f6e7d3",
+      "rows": 29733,
+      "accepted_at": "2026-12-11 07:17:11.978203+00"
+    },
+    {
+      "seq": 26,
+      "request_id": "a2aedab9-e961-4721-aabb-9758d2625d46",
+      "digest": "2e795c7e7f34b96e67c7735b03c0b6e4bf859152aff6b750546d2b9f52bf0abe",
+      "version": "35ba784d26533ecf433a63573be1708b528ff37f87d1ef2929ce8d4df3d48601",
+      "rows": 28175,
+      "accepted_at": "2026-12-11 06:52:12.113723+00"
+    },
+    {
+      "seq": 25,
+      "request_id": "c2c850e9-ce7a-450e-8aff-78d1c8193c0e",
+      "digest": "2a9e2c15680ae8a4a1c8a4c1be5c60a092904ec78babc2c8589a6a877896572a",
+      "version": "cf6c18fd20f8c83b48da38cb8148e316d8e166a5feff86b86786afd09a669884",
+      "rows": 24242,
+      "accepted_at": "2026-12-11 06:19:44.568758+00"
+    },
+    {
+      "seq": 24,
+      "request_id": "439a4180-15ab-400f-8706-1b8f7014a7e3",
+      "digest": "4781b0127d8c9c183799fa5d3cd4f0aa7b8ad724d38412ebad27096de840e7b6",
+      "version": "bba1d7372b1a28c43d68b5d8824f8b4ef13bbd3082c4e1bc592d0bb41b9ad05e",
+      "rows": 20799,
+      "accepted_at": "2026-12-11 06:02:12.806155+00"
+    },
+    {
+      "seq": 23,
+      "request_id": "ab92c9e7-84c3-43d5-abde-5391dff0f90c",
+      "digest": "a2321e69c13c31324c623ce5eb7696d900e0608683813b215dc6c54c6dbca16e",
+      "version": "fa2bd19d2d9100503291dd686f65f329a185cdc81c2a08701a72fec47991e74b",
+      "rows": 19811,
+      "accepted_at": "2026-12-11 05:30:27.779735+00"
+    },
+    {
+      "seq": 22,
+      "request_id": "d41bba5b-2904-4b1d-a26c-e7d39adab17b",
+      "digest": "e4dd54aa5cb632de2a405485772c85dc11d9a29959520f0a3a37af4fdcc345af",
+      "version": "56a3fa16a435ca3e63be14c051f18e7adebd61891f2d49c4f7ea61b2eef824cc",
+      "rows": 17987,
+      "accepted_at": "2026-12-11 04:51:22.460344+00"
+    },
+    {
+      "seq": 21,
+      "request_id": "882619ad-f010-4fe8-8bc7-cef9c5ad84b3",
+      "digest": "92caeff5a1a82237724a1dda08e7751529f18111bcf84413a82d2f2992220bc6",
+      "version": "c8fcbb35f5b153331776f81a03405e1f5d8f175a71ce7485a311d5846458b1ee",
+      "rows": 16761,
+      "accepted_at": "2026-12-11 04:27:51.469561+00"
+    },
+    {
+      "seq": 20,
+      "request_id": "850704dc-c885-412f-8aac-a2a30776ce20",
+      "digest": "9317a1c466c19ff3656bfc4f6b37d95e6c643e751d88a34a9a9a428c4262f5f7",
+      "version": "3f1facc00b49b369c008f0d21098d9cc955d83fd0655d17c78336c1ed4886089",
+      "rows": 16148,
+      "accepted_at": "2026-12-11 04:17:01.248848+00"
+    },
+    {
+      "seq": 19,
+      "request_id": "a14d3f0f-07dc-4c51-80ea-11fad9bb5feb",
+      "digest": "b8e24e73e2fcb9c2d56ee4a529863469024e0b1fde81ec6635db1e8c99ee6657",
+      "version": "044ce3da75f534e3569a09e4da6ae47cbbb2fe505909460d2739087196464914",
+      "rows": 22976,
+      "accepted_at": "2026-12-11 03:45:25.243055+00"
+    }
+  ],
+  "pu_progress": [
+    {
+      "request_id": "8c4c0773-f1b7-46b5-b4bb-c3342653e10e",
+      "version": "d3f2a150322ea8a3393e72994812620074cdd5bfd4ae80df72e677320943e6d1",
+      "next_part": 3189
+    },
+    {
+      "request_id": "452def87-972c-43d7-ba41-14ef54b2cedf",
+      "version": "317db732eaec08532ae7ac90fdb58f15cd10697ac732b60f5ad7d3b53f2a0a71",
+      "next_part": 4459
+    },
+    {
+      "request_id": "b03db448-8704-41b6-8027-d8a581edcf8b",
+      "version": "f4f9d08af8749b354e02819b985e77fa2111e284c2f86a101b240c274ca52f2f",
+      "next_part": 4516
+    },
+    {
+      "request_id": "cb20b4be-15ef-4159-90c3-8ecbf4378941",
+      "version": "92d3d80c85f036750c3309e4649c75f8d8e81fc05967cd5966c7d723c95868f8",
+      "next_part": 3924
+    },
+    {
+      "request_id": "aa5ac152-6792-441b-945c-c2cb7ffe4aa4",
+      "version": "e66600c05cb16d06c86303730cd97392b87788949660788396cffacb8212f99c",
+      "next_part": 2627
+    },
+    {
+      "request_id": "9350293d-14b7-473f-9ee4-df5f8c4ae918",
+      "version": "d2b7aed7ad5ed32382cfe200f67790bc30876ee72b425f7cd72fcea7d1e65c27",
+      "next_part": 2142
+    },
+    {
+      "request_id": "6fa7a819-258e-40a4-bb91-a51de35b7765",
+      "version": "dabe34cd1da6b8d2d5fb095fe6abdca7d5ee1ddc8c808e976d404d69f98ca753",
+      "next_part": 2074
+    },
+    {
+      "request_id": "e42dd641-be9c-4037-af4f-4eae27d464f7",
+      "version": "b12a5f7b5e6324c12d38b8367b8146d79c7499a2af4451f8fed472c17e8d007e",
+      "next_part": 2073
+    },
+    {
+      "request_id": "2ee9306d-5493-4c4d-890c-e942b9777ca3",
+      "version": "085f924a4ab3733ec60f0552b5a1424c1fd917ec876e31e3291315f104d70f8a",
+      "next_part": 2073
+    },
+    {
+      "request_id": "0c3aa092-514e-44b0-9df5-238a5e6b582e",
+      "version": "ab6e69071ad8d9aa0a232d1c7c7fd31c39f425f2067d75ff78a8ad8e0631f0dc",
+      "next_part": 2073
+    },
+    {
+      "request_id": "648cfa23-877c-47e4-a98e-0a71dd10a21b",
+      "version": "5b1e117864abc8f264f154221439d25a2bc4251fca60f123fffdecd679a6e815",
+      "next_part": 2072
+    },
+    {
+      "request_id": "14d805d3-4fe8-4a05-8df9-bd6d51e86405",
+      "version": "4a0a1a264b7fc232835308e690d5dba79627ac9c5a216521b3de882ae181a179",
+      "next_part": 3264
+    },
+    {
+      "request_id": "0a273c9e-ffed-42d7-be61-a6ef4c199ede",
+      "version": "d04845527de2e2149a18d3698b238783e340c18eb72a3b6e0a5f7f0d4209dbb5",
+      "next_part": 3616
+    },
+    {
+      "request_id": "42a7293f-023d-4aef-8ecc-aa5c8c919672",
+      "version": "beb89f1342ccbdf590231f2ff018d9584237422e823133c293d073c64622aafe",
+      "next_part": 4624
+    },
+    {
+      "request_id": "6d3e9408-a78c-4298-8f79-dc1bf42a078e",
+      "version": "746a2cc913d75c477d7071c9090ae5aa7958aae486fb0f238993f6470e46465e",
+      "next_part": 5090
+    },
+    {
+      "request_id": "750db7cc-7c05-498b-8364-bd0b74070f83",
+      "version": "ab2f451d8a1df9fccb6607bb0504eab4048bf9f49eb55434256f6a59777fa0e4",
+      "next_part": 5342
+    },
+    {
+      "request_id": "c0ddd045-7714-48cd-9f50-effdad17fb49",
+      "version": "a97d035719ac06293f2257922c3c0f2ce1933c7555444dae1e90c794fdb0e67d",
+      "next_part": 4116
+    },
+    {
+      "request_id": "a14d3f0f-07dc-4c51-80ea-11fad9bb5feb",
+      "version": "044ce3da75f534e3569a09e4da6ae47cbbb2fe505909460d2739087196464914",
+      "next_part": 3386
+    },
+    {
+      "request_id": "850704dc-c885-412f-8aac-a2a30776ce20",
+      "version": "3f1facc00b49b369c008f0d21098d9cc955d83fd0655d17c78336c1ed4886089",
+      "next_part": 2350
+    },
+    {
+      "request_id": "882619ad-f010-4fe8-8bc7-cef9c5ad84b3",
+      "version": "c8fcbb35f5b153331776f81a03405e1f5d8f175a71ce7485a311d5846458b1ee",
+      "next_part": 2436
+    },
+    {
+      "request_id": "d41bba5b-2904-4b1d-a26c-e7d39adab17b",
+      "version": "56a3fa16a435ca3e63be14c051f18e7adebd61891f2d49c4f7ea61b2eef824cc",
+      "next_part": 2644
+    },
+    {
+      "request_id": "ab92c9e7-84c3-43d5-abde-5391dff0f90c",
+      "version": "fa2bd19d2d9100503291dd686f65f329a185cdc81c2a08701a72fec47991e74b",
+      "next_part": 2920
+    },
+    {
+      "request_id": "439a4180-15ab-400f-8706-1b8f7014a7e3",
+      "version": "bba1d7372b1a28c43d68b5d8824f8b4ef13bbd3082c4e1bc592d0bb41b9ad05e",
+      "next_part": 3072
+    },
+    {
+      "request_id": "c2c850e9-ce7a-450e-8aff-78d1c8193c0e",
+      "version": "cf6c18fd20f8c83b48da38cb8148e316d8e166a5feff86b86786afd09a669884",
+      "next_part": 3655
+    },
+    {
+      "request_id": "a2aedab9-e961-4721-aabb-9758d2625d46",
+      "version": "35ba784d26533ecf433a63573be1708b528ff37f87d1ef2929ce8d4df3d48601",
+      "next_part": 4284
+    },
+    {
+      "request_id": "9a2616ab-d17e-484e-98b9-5aa250a74597",
+      "version": "396d912265af15defef0ac8d79db98f1a3e1ea66b87de642e6e79d1c07f6e7d3",
+      "next_part": 4540
+    },
+    {
+      "request_id": "5093cbe2-c6a7-46ba-a61b-fd0bc736bbcf",
+      "version": "76b11ccf226fae4c8db9c63c07ec87f7275330590e7b87c85b26a59b8762f29c",
+      "next_part": 4226
+    },
+    {
+      "request_id": "5a36b490-ee88-4301-ab44-88de976c9a82",
+      "version": "669ebb4874e9a39db5e6d30118ea4d9dd1c2e8f91fcba46f30d3a50d32db81ab",
+      "next_part": 3675
+    },
+    {
+      "request_id": "5bca9667-74a9-41af-bb5b-b01ffafd8c1a",
+      "version": "792ce727d1398628f921c422c6a97e1f1b0d4fe969c80be91823abbdb9931df5",
+      "next_part": 3059
+    },
+    {
+      "request_id": "9b83d972-b272-4dd8-a0bf-cb65d6a022c6",
+      "version": "8ec83132ec577b7c1aa7abc28d95ba0a2c93eaed7b2433e6796b1b3cc46fd1fa",
+      "next_part": 2453
+    },
+    {
+      "request_id": "17a4c303-c070-4688-adcc-8e0c37b5fc3b",
+      "version": "960eb57c4b65f02c1cca9b2313967ad5996275bb888cf2fd3b685e5dc139e00b",
+      "next_part": 2118
+    },
+    {
+      "request_id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+      "version": "e0857a0b54285e45dceb015ae457d502b118a6430a736ac9d588b60ec01aa7e8",
+      "next_part": 1280
+    }
+  ],
+  "pu_runs": [
+    {
+      "runtime": "cloudflare-cron",
+      "last_success": "2026-12-11T08:37:12.374Z",
+      "source_seq": 33,
+      "applied_seq": 32,
+      "pending": 1,
+      "staged_parts": 640,
+      "checksum": "960eb57c4b65f02c1cca9b2313967ad5996275bb888cf2fd3b685e5dc139e00b"
+    }
+  ],
+  "pu_versions": [
+    {
+      "version": "8ec83132ec577b7c1aa7abc28d95ba0a2c93eaed7b2433e6796b1b3cc46fd1fa",
+      "parts": 2453,
+      "bytes": 14712569,
+      "rows": 16578
+    },
+    {
+      "version": "960eb57c4b65f02c1cca9b2313967ad5996275bb888cf2fd3b685e5dc139e00b",
+      "parts": 2118,
+      "bytes": 12703512,
+      "rows": 14445
+    },
+    {
+      "version": "e0857a0b54285e45dceb015ae457d502b118a6430a736ac9d588b60ec01aa7e8",
+      "parts": 2056,
+      "bytes": 12329961,
+      "rows": 14050
+    }
+  ],
+  "worker": {
+    "deployments": {
+      "deployments": [
+        {
+          "id": "61fc3603-d3fe-456c-8c0c-7992d91c09d5",
+          "source": "wrangler",
+          "strategy": "percentage",
+          "author_email": "quochao.nguyen@spxexpress.com",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "7fbf9849-5bfb-49d3-9661-4509557b9e86",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-12-10T05:52:43.047404Z"
+        }
+      ]
+    },
+    "settings": {
+      "bindings": [
+        {
+          "id": "c3eb17f52dda4031914c3f2e52046350",
+          "name": "HYPERDRIVE",
+          "type": "hyperdrive"
+        },
+        {
+          "name": "PICKUP_DUAL_ENABLED",
+          "text": "1",
+          "type": "plain_text"
+        },
+        {
+          "database_id": "92e91228-9558-41c9-8f13-b8b8fc2926f3",
+          "id": "92e91228-9558-41c9-8f13-b8b8fc2926f3",
+          "name": "RIDER_REGISTRY",
+          "type": "d1"
+        }
+      ]
+    },
+    "schedules": {
+      "schedules": [
+        {
+          "cron": "* * * * *",
+          "created_on": "2026-12-10T05:52:47.22317Z",
+          "modified_on": "2026-12-10T05:52:47.22317Z"
+        }
+      ]
+    }
+  }
+}

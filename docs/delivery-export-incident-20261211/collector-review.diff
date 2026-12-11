@@ -1,0 +1,310 @@
+--- before/sdd_data/delivery_export_metrics.py
++++ after/sdd_data/delivery_export_metrics.py
+@@ -0,0 +1,66 @@
++"""Delivery-only bounded timing/progress; never accepts source rows or credentials."""
++from contextlib import contextmanager
++from datetime import datetime, timezone
++import json
++import logging
++from pathlib import Path
++import time
++
++
++class ExportMetrics:
++    def __init__(self, folder):
++        self.folder = Path(folder)
++        self.started = time.monotonic()
++        self.totals = {}
++        self.counts = {}
++        self.events = 0
++        self.attempt = datetime.now(timezone.utc).isoformat()
++
++    def record(self, phase, seconds=0, **values):
++        # Call sites supply only task/window/count/state/timing metadata.
++        seconds = max(0, seconds)
++        self.totals[phase] = self.totals.get(phase, 0) + seconds
++        self.counts[phase] = self.counts.get(phase, 0) + 1
++        entry = dict(at=datetime.now(timezone.utc).isoformat(), attempt=self.attempt,
++                     phase=phase, seconds=round(seconds, 6), **values)
++        if self.events < 5000:
++            with (self.folder / 'timing.jsonl').open('a', encoding='utf-8') as handle:
++                handle.write(json.dumps(entry, separators=(',', ':')) + '\n')
++            self.events += 1
++        pending = self.folder / 'progress.pending'
++        pending.write_text(json.dumps({**entry, **self.summary()}), encoding='utf-8')
++        pending.replace(self.folder / 'progress.json')
++        logging.getLogger(__name__).info('Delivery export %s: %.3fs %s', phase, seconds, values)
++
++    @contextmanager
++    def span(self, phase, **values):
++        began = time.monotonic()
++        self.record(phase + '_started', **values)
++        try:
++            yield
++        except BaseException:
++            self.record(phase, time.monotonic() - began, outcome='failed', **values)
++            raise
++        else:
++            self.record(phase, time.monotonic() - began, outcome='succeeded', **values)
++
++    def summary(self):
++        return {'attempt': self.attempt, 'elapsed_seconds': round(time.monotonic() - self.started, 6),
++                'seconds': {k: round(v, 6) for k, v in self.totals.items()}, 'counts': dict(self.counts),
++                'timing_note': 'Nested spans overlap; server lifecycle is queue plus execution, not separately observable.'}
++
++
++class TimedCheckpoint:
++    def __init__(self, checkpoint, metrics):
++        self.checkpoint, self.metrics = checkpoint, metrics
++
++    def get(self, window):
++        with self.metrics.span('checkpoint_read'):
++            return self.checkpoint.get(window)
++
++    def put(self, window, result):
++        with self.metrics.span('checkpoint_write'):
++            return self.checkpoint.put(window, result)
++
++    def close(self):
++        self.checkpoint.close()
+--- before/sdd_data/spx_export.py
++++ after/sdd_data/spx_export.py
+@@ -167,18 +167,26 @@
+             raise ExportIncomplete('Exact export task is missing or unavailable to this session')
+         return rows[0]
+ 
+-    def wait_for_task(self, task_id, *, station_id, condition, timeout=180, cancelled=lambda: False, sleep=time.sleep, monotonic=time.monotonic, biz_name='fleet_order', export_name='export_forward_order'):
++    def wait_for_task(self, task_id, *, station_id, condition, timeout=180, cancelled=lambda: False, sleep=time.sleep, monotonic=time.monotonic, biz_name='fleet_order', export_name='export_forward_order', metrics=None):
+         deadline, attempt = monotonic() + timeout, 0
+         while monotonic() < deadline:
+             if cancelled():
+                 raise ExportIncomplete('Export polling cancelled')
++            began = monotonic()
+             task = require_task_scope(self.task(task_id), task_id=task_id, station_id=station_id, condition=condition, biz_name=biz_name, export_name=export_name)
++            if metrics is not None:
++                metrics.record('poll_http', monotonic() - began, task_id=task_id, state=task['export_status'])
+             state = task['export_status']
+             if state == TASK_SUCCEEDED:
++                if metrics is not None and type(task.get('ctime')) is int and type(task.get('mtime')) is int and task['mtime'] >= task['ctime']:
++                    metrics.record('server_queue_and_export', task['mtime'] - task['ctime'], task_id=task_id)
+                 return task
+             if state in (TASK_FAILED, TASK_KILLED):
+                 raise ExportIncomplete('Exact SPX export task failed or was killed; no automatic export spam')
++            began = monotonic()
+             sleep(min(2 ** min(attempt, 4), max(0, deadline - monotonic())))
++            if metrics is not None:
++                metrics.record('poll_sleep', monotonic() - began, task_id=task_id)
+             attempt += 1
+         raise ExportIncomplete('Export task still queued/running at bounded timeout; resume the same task later')
+ 
+--- before/sdd_data/delivery_export_files.py
++++ after/sdd_data/delivery_export_files.py
+@@ -14,6 +14,7 @@
+ import re
+ import time
+ import math
++from contextlib import nullcontext
+ from pathlib import Path
+ import zipfile
+ from xml.etree import ElementTree as ET
+@@ -295,11 +296,12 @@
+ 
+ class DeliveryAMHubFileClient:
+     """Verified filtered-create path; exact poll and anonymous signed download only."""
+-    def __init__(self,client,*,station_id,condition_template,folder,min_create_interval=30):
++    def __init__(self,client,*,station_id,condition_template,folder,min_create_interval=30,metrics=None):
+         self.client=client;self.station_id=str(station_id);self.template=copy.deepcopy(condition_template);self.folder=Path(folder)
+         if type(min_create_interval) not in (int,float) or not 0<=min_create_interval<=300:
+             raise ValueError('Bounded sequential create interval required')
+         self.min_create_interval=min_create_interval;self.next_create_at=0.0
++        self.metrics=metrics
+         if self.template.get('task_type')!='export_amhub_forward_order' or self.template.get('operation_station_id')!=int(station_id):
+             raise ExportIncomplete('AM_HUB template is not qualified for this station')
+         if self.template.get('search_id_list'):
+@@ -317,11 +319,14 @@
+     def fetch(self,window,*,journal,job_id,cancelled=lambda:False):
+         if cancelled():raise ExportIncomplete('Delivery export cancelled')
+         expected=self.condition(window);body=self.request_body(window)
++        def span(phase,**values):
++            return self.metrics.span(phase,**values) if self.metrics is not None else nullcontext()
+         def create():
+             # Bypass generic POST retry: a lost response stays uncertain in the journal.
+-            while time.monotonic()<self.next_create_at:
+-                if cancelled():raise ExportIncomplete('Delivery export cancelled before creating a task')
+-                time.sleep(min(1,max(0,self.next_create_at-time.monotonic())))
++            with span('create_pacing'):
++                while time.monotonic()<self.next_create_at:
++                    if cancelled():raise ExportIncomplete('Delivery export cancelled before creating a task')
++                    time.sleep(min(1,max(0,self.next_create_at-time.monotonic())))
+             session=self.client.session()
+             # Refresh from the existing shared cookie store without invoking the
+             # automatic POST retry path. Never retry an uncertain task creation.
+@@ -329,12 +334,15 @@
+                 cookies=self.client.auth.cookies()
+                 session.cookies.clear();session.cookies.update(cookies)
+                 session.headers['x-csrftoken']=cookies.get('csrftoken','')
+-            try:response=requests.Session.request(session,'POST',CREATE_ENDPOINT,json=body,timeout=(10,45),allow_redirects=False)
++            try:
++                with span('create_http'):
++                    response=requests.Session.request(session,'POST',CREATE_ENDPOINT,json=body,timeout=(10,45),allow_redirects=False)
+             except requests.RequestException:raise ExportIncomplete('Delivery create transport uncertain; reconcile intent instead of creating again') from None
+             try:
+                 answer=response.json()
+                 if isinstance(answer,dict) and response.status_code in (403,429) and answer.get('is_login') is True and answer.get('retcode',answer.get('error')) in (90309999,'90309999'):
+                     retry=response.headers.get('Retry-After','')
++                    if self.metrics is not None:self.metrics.record('rate_rejection')
+                     raise ExportCreateRejected(int(retry) if retry.isdigit() else 60)
+                 if response.status_code!=200 or answer.get('retcode') not in (0,'0'):
+                     raise ExportIncomplete('Delivery create rejected: HTTP '+str(response.status_code))
+@@ -347,19 +355,33 @@
+                 self.next_create_at=time.monotonic()+self.min_create_interval
+                 response.close()
+         identity=journal.acquire(job_id,export_scope(self.station_id,body),create)
+-        task=self.client.wait_for_task(identity,station_id=self.station_id,condition=expected,cancelled=cancelled)
+         target=self.folder/f'task-{identity}.download'
++        receipt_path=self.folder/f'task-{identity}.receipt.json'
++        # A completed exact-task file is immutable within its frozen job plan.
++        # Revalidate its checksum/schema/parts on resume without polling SPX.
++        if target.exists() and receipt_path.exists():
++            try:receipt=json.loads(receipt_path.read_text(encoding='utf-8'))
++            except (ValueError,OSError):raise ExportIncomplete('Saved Delivery receipt is invalid') from None
++            with span('parse_cached_file',task_id=identity):parsed=read_delivery_file(target.read_bytes())
++            if receipt.get('task_id')!=identity or receipt.get('station_id')!=self.station_id or receipt.get('window')!=[window.start,window.stop] or receipt.get('condition_sha256')!=task_condition_fingerprint(expected) or receipt.get('export_status')!=2 or receipt.get('sha256')!=parsed.sha256 or receipt.get('parts')!=parsed.summary()['parts']:
++                raise ExportIncomplete('Saved Delivery file/receipt differs from its exact successful task')
++            if self.metrics is not None:self.metrics.record('cached_task_reused',task_id=identity)
++            return parsed,receipt
++        with span('export_wait_observed',task_id=identity):
++            task=self.client.wait_for_task(identity,station_id=self.station_id,condition=expected,cancelled=cancelled,**({'metrics':self.metrics} if self.metrics is not None else {}))
+         if target.exists():content=target.read_bytes()
+         else:
+-            content=self.client.download_export(identity,allowed_hosts=STORAGE_HOSTS,cancelled=cancelled,max_bytes=128_000_000)
+-            pending=target.with_suffix('.pending');pending.write_bytes(content);pending.replace(target)
+-        parsed=read_delivery_file(content)
++            with span('signed_download',task_id=identity):
++                content=self.client.download_export(identity,allowed_hosts=STORAGE_HOSTS,cancelled=cancelled,max_bytes=128_000_000)
++            with span('raw_file_checkpoint',task_id=identity):
++                pending=target.with_suffix('.pending');pending.write_bytes(content);pending.replace(target)
++        with span('parse_file',task_id=identity):parsed=read_delivery_file(content)
+         receipt={'task_id':identity,'station_id':self.station_id,'window':[window.start,window.stop],
+             'condition_sha256':task_condition_fingerprint(expected),'export_status':task['export_status'],
+             'file_record_limit':task.get('file_record_limit'),**parsed.summary(),
+             'export_created_at':task.get('ctime'),'export_updated_at':task.get('mtime'),
+             'completeness_proven':False,'publication_performed':False}
+-        (self.folder/f'task-{identity}.receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf-8')
++        pending=receipt_path.with_suffix('.pending');pending.write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf-8');pending.replace(receipt_path)
+         return parsed,receipt
+ 
+ 
+--- before/sdd_data/delivery_received_source.py
++++ after/sdd_data/delivery_received_source.py
+@@ -15,6 +15,7 @@
+ from .delivery_export_files import DeliveryAMHubFileClient,DeliveryExportTaskJournal,ExportCreateRejected,ExportCreateCooldown,normalize_delivery_rows,canonical_received_snapshot
+ from .spx_export import SpxExportClient
+ from .transform import TZ,coverage_map
++from .delivery_export_metrics import ExportMetrics,TimedCheckpoint
+ 
+ CHECKPOINT_FIELDS={'shipment_id','create_time','received_time','input_weight_kg','delivery_time_basis','current_station_received_time','current_station_id','order_status','driver_id','driver_name','pickup_station_name','zone_id','receiver_ward_name','receiver_district_name'}
+ 
+@@ -58,6 +59,7 @@
+     private.mkdir(parents=True,exist_ok=True)
+     job_folder=private/task_condition_fingerprint({'job':str(publication_job_id)})
+     job_folder.mkdir(exist_ok=True);plan_file=job_folder/'plan.json'
++    metrics=ExportMetrics(job_folder)
+     if plan_file.exists():plan=json.loads(plan_file.read_text(encoding='utf-8'))
+     else:
+         now=datetime.now(TZ);plan={'start':int((now-timedelta(days=lookback_days)).timestamp()),'stop':int(now.timestamp())-1,'lookback_days':lookback_days,'config_sha256':task_condition_fingerprint(config)}
+@@ -66,32 +68,35 @@
+         raise ExportIncomplete('Publication scope changed; do not mix old export checkpoints')
+     window=CreateWindow(plan['start'],plan['stop']);client=SpxExportClient(settings)
+     journal=DeliveryExportTaskJournal(job_folder/'tasks.sqlite',max_rejections=3)
+-    checkpoint=ExportWindowCheckpoint(job_folder/'rows.sqlite',job_id=str(publication_job_id),scope=task_condition_fingerprint(plan),allowed_fields=CHECKPOINT_FIELDS)
++    checkpoint=TimedCheckpoint(ExportWindowCheckpoint(job_folder/'rows.sqlite',job_id=str(publication_job_id),scope=task_condition_fingerprint(plan),allowed_fields=CHECKPOINT_FIELDS),metrics)
+     began=time.monotonic()
+     try:
+-        adapter=DeliveryAMHubFileClient(client,station_id=settings.station_id,condition_template=config['condition_template'],folder=job_folder)
++        adapter=DeliveryAMHubFileClient(client,station_id=settings.station_id,condition_template=config['condition_template'],folder=job_folder,metrics=metrics)
+         def file_for(part,purpose):
+             for backoff in range(8):
+                 if cancelled():raise ExportIncomplete('Delivery export cancelled during backoff')
+                 try:return adapter.fetch(part,journal=journal,job_id=str(publication_job_id)+purpose,cancelled=cancelled)
+                 except (ExportCreateRejected,ExportCreateCooldown) as error:
+                     # Local policy fallback60s; honor a longer bounded Retry-After.
+-                    deadline=time.monotonic()+error.retry_after+1
+-                    while time.monotonic()<deadline:
+-                        if cancelled():raise ExportIncomplete('Delivery export cancelled during backoff')
+-                        time.sleep(min(1,deadline-time.monotonic()))
++                    with metrics.span('rate_backoff',retry_after=error.retry_after):
++                        deadline=time.monotonic()+error.retry_after+1
++                        while time.monotonic()<deadline:
++                            if cancelled():raise ExportIncomplete('Delivery export cancelled during backoff')
++                            time.sleep(min(1,max(0,deadline-time.monotonic())))
+             raise ExportIncomplete('Bounded rate/cooldown retry budget exhausted; old snapshot retained')
+-        parent,parent_receipt=file_for(window,'-reference')
++        mode=config.get('collection_mode','api_windows')
++        parent,parent_receipt=file_for(window,'-canonical' if mode=='canonical_local_windows' else '-reference')
+         if task_condition_fingerprint(parent.headers)!=config['schema_sha256']:
+             raise ExportIncomplete('Delivery file header schema differs from its qualified contract')
+-        reference=normalize_delivery_rows(parent,window=window,station_id=settings.station_id,station_name=config['station_name'])
+-        byid={r['shipment_id']:r for r in reference}
+-        mode=config.get('collection_mode','api_windows')
++        if mode=='api_windows':
++            with metrics.span('normalize_reference'):
++                normalize_delivery_rows(parent,window=window,station_id=settings.station_id,station_name=config['station_name'])
+         if mode=='canonical_local_windows':
+             # Alternative prepared for an explicit coordinator decision. Ten
+             # local time windows from one atomic full-window file are never
+             # represented as ten SPX API task creations.
+-            canonical,canonical_proof=canonical_received_snapshot(parent,parent_receipt,window=window,station_id=settings.station_id,station_name=config['station_name'])
++            with metrics.span('validate_canonical'):
++                canonical,canonical_proof=canonical_received_snapshot(parent,parent_receipt,window=window,station_id=settings.station_id,station_name=config['station_name'])
+         def fetch(part):
+             if mode=='canonical_local_windows':
+                 rows=[row for row in canonical if part.start<=row['received_time']<part.stop]
+@@ -100,7 +105,8 @@
+             rows=normalize_delivery_rows(file,window=part,station_id=settings.station_id,station_name=config['station_name'])
+             capped=any(p['records']>=10000 for p in file.parts)
+             return ExportSlice(rows,len(rows),receipt['task_id'],capped)
+-        orders,fetch_stats=collect_delivery_exports(window,fetch,initial_parts=10,checkpoint=checkpoint,cancelled=cancelled,time_field='received_time')
++        with metrics.span('collect_windows',mode=mode):
++            orders,fetch_stats=collect_delivery_exports(window,fetch,initial_parts=10,checkpoint=checkpoint,cancelled=cancelled,time_field='received_time',row_cap=None if mode=='canonical_local_windows' else 10000,expected_unique=len(canonical) if mode=='canonical_local_windows' else None)
+         if cancelled():raise ExportIncomplete('Delivery export cancelled before final validation')
+         # The ten tasks are observations at different times. Publish only one
+         # final exact-scope export, never a union misrepresented as atomic.
+@@ -112,9 +118,14 @@
+         union={r['shipment_id']:r for r in orders};latest={r['shipment_id']:r for r in canonical}
+         skew={'collection_unique':len(union),'canonical_unique':len(latest),'arrived_since_collection':len(set(latest)-set(union)),'removed_since_collection':len(set(union)-set(latest)),'changed_common':sum(union[k]!=latest[k] for k in set(union)&set(latest))}
+         orders=canonical
+-        rows,stats=build_inventory(orders,mapping,settings.areas,export_received_time=True)
++        with metrics.span('transform_inventory'):
++            rows,stats=build_inventory(orders,mapping,settings.areas,export_received_time=True)
+         actual_tasks=journal.db.execute('SELECT count(DISTINCT task_id) FROM export_tasks WHERE task_id IS NOT NULL').fetchone()[0]
+         stats.update(source_complete=True,reader='received_export',collection_mode=mode,actual_export_tasks=actual_tasks,reference_task=parent_receipt['task_id'],canonical=canonical_proof,temporal_skew=skew,fetch=fetch_stats,time_field='received_time',input_weight_unit='kg',source_window=[window.start,window.stop],coverage_cached_at=cached.get('saved_at'),prepare_seconds=round(time.monotonic()-began,3))
++        metrics.record('prepared',included=len(rows),actual_export_tasks=actual_tasks)
++        stats['timing']=metrics.summary()
+         (job_folder/'prepared.json').write_text(json.dumps({'stats':stats,'records':rows},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+         return rows,stats
+-    finally:checkpoint.close();journal.close();client.close()
++    finally:
++        checkpoint.close();journal.close();client.close()
++        metrics.record('attempt_closed')
+--- before/sdd_data/source_job.py
++++ after/sdd_data/source_job.py
+@@ -88,13 +88,17 @@
+                 complete_empty = not rows and stats.get('source_complete') is True and not stats.get('unmapped')
+                 if not rows and not complete_empty:
+                     raise RuntimeError('Incomplete empty delivery snapshot')
+-                boundary.begin()
++                publish_started = time.monotonic()
++                boundary.begin()
++                logging.info('Delivery publication lease boundary: %.6fs', time.monotonic() - publish_started)
+                 store = InventoryStore(settings)
+                 try:
++                    rpc_started = time.monotonic()
+                     store.rpc('publish_sdd_delivery_inventory', {'p_job_id': legacy['id'],
+                         'p_worker_id': legacy['worker_id'], 'p_snapshot_id': boundary.job,
+                         'p_snapshot_at': datetime.now(TZ).isoformat(), 'p_rows': rows, 'p_areas': list(settings.areas),
+                         **({'p_complete': True} if complete_empty else {})})
++                    logging.info('Delivery publish/DB RPC: %.6fs; prepare: %s; rows: %s', time.monotonic() - rpc_started, stats.get('prepare_seconds'), len(rows))
+                 finally:
+                     store.close()
+         elif source == 'onhold_daily':

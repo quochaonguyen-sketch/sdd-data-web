@@ -1,0 +1,16 @@
+{
+  "state": "acknowledged",
+  "created_at": 1796973517.6459231,
+  "payload": {
+    "p_source": "delivery_inventory",
+    "p_action": "run",
+    "p_day": "2026-12-11",
+    "p_actor": null
+  },
+  "response": {
+    "jobId": "d205f428-59f0-4504-8580-35311250e31f",
+    "message": "Đã xếp lịch chạy trên máy chủ"
+  },
+  "previous_failed_job": "7f7a570b-5403-4b65-b35a-bfa07874806d",
+  "policy": "30s minimum between successful task creations;60/120s rate fallback;no uncertain-create retries"
+}

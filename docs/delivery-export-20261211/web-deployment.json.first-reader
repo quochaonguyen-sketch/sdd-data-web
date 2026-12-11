@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-11T07:05:11.970Z",
+  "parent_version": "fb180a1a-1647-4969-8b52-2162e991ce53",
+  "build_id": "mtaXpPAJzLDwJC3o736Z2",
+  "stage": "C:/Users/SPXVN19681/AppData/Local/Temp/sdd-delivery-weight-web-20261211",
+  "runtime_diff": [
+    "components/lmhub-inventory/lmhub-inventory-model.ts"
+  ],
+  "parent_assets_verified": 170,
+  "parent_asset_collisions": 0,
+  "full_artifact_sha256": "d900eadb7aae0e6ea949ef851567c2d4cf236e2783674f739cfe37248ca7d5ac",
+  "bindings_before_sha256": "00b58bebb3b1888e51c4e1c29fb5953758a352f21f711ffa08ec58cde6e5b45b",
+  "secret_values_exported": false,
+  "public_build_inputs_only": true,
+  "deployed": true,
+  "deploy_exit_code": 0,
+  "active_versions": [
+    {
+      "version_id": "31ed5f70-d0aa-4b7d-b826-2bfc5741521b",
+      "percentage": 100
+    }
+  ],
+  "bindings_and_secret_names_preserved": true
+}

@@ -1,0 +1,14 @@
+{
+  "created_at": 1796972814.7266517,
+  "payload": {
+    "p_source": "delivery_inventory",
+    "p_action": "run",
+    "p_day": "2026-12-11",
+    "p_actor": null
+  },
+  "state": "acknowledged",
+  "response": {
+    "jobId": "18678e95-28ee-4e52-9006-673a66d36033",
+    "message": "Đã xếp lịch chạy trên máy chủ"
+  }
+}

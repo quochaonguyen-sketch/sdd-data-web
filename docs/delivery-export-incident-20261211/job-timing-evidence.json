@@ -1,0 +1,1737 @@
+{
+  "checked_at": 1796977371.2133036,
+  "jobs": [
+    {
+      "job": {
+        "id": "18678e95-28ee-4e52-9006-673a66d36033",
+        "source_id": "delivery_inventory",
+        "status": "FAILED",
+        "phase": "finished",
+        "requested_at": "2026-12-11T07:06:54.823713+00:00",
+        "started_at": "2026-12-11T07:06:56.5837+00:00",
+        "finished_at": "2026-12-11T07:08:20.02048+00:00",
+        "events": [
+          {
+            "at": "2026-12-11T07:06:54.823713+00:00",
+            "message": "Đã nhận lệnh chạy từ web"
+          },
+          {
+            "at": "2026-12-11T07:06:56.5837+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T07:08:20.02048+00:00",
+            "message": "Tác vụ thất bại; xem nhật ký trên máy chủ"
+          }
+        ],
+        "worker_id": "3KL9XL4-00922945a1fe"
+      },
+      "queue_admission_seconds": 1.759987,
+      "job_e2e_seconds": 83.43678,
+      "actual_export_tasks": 4,
+      "rate_rejections": 1,
+      "rate_backoff_recorded_seconds": 60.0,
+      "task_journal": [
+        [
+          26136103,
+          "submitted",
+          1796972818
+        ],
+        [
+          26136114,
+          "submitted",
+          1796972834
+        ],
+        [
+          26136119,
+          "submitted",
+          1796972836
+        ],
+        [
+          26136121,
+          "submitted",
+          1796972838
+        ],
+        [
+          null,
+          "rate_rejected",
+          1796972840
+        ]
+      ],
+      "server_queue_plus_export_seconds": 15,
+      "physical_receipts": [
+        {
+          "task_id": 26136103,
+          "rows": 1145,
+          "unique": 1145,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1145
+            }
+          ],
+          "bytes": 463150,
+          "export_created_at": 1796972818,
+          "export_updated_at": 1796972831
+        },
+        {
+          "task_id": 26136114,
+          "rows": 2,
+          "unique": 2,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 2
+            }
+          ],
+          "bytes": 1554,
+          "export_created_at": 1796972833,
+          "export_updated_at": 1796972834
+        },
+        {
+          "task_id": 26136119,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1168,
+          "export_created_at": 1796972835,
+          "export_updated_at": 1796972835
+        },
+        {
+          "task_id": 26136121,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1174,
+          "export_created_at": 1796972837,
+          "export_updated_at": 1796972838
+        }
+      ]
+    },
+    {
+      "job": {
+        "id": "7f7a570b-5403-4b65-b35a-bfa07874806d",
+        "source_id": "delivery_inventory",
+        "status": "FAILED",
+        "phase": "finished",
+        "requested_at": "2026-12-11T07:10:25.596772+00:00",
+        "started_at": "2026-12-11T07:10:30.300179+00:00",
+        "finished_at": "2026-12-11T07:17:24.409208+00:00",
+        "events": [
+          {
+            "at": "2026-12-11T07:10:25.596772+00:00",
+            "message": "Đã nhận lệnh chạy từ web"
+          },
+          {
+            "at": "2026-12-11T07:10:30.300179+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T07:17:24.409208+00:00",
+            "message": "Tác vụ thất bại; xem nhật ký trên máy chủ"
+          }
+        ],
+        "worker_id": "3KL9XL4-00922945a1fe"
+      },
+      "queue_admission_seconds": 4.703407,
+      "job_e2e_seconds": 414.109029,
+      "actual_export_tasks": 10,
+      "rate_rejections": 6,
+      "rate_backoff_recorded_seconds": 360.0,
+      "task_journal": [
+        [
+          26136223,
+          "submitted",
+          1796973032
+        ],
+        [
+          26136243,
+          "submitted",
+          1796973064
+        ],
+        [
+          26136275,
+          "submitted",
+          1796973126
+        ],
+        [
+          26136277,
+          "submitted",
+          1796973128
+        ],
+        [
+          26136314,
+          "submitted",
+          1796973191
+        ],
+        [
+          26136363,
+          "submitted",
+          1796973254
+        ],
+        [
+          26136366,
+          "submitted",
+          1796973255
+        ],
+        [
+          26136368,
+          "submitted",
+          1796973257
+        ],
+        [
+          26136369,
+          "submitted",
+          1796973258
+        ],
+        [
+          26136371,
+          "submitted",
+          1796973260
+        ],
+        [
+          null,
+          "rate_rejected",
+          1796973383
+        ]
+      ],
+      "server_queue_plus_export_seconds": 22,
+      "physical_receipts": [
+        {
+          "task_id": 26136223,
+          "rows": 1497,
+          "unique": 1497,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1497
+            }
+          ],
+          "bytes": 601034,
+          "export_created_at": 1796973031,
+          "export_updated_at": 1796973049
+        },
+        {
+          "task_id": 26136243,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1162,
+          "export_created_at": 1796973063,
+          "export_updated_at": 1796973063
+        },
+        {
+          "task_id": 26136275,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1168,
+          "export_created_at": 1796973126,
+          "export_updated_at": 1796973126
+        },
+        {
+          "task_id": 26136277,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1174,
+          "export_created_at": 1796973127,
+          "export_updated_at": 1796973127
+        },
+        {
+          "task_id": 26136314,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1167,
+          "export_created_at": 1796973190,
+          "export_updated_at": 1796973191
+        },
+        {
+          "task_id": 26136363,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1198,
+          "export_created_at": 1796973253,
+          "export_updated_at": 1796973254
+        },
+        {
+          "task_id": 26136366,
+          "rows": 5,
+          "unique": 5,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 5
+            }
+          ],
+          "bytes": 2770,
+          "export_created_at": 1796973255,
+          "export_updated_at": 1796973255
+        },
+        {
+          "task_id": 26136368,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1241,
+          "export_created_at": 1796973256,
+          "export_updated_at": 1796973257
+        },
+        {
+          "task_id": 26136369,
+          "rows": 10,
+          "unique": 10,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 10
+            }
+          ],
+          "bytes": 4820,
+          "export_created_at": 1796973258,
+          "export_updated_at": 1796973258
+        },
+        {
+          "task_id": 26136371,
+          "rows": 19,
+          "unique": 19,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 19
+            }
+          ],
+          "bytes": 8358,
+          "export_created_at": 1796973259,
+          "export_updated_at": 1796973260
+        }
+      ]
+    },
+    {
+      "job": {
+        "id": "d205f428-59f0-4504-8580-35311250e31f",
+        "source_id": "delivery_inventory",
+        "status": "SUCCEEDED",
+        "phase": "finished",
+        "requested_at": "2026-12-11T07:18:36.832318+00:00",
+        "started_at": "2026-12-11T07:18:48.875759+00:00",
+        "finished_at": "2026-12-11T07:30:42.699836+00:00",
+        "events": [
+          {
+            "at": "2026-12-11T07:18:36.832318+00:00",
+            "message": "Đã nhận lệnh chạy từ web"
+          },
+          {
+            "at": "2026-12-11T07:18:48.875759+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T07:30:37.041884+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T07:30:42.699836+00:00",
+            "message": "Đồng bộ thành công"
+          }
+        ],
+        "worker_id": "3KL9XL4-00922945a1fe"
+      },
+      "queue_admission_seconds": 12.043441,
+      "job_e2e_seconds": 713.824077,
+      "actual_export_tasks": 12,
+      "rate_rejections": 4,
+      "rate_backoff_recorded_seconds": 300.0,
+      "task_journal": [
+        [
+          26136595,
+          "submitted",
+          1796973530
+        ],
+        [
+          26136661,
+          "submitted",
+          1796973624
+        ],
+        [
+          26136803,
+          "submitted",
+          1796973836
+        ],
+        [
+          26136832,
+          "submitted",
+          1796973838
+        ],
+        [
+          26136851,
+          "submitted",
+          1796973868
+        ],
+        [
+          26136878,
+          "submitted",
+          1796973898
+        ],
+        [
+          26136896,
+          "submitted",
+          1796973928
+        ],
+        [
+          26136969,
+          "submitted",
+          1796974049
+        ],
+        [
+          26136988,
+          "submitted",
+          1796974050
+        ],
+        [
+          26137008,
+          "submitted",
+          1796974080
+        ],
+        [
+          26137019,
+          "submitted",
+          1796974112
+        ],
+        [
+          26137042,
+          "submitted",
+          1796974188
+        ]
+      ],
+      "server_queue_plus_export_seconds": 98,
+      "physical_receipts": [
+        {
+          "task_id": 26136595,
+          "rows": 2094,
+          "unique": 2094,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 2094
+            }
+          ],
+          "bytes": 835511,
+          "export_created_at": 1796973530,
+          "export_updated_at": 1796973554
+        },
+        {
+          "task_id": 26136661,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1162,
+          "export_created_at": 1796973623,
+          "export_updated_at": 1796973624
+        },
+        {
+          "task_id": 26136803,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1168,
+          "export_created_at": 1796973836,
+          "export_updated_at": 1796973836
+        },
+        {
+          "task_id": 26136832,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1174,
+          "export_created_at": 1796973866,
+          "export_updated_at": 1796973866
+        },
+        {
+          "task_id": 26136851,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1167,
+          "export_created_at": 1796973896,
+          "export_updated_at": 1796973896
+        },
+        {
+          "task_id": 26136878,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1198,
+          "export_created_at": 1796973926,
+          "export_updated_at": 1796973927
+        },
+        {
+          "task_id": 26136896,
+          "rows": 5,
+          "unique": 5,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 5
+            }
+          ],
+          "bytes": 2770,
+          "export_created_at": 1796973957,
+          "export_updated_at": 1796973957
+        },
+        {
+          "task_id": 26136969,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1241,
+          "export_created_at": 1796974048,
+          "export_updated_at": 1796974048
+        },
+        {
+          "task_id": 26136988,
+          "rows": 10,
+          "unique": 10,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 10
+            }
+          ],
+          "bytes": 4820,
+          "export_created_at": 1796974078,
+          "export_updated_at": 1796974079
+        },
+        {
+          "task_id": 26137008,
+          "rows": 19,
+          "unique": 19,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 19
+            }
+          ],
+          "bytes": 8358,
+          "export_created_at": 1796974108,
+          "export_updated_at": 1796974109
+        },
+        {
+          "task_id": 26137019,
+          "rows": 3022,
+          "unique": 3022,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 3022
+            }
+          ],
+          "bytes": 1199784,
+          "export_created_at": 1796974139,
+          "export_updated_at": 1796974173
+        },
+        {
+          "task_id": 26137042,
+          "rows": 3149,
+          "unique": 3149,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 3149
+            }
+          ],
+          "bytes": 1250144,
+          "export_created_at": 1796974188,
+          "export_updated_at": 1796974224
+        }
+      ],
+      "prepared_stats": {
+        "input": 3149,
+        "new_ward_matched": 15,
+        "assigned_skipped": 1,
+        "unmapped": 1,
+        "included": 3147,
+        "unmapped_zones": {
+          "XÃ TÂN HÙNG-01": 1
+        },
+        "source_complete": true,
+        "reader": "received_export",
+        "reference_task": 26136595,
+        "canonical": {
+          "task_id": 26137042,
+          "physical_rows": 3149,
+          "unique_rows": 3149,
+          "parts": 1,
+          "part_cap": 10000,
+          "exact_cap_reached": false,
+          "sha256": "1659346cfab43ec5070041d44c6ed774f834e70f809f600239eafbb8b51973b0",
+          "proof": "successful exact-scope export, all parts/records parsed, below owner-supplied physical row cap",
+          "independent_server_count_available": false,
+          "file_record_limit_zero_treated_as_unlimited": false,
+          "source_time_basis": "Received Time",
+          "source_export_created_at": 1796974188,
+          "source_export_updated_at": 1796974224
+        },
+        "temporal_skew": {
+          "collection_unique": 3062,
+          "canonical_unique": 3149,
+          "arrived_since_collection": 87,
+          "removed_since_collection": 0,
+          "changed_common": 0
+        },
+        "fetch": {
+          "source_complete": true,
+          "task_attempts": 10,
+          "initial_windows": 10,
+          "fetch_calls": 10,
+          "resumed_windows": 0,
+          "leaf_windows": [
+            {
+              "start": 1795763930,
+              "stop": 1795884889,
+              "task_id": 26136661,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1795884889,
+              "stop": 1796005849,
+              "task_id": 26136803,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796005849,
+              "stop": 1796126809,
+              "task_id": 26136832,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796126809,
+              "stop": 1796247769,
+              "task_id": 26136851,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796247769,
+              "stop": 1796368729,
+              "task_id": 26136878,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796368729,
+              "stop": 1796489689,
+              "task_id": 26136896,
+              "unique_rows": 5,
+              "csv_rows": 5
+            },
+            {
+              "start": 1796489689,
+              "stop": 1796610649,
+              "task_id": 26136969,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796610649,
+              "stop": 1796731609,
+              "task_id": 26136988,
+              "unique_rows": 10,
+              "csv_rows": 10
+            },
+            {
+              "start": 1796731609,
+              "stop": 1796852569,
+              "task_id": 26137008,
+              "unique_rows": 19,
+              "csv_rows": 19
+            },
+            {
+              "start": 1796852569,
+              "stop": 1796973529,
+              "task_id": 26137019,
+              "unique_rows": 3022,
+              "csv_rows": 3022
+            }
+          ],
+          "unique_rows": 3062
+        },
+        "time_field": "received_time",
+        "input_weight_unit": "kg",
+        "source_window": [
+          1795763930,
+          1796973529
+        ],
+        "coverage_cached_at": 1796971803.210454,
+        "prepare_seconds": 706.641
+      },
+      "prepared_rows": 3147
+    },
+    {
+      "job": {
+        "id": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+        "source_id": "delivery_inventory",
+        "status": "SUCCEEDED",
+        "phase": "finished",
+        "requested_at": "2026-12-11T07:50:00.370604+00:00",
+        "started_at": "2026-12-11T07:50:01.439524+00:00",
+        "finished_at": "2026-12-11T08:07:56.608717+00:00",
+        "events": [
+          {
+            "at": "2026-12-11T07:50:00.370604+00:00",
+            "message": "Chốt backlog · giờ Việt Nam",
+            "checkpoint_at": "2026-12-11T07:50:00+00:00"
+          },
+          {
+            "at": "2026-12-11T07:50:01.439524+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:07:49.539133+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:07:56.608717+00:00",
+            "message": "Đồng bộ thành công"
+          }
+        ],
+        "worker_id": "3KL9XL4-00922945a1fe"
+      },
+      "queue_admission_seconds": 1.06892,
+      "job_e2e_seconds": 1075.169193,
+      "actual_export_tasks": 12,
+      "rate_rejections": 8,
+      "rate_backoff_recorded_seconds": 540.0,
+      "task_journal": [
+        [
+          26137897,
+          "submitted",
+          1796975585
+        ],
+        [
+          26137925,
+          "submitted",
+          1796975666
+        ],
+        [
+          26137984,
+          "submitted",
+          1796975758
+        ],
+        [
+          26138031,
+          "submitted",
+          1796975849
+        ],
+        [
+          26138049,
+          "submitted",
+          1796975851
+        ],
+        [
+          26138089,
+          "submitted",
+          1796975971
+        ],
+        [
+          26138143,
+          "submitted",
+          1796976062
+        ],
+        [
+          26138211,
+          "submitted",
+          1796976153
+        ],
+        [
+          26138229,
+          "submitted",
+          1796976155
+        ],
+        [
+          26138249,
+          "submitted",
+          1796976185
+        ],
+        [
+          26138268,
+          "submitted",
+          1796976215
+        ],
+        [
+          26138383,
+          "submitted",
+          1796976387
+        ]
+      ],
+      "server_queue_plus_export_seconds": 216,
+      "physical_receipts": [
+        {
+          "task_id": 26137897,
+          "rows": 5611,
+          "unique": 5611,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 5611
+            }
+          ],
+          "bytes": 2217289,
+          "export_created_at": 1796975585,
+          "export_updated_at": 1796975649
+        },
+        {
+          "task_id": 26137925,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1162,
+          "export_created_at": 1796975666,
+          "export_updated_at": 1796975666
+        },
+        {
+          "task_id": 26137984,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1168,
+          "export_created_at": 1796975757,
+          "export_updated_at": 1796975758
+        },
+        {
+          "task_id": 26138031,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1174,
+          "export_created_at": 1796975849,
+          "export_updated_at": 1796975849
+        },
+        {
+          "task_id": 26138049,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1167,
+          "export_created_at": 1796975879,
+          "export_updated_at": 1796975879
+        },
+        {
+          "task_id": 26138089,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1198,
+          "export_created_at": 1796975970,
+          "export_updated_at": 1796975970
+        },
+        {
+          "task_id": 26138143,
+          "rows": 5,
+          "unique": 5,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 5
+            }
+          ],
+          "bytes": 2770,
+          "export_created_at": 1796976061,
+          "export_updated_at": 1796976062
+        },
+        {
+          "task_id": 26138211,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1241,
+          "export_created_at": 1796976153,
+          "export_updated_at": 1796976153
+        },
+        {
+          "task_id": 26138229,
+          "rows": 10,
+          "unique": 10,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 10
+            }
+          ],
+          "bytes": 4820,
+          "export_created_at": 1796976183,
+          "export_updated_at": 1796976184
+        },
+        {
+          "task_id": 26138249,
+          "rows": 20,
+          "unique": 20,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 20
+            }
+          ],
+          "bytes": 8862,
+          "export_created_at": 1796976213,
+          "export_updated_at": 1796976214
+        },
+        {
+          "task_id": 26138268,
+          "rows": 6404,
+          "unique": 6404,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 6404
+            }
+          ],
+          "bytes": 2527796,
+          "export_created_at": 1796976244,
+          "export_updated_at": 1796976316
+        },
+        {
+          "task_id": 26138383,
+          "rows": 6616,
+          "unique": 6616,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 6616
+            }
+          ],
+          "bytes": 2611372,
+          "export_created_at": 1796976386,
+          "export_updated_at": 1796976462
+        }
+      ],
+      "prepared_stats": {
+        "input": 6616,
+        "new_ward_matched": 32,
+        "assigned_skipped": 1,
+        "unmapped": 1,
+        "included": 6614,
+        "unmapped_zones": {
+          "XÃ TÂN HÙNG-01": 1
+        },
+        "source_complete": true,
+        "reader": "received_export",
+        "collection_mode": "api_windows",
+        "actual_export_tasks": 12,
+        "reference_task": 26137897,
+        "canonical": {
+          "task_id": 26138383,
+          "physical_rows": 6616,
+          "unique_rows": 6616,
+          "parts": 1,
+          "part_cap": 10000,
+          "exact_cap_reached": false,
+          "sha256": "3dfc0a5ed65f81c11698e36ff85c193a0732529226160b554cf90c397fce8477",
+          "proof": "successful exact-scope export, all parts/records parsed, below owner-supplied physical row cap",
+          "independent_server_count_available": false,
+          "file_record_limit_zero_treated_as_unlimited": false,
+          "source_time_basis": "Received Time",
+          "source_export_created_at": 1796976386,
+          "source_export_updated_at": 1796976462
+        },
+        "temporal_skew": {
+          "collection_unique": 6445,
+          "canonical_unique": 6616,
+          "arrived_since_collection": 171,
+          "removed_since_collection": 0,
+          "changed_common": 0
+        },
+        "fetch": {
+          "source_complete": true,
+          "task_attempts": 10,
+          "initial_windows": 10,
+          "fetch_calls": 10,
+          "resumed_windows": 0,
+          "leaf_windows": [
+            {
+              "start": 1795765803,
+              "stop": 1795886762,
+              "task_id": 26137925,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1795886762,
+              "stop": 1796007722,
+              "task_id": 26137984,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796007722,
+              "stop": 1796128682,
+              "task_id": 26138031,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796128682,
+              "stop": 1796249642,
+              "task_id": 26138049,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796249642,
+              "stop": 1796370602,
+              "task_id": 26138089,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796370602,
+              "stop": 1796491562,
+              "task_id": 26138143,
+              "unique_rows": 5,
+              "csv_rows": 5
+            },
+            {
+              "start": 1796491562,
+              "stop": 1796612522,
+              "task_id": 26138211,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796612522,
+              "stop": 1796733482,
+              "task_id": 26138229,
+              "unique_rows": 10,
+              "csv_rows": 10
+            },
+            {
+              "start": 1796733482,
+              "stop": 1796854442,
+              "task_id": 26138249,
+              "unique_rows": 20,
+              "csv_rows": 20
+            },
+            {
+              "start": 1796854442,
+              "stop": 1796975402,
+              "task_id": 26138268,
+              "unique_rows": 6404,
+              "csv_rows": 6404
+            }
+          ],
+          "unique_rows": 6445
+        },
+        "time_field": "received_time",
+        "input_weight_unit": "kg",
+        "source_window": [
+          1795765803,
+          1796975402
+        ],
+        "coverage_cached_at": 1796971803.210454,
+        "prepare_seconds": 1066.438
+      },
+      "prepared_rows": 6614
+    },
+    {
+      "job": {
+        "id": "71b755ed-770e-4996-91ed-5f0a3fe98eac",
+        "source_id": "delivery_inventory",
+        "status": "FAILED",
+        "phase": "finished",
+        "requested_at": "2026-12-11T08:09:26.613215+00:00",
+        "started_at": "2026-12-11T08:09:32.973733+00:00",
+        "finished_at": "2026-12-11T08:18:30.270085+00:00",
+        "events": [
+          {
+            "at": "2026-12-11T08:09:26.613215+00:00",
+            "message": "Đã nhận lệnh chạy từ web"
+          },
+          {
+            "at": "2026-12-11T08:09:32.973733+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:18:30.270085+00:00",
+            "message": "Tác vụ thất bại; xem nhật ký trên máy chủ"
+          }
+        ],
+        "worker_id": "3KL9XL4-00922945a1fe"
+      },
+      "queue_admission_seconds": 6.360518,
+      "job_e2e_seconds": 537.296352,
+      "actual_export_tasks": 2,
+      "rate_rejections": 3,
+      "rate_backoff_recorded_seconds": 420.0,
+      "task_journal": [
+        [
+          26138515,
+          "submitted",
+          1796976575
+        ],
+        [
+          26138566,
+          "submitted",
+          1796976656
+        ],
+        [
+          null,
+          "rate_rejected",
+          1796976869
+        ]
+      ],
+      "server_queue_plus_export_seconds": 78,
+      "physical_receipts": [
+        {
+          "task_id": 26138515,
+          "rows": 6905,
+          "unique": 6905,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 6905
+            }
+          ],
+          "bytes": 2724848,
+          "export_created_at": 1796976575,
+          "export_updated_at": 1796976653
+        },
+        {
+          "task_id": 26138566,
+          "rows": 1,
+          "unique": 1,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 1
+            }
+          ],
+          "bytes": 1162,
+          "export_created_at": 1796976656,
+          "export_updated_at": 1796976656
+        }
+      ]
+    },
+    {
+      "job": {
+        "id": "1e91d0f0-36f9-4425-9629-c3012c8f57a3",
+        "source_id": "delivery_inventory",
+        "status": "SUCCEEDED",
+        "phase": "finished",
+        "requested_at": "2026-12-11T08:20:46.979849+00:00",
+        "started_at": "2026-12-11T08:20:53.535383+00:00",
+        "finished_at": "2026-12-11T08:22:43.14954+00:00",
+        "events": [
+          {
+            "at": "2026-12-11T08:20:46.979849+00:00",
+            "message": "Đã nhận lệnh chạy từ web"
+          },
+          {
+            "at": "2026-12-11T08:20:53.535383+00:00",
+            "message": "Worker nhận tác vụ"
+          },
+          {
+            "at": "2026-12-11T08:22:34.442054+00:00",
+            "message": "Bắt đầu ghi dữ liệu"
+          },
+          {
+            "at": "2026-12-11T08:22:43.14954+00:00",
+            "message": "Đồng bộ thành công"
+          }
+        ],
+        "worker_id": "3KL9XL4-00922945a1fe"
+      },
+      "queue_admission_seconds": 6.555534,
+      "job_e2e_seconds": 109.614157,
+      "actual_export_tasks": 1,
+      "rate_rejections": 0,
+      "rate_backoff_recorded_seconds": 0,
+      "task_journal": [
+        [
+          26138903,
+          "submitted",
+          1796977255
+        ]
+      ],
+      "server_queue_plus_export_seconds": 87,
+      "physical_receipts": [
+        {
+          "task_id": 26138903,
+          "rows": 7642,
+          "unique": 7642,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 7642
+            }
+          ],
+          "bytes": 3014599,
+          "export_created_at": 1796977254,
+          "export_updated_at": 1796977341
+        }
+      ],
+      "prepared_stats": {
+        "input": 7642,
+        "new_ward_matched": 39,
+        "assigned_skipped": 1,
+        "unmapped": 1,
+        "included": 7640,
+        "unmapped_zones": {
+          "XÃ TÂN HÙNG-01": 1
+        },
+        "source_complete": true,
+        "reader": "received_export",
+        "collection_mode": "canonical_local_windows",
+        "actual_export_tasks": 1,
+        "reference_task": 26138903,
+        "canonical": {
+          "task_id": 26138903,
+          "physical_rows": 7642,
+          "unique_rows": 7642,
+          "parts": 1,
+          "part_cap": 10000,
+          "exact_cap_reached": false,
+          "sha256": "0646f7d7bf61d5d38fa663aed4d96156f98768d86bc5bdc1eeaee97f384f1642",
+          "proof": "successful exact-scope export, all parts/records parsed, below owner-supplied physical row cap",
+          "independent_server_count_available": false,
+          "file_record_limit_zero_treated_as_unlimited": false,
+          "source_time_basis": "Received Time",
+          "source_export_created_at": 1796977254,
+          "source_export_updated_at": 1796977341
+        },
+        "temporal_skew": {
+          "collection_unique": 7642,
+          "canonical_unique": 7642,
+          "arrived_since_collection": 0,
+          "removed_since_collection": 0,
+          "changed_common": 0
+        },
+        "fetch": {
+          "source_complete": true,
+          "task_attempts": 10,
+          "initial_windows": 10,
+          "fetch_calls": 10,
+          "resumed_windows": 0,
+          "leaf_windows": [
+            {
+              "start": 1795767655,
+              "stop": 1795888614,
+              "task_id": 26138903,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1795888614,
+              "stop": 1796009574,
+              "task_id": 26138903,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796009574,
+              "stop": 1796130534,
+              "task_id": 26138903,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796130534,
+              "stop": 1796251494,
+              "task_id": 26138903,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796251494,
+              "stop": 1796372454,
+              "task_id": 26138903,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796372454,
+              "stop": 1796493414,
+              "task_id": 26138903,
+              "unique_rows": 5,
+              "csv_rows": 5
+            },
+            {
+              "start": 1796493414,
+              "stop": 1796614374,
+              "task_id": 26138903,
+              "unique_rows": 1,
+              "csv_rows": 1
+            },
+            {
+              "start": 1796614374,
+              "stop": 1796735334,
+              "task_id": 26138903,
+              "unique_rows": 10,
+              "csv_rows": 10
+            },
+            {
+              "start": 1796735334,
+              "stop": 1796856294,
+              "task_id": 26138903,
+              "unique_rows": 20,
+              "csv_rows": 20
+            },
+            {
+              "start": 1796856294,
+              "stop": 1796977254,
+              "task_id": 26138903,
+              "unique_rows": 7601,
+              "csv_rows": 7601
+            }
+          ],
+          "unique_rows": 7642
+        },
+        "time_field": "received_time",
+        "input_weight_unit": "kg",
+        "source_window": [
+          1795767655,
+          1796977254
+        ],
+        "coverage_cached_at": 1796971803.210454,
+        "prepare_seconds": 99.453,
+        "timing": {
+          "attempt": "2026-12-11T08:20:55.304649+00:00",
+          "elapsed_seconds": 99.484,
+          "seconds": {
+            "create_pacing_started": 0,
+            "create_pacing": 0,
+            "create_http_started": 0,
+            "create_http": 0.203,
+            "export_wait_observed_started": 0,
+            "poll_http": 1.251,
+            "poll_sleep": 95.0,
+            "server_queue_and_export": 87,
+            "export_wait_observed": 96.406,
+            "signed_download_started": 0,
+            "signed_download": 0.687,
+            "raw_file_checkpoint_started": 0,
+            "raw_file_checkpoint": 0.016,
+            "parse_file_started": 0,
+            "parse_file": 0.344,
+            "validate_canonical_started": 0,
+            "validate_canonical": 0.375,
+            "collect_windows_started": 0,
+            "checkpoint_read_started": 0,
+            "checkpoint_read": 0.141,
+            "checkpoint_write_started": 0,
+            "checkpoint_write": 0.423,
+            "collect_windows": 0.875,
+            "transform_inventory_started": 0,
+            "transform_inventory": 0.422,
+            "prepared": 0
+          },
+          "counts": {
+            "create_pacing_started": 1,
+            "create_pacing": 1,
+            "create_http_started": 1,
+            "create_http": 1,
+            "export_wait_observed_started": 1,
+            "poll_http": 10,
+            "poll_sleep": 9,
+            "server_queue_and_export": 1,
+            "export_wait_observed": 1,
+            "signed_download_started": 1,
+            "signed_download": 1,
+            "raw_file_checkpoint_started": 1,
+            "raw_file_checkpoint": 1,
+            "parse_file_started": 1,
+            "parse_file": 1,
+            "validate_canonical_started": 1,
+            "validate_canonical": 1,
+            "collect_windows_started": 1,
+            "checkpoint_read_started": 10,
+            "checkpoint_read": 10,
+            "checkpoint_write_started": 10,
+            "checkpoint_write": 10,
+            "collect_windows": 1,
+            "transform_inventory_started": 1,
+            "transform_inventory": 1,
+            "prepared": 1
+          },
+          "timing_note": "Nested spans overlap; server lifecycle is queue plus execution, not separately observable."
+        }
+      },
+      "prepared_rows": 7640,
+      "progress": {
+        "at": "2026-12-11T08:22:34.971929+00:00",
+        "attempt": "2026-12-11T08:20:55.304649+00:00",
+        "phase": "attempt_closed",
+        "seconds": {
+          "create_pacing_started": 0,
+          "create_pacing": 0,
+          "create_http_started": 0,
+          "create_http": 0.203,
+          "export_wait_observed_started": 0,
+          "poll_http": 1.251,
+          "poll_sleep": 95.0,
+          "server_queue_and_export": 87,
+          "export_wait_observed": 96.406,
+          "signed_download_started": 0,
+          "signed_download": 0.687,
+          "raw_file_checkpoint_started": 0,
+          "raw_file_checkpoint": 0.016,
+          "parse_file_started": 0,
+          "parse_file": 0.344,
+          "validate_canonical_started": 0,
+          "validate_canonical": 0.375,
+          "collect_windows_started": 0,
+          "checkpoint_read_started": 0,
+          "checkpoint_read": 0.141,
+          "checkpoint_write_started": 0,
+          "checkpoint_write": 0.423,
+          "collect_windows": 0.875,
+          "transform_inventory_started": 0,
+          "transform_inventory": 0.422,
+          "prepared": 0,
+          "attempt_closed": 0
+        },
+        "elapsed_seconds": 99.672,
+        "counts": {
+          "create_pacing_started": 1,
+          "create_pacing": 1,
+          "create_http_started": 1,
+          "create_http": 1,
+          "export_wait_observed_started": 1,
+          "poll_http": 10,
+          "poll_sleep": 9,
+          "server_queue_and_export": 1,
+          "export_wait_observed": 1,
+          "signed_download_started": 1,
+          "signed_download": 1,
+          "raw_file_checkpoint_started": 1,
+          "raw_file_checkpoint": 1,
+          "parse_file_started": 1,
+          "parse_file": 1,
+          "validate_canonical_started": 1,
+          "validate_canonical": 1,
+          "collect_windows_started": 1,
+          "checkpoint_read_started": 10,
+          "checkpoint_read": 10,
+          "checkpoint_write_started": 10,
+          "checkpoint_write": 10,
+          "collect_windows": 1,
+          "transform_inventory_started": 1,
+          "transform_inventory": 1,
+          "prepared": 1,
+          "attempt_closed": 1
+        },
+        "timing_note": "Nested spans overlap; server lifecycle is queue plus execution, not separately observable."
+      }
+    }
+  ],
+  "same_delivery_job_overlaps": [],
+  "other_source_overlaps": [
+    {
+      "delivery_job": "18678e95-28ee-4e52-9006-673a66d36033",
+      "other_job": "1bffaa15-b5d8-4a21-ab8d-218abf868274",
+      "other_source": "onhold_daily",
+      "overlap_seconds": 53.251
+    },
+    {
+      "delivery_job": "18678e95-28ee-4e52-9006-673a66d36033",
+      "other_job": "ce418ee8-7fa2-4824-8de3-0773c15908ef",
+      "other_source": "linehaul",
+      "overlap_seconds": 24.01
+    },
+    {
+      "delivery_job": "7f7a570b-5403-4b65-b35a-bfa07874806d",
+      "other_job": "69685eb3-d019-4945-a120-aa222f0fa049",
+      "other_source": "wh_tracking",
+      "overlap_seconds": 12.35
+    },
+    {
+      "delivery_job": "7f7a570b-5403-4b65-b35a-bfa07874806d",
+      "other_job": "068ec409-7ecc-4187-8e5e-21cef2a08d8c",
+      "other_source": "pickup_realtime",
+      "overlap_seconds": 38.055
+    },
+    {
+      "delivery_job": "7f7a570b-5403-4b65-b35a-bfa07874806d",
+      "other_job": "177f6031-c737-4fa0-9119-f862800d399a",
+      "other_source": "onhold_daily",
+      "overlap_seconds": 5.851
+    },
+    {
+      "delivery_job": "d205f428-59f0-4504-8580-35311250e31f",
+      "other_job": "50daf813-69e5-4b22-8743-4b7d74f1ef3b",
+      "other_source": "linehaul",
+      "overlap_seconds": 28.92
+    },
+    {
+      "delivery_job": "d205f428-59f0-4504-8580-35311250e31f",
+      "other_job": "bcbd949f-518c-4d58-92fb-f26dfd72e8e2",
+      "other_source": "onhold_daily",
+      "overlap_seconds": 110.194
+    },
+    {
+      "delivery_job": "d205f428-59f0-4504-8580-35311250e31f",
+      "other_job": "760ed60a-3437-417a-8783-5496db28c9c2",
+      "other_source": "linehaul",
+      "overlap_seconds": 26.534
+    },
+    {
+      "delivery_job": "d205f428-59f0-4504-8580-35311250e31f",
+      "other_job": "f5e1b459-79bb-4028-b149-162463971fa8",
+      "other_source": "delivery_realtime",
+      "overlap_seconds": 1.323
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "5093cbe2-c6a7-46ba-a61b-fd0bc736bbcf",
+      "other_source": "pickup_inventory",
+      "overlap_seconds": 1.772
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "dbe59ee4-6ea6-4aa7-87f3-01a92688cbd0",
+      "other_source": "linehaul",
+      "overlap_seconds": 33.395
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "cf807002-4a87-42ce-af6d-b908a04ce9d1",
+      "other_source": "onhold_daily",
+      "overlap_seconds": 111.511
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "219b5488-a371-41a6-b426-06fc0a74133e",
+      "other_source": "delivery_realtime",
+      "overlap_seconds": 1.667
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "5a36b490-ee88-4301-ab44-88de976c9a82",
+      "other_source": "pickup_inventory",
+      "overlap_seconds": 1.855
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "03c7fad4-e457-4b1d-8356-b76c48bdd4ce",
+      "other_source": "onhold_daily",
+      "overlap_seconds": 106.888
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "7f3203ef-dd2d-4a5d-ac44-d89f82e90778",
+      "other_source": "linehaul",
+      "overlap_seconds": 8.627
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "88b5032b-1771-4787-88ff-bc901201b503",
+      "other_source": "wh_tracking",
+      "overlap_seconds": 16.879
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "9d303662-945b-415e-bdaf-b8267d1d3778",
+      "other_source": "pickup_realtime",
+      "overlap_seconds": 26.739
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "b7847fb8-129e-4740-b268-441a502e42dd",
+      "other_source": "delivery_realtime",
+      "overlap_seconds": 1.327
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "0592d409-1dbb-43ba-80e4-243e18706bc0",
+      "other_source": "onhold_daily",
+      "overlap_seconds": 112.05
+    },
+    {
+      "delivery_job": "0d6b0f9f-48ff-4cc6-8896-32d644181b7b",
+      "other_job": "c1c269d5-0ce0-4da9-9f37-1e751f169b6e",
+      "other_source": "linehaul",
+      "overlap_seconds": 28.6
+    },
+    {
+      "delivery_job": "71b755ed-770e-4996-91ed-5f0a3fe98eac",
+      "other_job": "5bca9667-74a9-41af-bb5b-b01ffafd8c1a",
+      "other_source": "pickup_inventory",
+      "overlap_seconds": 1.712
+    },
+    {
+      "delivery_job": "71b755ed-770e-4996-91ed-5f0a3fe98eac",
+      "other_job": "594cb7f8-a574-4bae-9297-5b95bbcc35d6",
+      "other_source": "onhold_daily",
+      "overlap_seconds": 113.587
+    },
+    {
+      "delivery_job": "71b755ed-770e-4996-91ed-5f0a3fe98eac",
+      "other_job": "aee79fad-5e1a-42f8-aa33-cf53e2cb9d0f",
+      "other_source": "linehaul",
+      "overlap_seconds": 35.442
+    },
+    {
+      "delivery_job": "71b755ed-770e-4996-91ed-5f0a3fe98eac",
+      "other_job": "d31e7c00-ba8a-42f5-a02d-bdf739312999",
+      "other_source": "wh_tracking",
+      "overlap_seconds": 16.096
+    },
+    {
+      "delivery_job": "71b755ed-770e-4996-91ed-5f0a3fe98eac",
+      "other_job": "a7ffb51d-7faa-4edf-8227-92dc7cb7b3da",
+      "other_source": "pickup_realtime",
+      "overlap_seconds": 12.357
+    },
+    {
+      "delivery_job": "1e91d0f0-36f9-4425-9629-c3012c8f57a3",
+      "other_job": "275a4c1b-a2b3-4edd-a352-5cf6dffa9b9b",
+      "other_source": "onhold_daily",
+      "overlap_seconds": 4.405
+    }
+  ],
+  "historical_limitations": "Historical create HTTP, polling HTTP/sleep, download, parse, checkpoint durations were not instrumented; recorded backoff is the journal deadline sum, not a measured monotonic span. Server queue and execution cannot be separated from ctime/mtime."
+}

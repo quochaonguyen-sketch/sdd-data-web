@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-11T07:11:18.523Z",
+  "origin": "https://sdd-performance-project.sdd-ops-quochao.workers.dev",
+  "checks": [
+    {
+      "route": "/api/inventory-delivery?head=1",
+      "status": 401,
+      "location_present": false
+    },
+    {
+      "route": "/api/pickup-inventory",
+      "status": 401,
+      "location_present": false
+    },
+    {
+      "route": "/volume/delivery",
+      "status": 307,
+      "location_present": true
+    },
+    {
+      "route": "/volume/pickup",
+      "status": 307,
+      "location_present": true
+    }
+  ],
+  "anonymous_delivery_denied": true,
+  "anonymous_pickup_denied": true
+}

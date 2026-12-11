@@ -1,0 +1,19 @@
+{
+  "production_modules_match_prior_promotion": {
+    "sdd_data/delivery_export_metrics.py": true,
+    "sdd_data/spx_export.py": true,
+    "sdd_data/delivery_export_files.py": true,
+    "sdd_data/delivery_received_source.py": true,
+    "sdd_data/source_job.py": true
+  },
+  "all_match": true,
+  "production_changed": false,
+  "new_jobs_requested": 0,
+  "web_deployed": false,
+  "sql_mutations": 0,
+  "evidence": {
+    "inspect_overhead.cjs": "10cb03cac982f2213166d936c424fc2f760d4a327b963a77f330b72983d65aa7",
+    "overhead-catalog.json": "d815a71652c5d62eade87e2289cdf1b0369c29844f5cab21e304a8995ff5c7a1",
+    "overhead-assessment.md": "cca0639484f1829a7f61b15cb5e9efa5a1259d371f838bc40e9b360a52f2a75d"
+  }
+}

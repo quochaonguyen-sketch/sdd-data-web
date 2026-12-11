@@ -1,0 +1,161 @@
+{
+  "additional_runtime_files": 26,
+  "only_dependency_closure": true,
+  "files": [
+    {
+      "path": "lib/rider-volume-mask/runtime.ts",
+      "sha256": "3784d84c9068490f8c4dadf49fe2985a5089dfc2fe8ad8ae67fd1d65e1e39e4b",
+      "imported_by": "app/api/admin/rider-volume-mask/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/rider-volume-mask/journal.ts",
+      "sha256": "1b3c75d8add0025071ef3bf8651020c4f3392e5c1d1a94f5baced32688f6ba89",
+      "imported_by": "app/api/admin/rider-volume-mask/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/riders/producer-auth.ts",
+      "sha256": "619b7593d1069c624ca87391e601e72d7afa3793402eb08f8dad8dba271550e4",
+      "imported_by": "app/api/import/riders/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/riders/d1-write-runtime.ts",
+      "sha256": "cfe49e9988d43d16c4045c6bc5fc5a50f996247b7741434b5991bd7a3b4d4707",
+      "imported_by": "app/api/import/riders/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/riders/native-runtime.ts",
+      "sha256": "79312781001892d88e610a2511d4660dbdf7f688ad16a8daf5202c8f93c28303",
+      "imported_by": "app/api/import/riders/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/linehaul/d1-runtime.ts",
+      "sha256": "00d60fa5b42d5de0e1490f451a18f79d75673d533fdeb9fda28faaade4d658f0",
+      "imported_by": "app/api/linehaul/eta/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/overnight-holds/notes-runtime.ts",
+      "sha256": "ce1d1e2cce3bd4e65b994c90140da9180d526a0d8ca0b7d54b7a28bd981bc387",
+      "imported_by": "app/api/overnight-holds/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/overnight-holds/notes-journal.ts",
+      "sha256": "0aeff14def8ef24ad4b978a37c23b902a742f370f6ad491f57e6f502ba842792",
+      "imported_by": "app/api/overnight-holds/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/return-orders/d1-workspace-runtime.ts",
+      "sha256": "b1f26569bea28c2cb3008f7f7b8be809f8f0784fddeaf6d1a205e80ae9d0f092",
+      "imported_by": "app/api/return-orders/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/riders/d1-writer.ts",
+      "sha256": "9d3d4abb8b6e0716dae080852bd46cbbb8ba14593eb14b6bdb6fc262a64584a1",
+      "imported_by": "app/api/riders/[id]/avatar/route.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "tokens.css",
+      "sha256": "bf1dd67c947eb5cb4179735af2cf365e08de3addfd922f9adddc4d7fec47ac69",
+      "imported_by": "app/globals.css",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/rider-volume-mask/client-intent.ts",
+      "sha256": "35b45ea4846f2a5d8c26d2c397547e67dd798c947146bee735bf4a7328d85832",
+      "imported_by": "components/admin/rider-mask-dialog.tsx",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/overnight-holds/notes-client-intent.ts",
+      "sha256": "385c351c0f3d110d4a8a4d1cc1387651343ac8ae353619bae6fcd51557ae8ecb",
+      "imported_by": "components/overnight-holds/overnight-holds-view.tsx",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/riders/native-client.ts",
+      "sha256": "f29759e3248069960e88600c608916e7eb0e31c83e0bc122e48d28b882850312",
+      "imported_by": "components/riders/rider-avatar-editor.tsx",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/riders/mutation-client.ts",
+      "sha256": "d192d6b01b4afbaaa077b7572956b9eb8a14cbaf81b60aa6c784cbd60238839c",
+      "imported_by": "components/riders/riders-view.tsx",
+      "primary_project_identical": false
+    },
+    {
+      "path": "components/volume/volume-export-button.tsx",
+      "sha256": "496cc18222e931fe00d2e91b8a1c50305c44113fed39c5e214cb83e4423f8f79",
+      "imported_by": "components/volume/delivery-volume-dashboard.tsx",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/dashboard/volume-export.ts",
+      "sha256": "576a2bee359e387189a48e5283918f8eea935c55b6961c7ff5403cc40bcc8432",
+      "imported_by": "components/volume/delivery-volume-dashboard.tsx",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/locations/hcm-map-wards.json",
+      "sha256": "d8d483ebceb5e3494aeb4377f6a6a2338ae168bb70f89a418b2bb9a076020043",
+      "imported_by": "components/zones/zone-map-types.ts",
+      "primary_project_identical": true
+    },
+    {
+      "path": "lib/lost/d1-read-runtime.ts",
+      "sha256": "219d29400ea3f792dc4f0965fdeaca45b5e08345b29b3b2d2e031431bfa8c8dc",
+      "imported_by": "lib/lost/list-server.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/rider-volume-mask/shadow.ts",
+      "sha256": "fc1fc8861238a5db6282359e870e4f1fccf762363a0c32bbb49d958598253f14",
+      "imported_by": "lib/rider-volume-mask/journal.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/riders/d1-replica.ts",
+      "sha256": "8948d5576d5a7cac3a9b7812564d0d1581e915b8c1128786c5a06895857b4dd4",
+      "imported_by": "lib/riders/d1-write-runtime.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/riders/native-writer.ts",
+      "sha256": "284c7ca5b512e68576f27c2e4101fea0872db6339276b2d652cbb52bab1a3643",
+      "imported_by": "lib/riders/native-runtime.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/linehaul/d1-report.ts",
+      "sha256": "464a7857975a2aa5640a16ced8ce392906de58be2e999c2289d9daded270101f",
+      "imported_by": "lib/linehaul/d1-runtime.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/return-orders/d1-workspace.ts",
+      "sha256": "8527a219579ad801ed6177fd73b74989448e88576ef4245e5af79b1bd878f5c6",
+      "imported_by": "lib/return-orders/d1-workspace-runtime.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "lib/lost/d1-read.ts",
+      "sha256": "f7ad2a25778dc693c357456598416aa3c2e23bbce7757ba3954bf157a31b0fa2",
+      "imported_by": "lib/lost/d1-read-runtime.ts",
+      "primary_project_identical": false
+    },
+    {
+      "path": "tokens.css",
+      "sha256": "bf1dd67c947eb5cb4179735af2cf365e08de3addfd922f9adddc4d7fec47ac69",
+      "imported_by": "app/globals.css"
+    }
+  ]
+}

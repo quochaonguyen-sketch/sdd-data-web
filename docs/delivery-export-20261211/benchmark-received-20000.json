@@ -1,0 +1,53 @@
+{
+  "synthetic": true,
+  "unique_rows": 20000,
+  "columns": 53,
+  "rounds": 7,
+  "timer": "perf_counter_ns",
+  "includes": [
+    "strict UTF8 CSV/all-column validation",
+    "Received Time/UTC+7 normalization",
+    "decimal kg",
+    "merge/dedup",
+    "SQLite WAL FULL checkpoint commits"
+  ],
+  "excludes": [
+    "fixture generation",
+    "SPX HTTP/queue/export/download/poll",
+    "30s pacing/backoff",
+    "DB publish",
+    "web/D1"
+  ],
+  "cases": [
+    {
+      "adaptive_skew": false,
+      "csv_bytes_processed": 11187750,
+      "physical_rows_including_truncated_parent": 20000,
+      "average_csv_bytes_per_physical_row_including_headers": 559.39,
+      "export_task_calls_synthetic": 10,
+      "initial_windows": 10,
+      "median_seconds": 0.6169572,
+      "range_seconds": [
+        0.6132677,
+        0.6248173
+      ],
+      "resume_median_seconds": 0.0626495,
+      "resume_new_task_calls": 0
+    },
+    {
+      "adaptive_skew": true,
+      "csv_bytes_processed": 22370850,
+      "physical_rows_including_truncated_parent": 40000,
+      "average_csv_bytes_per_physical_row_including_headers": 559.27,
+      "export_task_calls_synthetic": 14,
+      "initial_windows": 10,
+      "median_seconds": 1.2994614,
+      "range_seconds": [
+        1.2778121,
+        1.5592171
+      ],
+      "resume_median_seconds": 0.1205476,
+      "resume_new_task_calls": 0
+    }
+  ]
+}

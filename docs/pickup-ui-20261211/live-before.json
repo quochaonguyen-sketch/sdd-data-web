@@ -1,0 +1,258 @@
+{
+  "at": "2026-12-11T08:50:49.827Z",
+  "jobs": [
+    {
+      "id": "9530ebf1-116a-4216-a6a8-813201b807e3",
+      "report_date": "2026-12-11",
+      "status": "QUEUED",
+      "phase": "queued",
+      "message": "Supabase đã nhận; Cloudflare đang chờ xác nhận. Giữ nguyên lần ghi để thử lại.",
+      "requested_at": "2026-12-11 08:50:00.245423+00",
+      "finished_at": null,
+      "retry_count": "1",
+      "retry_not_before": "2026-12-11 08:51:40.280443+00",
+      "lease_until": null,
+      "leased": false
+    },
+    {
+      "id": "31e0c7bd-6ea3-4383-9b5e-d8b1e7b3763c",
+      "report_date": "2026-12-11",
+      "status": "SUCCEEDED",
+      "phase": "finished",
+      "message": "Đồng bộ thành công",
+      "requested_at": "2026-12-11 08:44:31.1694+00",
+      "finished_at": "2026-12-11 08:49:54.221047+00",
+      "retry_count": "4",
+      "retry_not_before": "2026-12-11 08:49:44.824521+00",
+      "lease_until": null,
+      "leased": true
+    },
+    {
+      "id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+      "report_date": "2026-12-11",
+      "status": "SUCCEEDED",
+      "phase": "finished",
+      "message": "Đồng bộ thành công",
+      "requested_at": "2026-12-11 08:35:15.356531+00",
+      "finished_at": "2026-12-11 08:41:28.196764+00",
+      "retry_count": "3",
+      "retry_not_before": "2026-12-11 08:41:18.748721+00",
+      "lease_until": null,
+      "leased": true
+    },
+    {
+      "id": "17a4c303-c070-4688-adcc-8e0c37b5fc3b",
+      "report_date": "2026-12-11",
+      "status": "SUCCEEDED",
+      "phase": "finished",
+      "message": "Đồng bộ thành công",
+      "requested_at": "2026-12-11 08:26:52.955054+00",
+      "finished_at": "2026-12-11 08:35:10.430115+00",
+      "retry_count": "3",
+      "retry_not_before": "2026-12-11 08:34:51.37072+00",
+      "lease_until": null,
+      "leased": true
+    }
+  ],
+  "publications": [
+    {
+      "seq": 35,
+      "job_id": "9530ebf1-116a-4216-a6a8-813201b807e3",
+      "request_id": "9530ebf1-116a-4216-a6a8-813201b807e3",
+      "digest": "8950f57d0aa63e2539d83c430ebb5f8df54d6f3c6f3ba08980c4ccee2809b225",
+      "source_checksum": "a2b6b9e55898d95f044916bb206b59e36aa7681a624ab168874b38e81fe17438",
+      "source_count": 14018,
+      "source_bytes": 12299683,
+      "parts": 2050,
+      "state": "pending",
+      "attempts": 0,
+      "last_error": null,
+      "accepted_at": "2026-12-11 08:50:39.300538+00",
+      "cloudflare_at": null
+    },
+    {
+      "seq": 34,
+      "job_id": "31e0c7bd-6ea3-4383-9b5e-d8b1e7b3763c",
+      "request_id": "31e0c7bd-6ea3-4383-9b5e-d8b1e7b3763c",
+      "digest": "e1978ce15e75d46dd80eeee271658d47a9530f514170774fa46b7ca4116fefe9",
+      "source_checksum": "120b31bba34070f973223890458ed9b1d459c82347c8e79809ef1aafc5606df1",
+      "source_count": 14020,
+      "source_bytes": 12301350,
+      "parts": 2051,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "accepted_at": "2026-12-11 08:45:04.72581+00",
+      "cloudflare_at": "2026-12-11 08:49:12.064166+00"
+    },
+    {
+      "seq": 33,
+      "job_id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+      "request_id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+      "digest": "fa987bbb0a96b4ec35261edf7e23d66b212672b7f610622fc74efdf3c9485401",
+      "source_checksum": "e0857a0b54285e45dceb015ae457d502b118a6430a736ac9d588b60ec01aa7e8",
+      "source_count": 14050,
+      "source_bytes": 12329961,
+      "parts": 2056,
+      "state": "complete",
+      "attempts": 0,
+      "last_error": null,
+      "accepted_at": "2026-12-11 08:35:56.691225+00",
+      "cloudflare_at": "2026-12-11 08:39:14.650546+00"
+    }
+  ],
+  "pu_head": [
+    {
+      "singleton": 1,
+      "seq": 34,
+      "request_id": "31e0c7bd-6ea3-4383-9b5e-d8b1e7b3763c",
+      "version": "120b31bba34070f973223890458ed9b1d459c82347c8e79809ef1aafc5606df1",
+      "rows": 14020
+    }
+  ],
+  "pu_runs": [
+    {
+      "runtime": "cloudflare-cron",
+      "last_success": "2026-12-11T08:49:58.345Z",
+      "source_seq": 34,
+      "applied_seq": 34,
+      "pending": 0,
+      "staged_parts": 0,
+      "checksum": "120b31bba34070f973223890458ed9b1d459c82347c8e79809ef1aafc5606df1"
+    }
+  ],
+  "pu_progress": [
+    {
+      "request_id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+      "version": "e0857a0b54285e45dceb015ae457d502b118a6430a736ac9d588b60ec01aa7e8",
+      "next_part": 2056
+    },
+    {
+      "request_id": "31e0c7bd-6ea3-4383-9b5e-d8b1e7b3763c",
+      "version": "120b31bba34070f973223890458ed9b1d459c82347c8e79809ef1aafc5606df1",
+      "next_part": 2051
+    }
+  ],
+  "deployments": [
+    {
+      "versions": [
+        {
+          "version_id": "52daa5ad-6f16-432d-a520-81a0c89517a7",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-11T07:17:14.899428Z"
+    },
+    {
+      "versions": [
+        {
+          "version_id": "31ed5f70-d0aa-4b7d-b826-2bfc5741521b",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-11T07:05:48.294185Z"
+    },
+    {
+      "versions": [
+        {
+          "version_id": "fb180a1a-1647-4969-8b52-2162e991ce53",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-10T09:00:28.014419Z"
+    },
+    {
+      "versions": [
+        {
+          "version_id": "f96c8019-d15f-40d1-b12c-fe3424cf2942",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-10T04:03:37.057108Z"
+    },
+    {
+      "versions": [
+        {
+          "version_id": "7a504b26-2422-4abb-b60f-f09b6649c1f7",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-10T03:59:42.849298Z"
+    },
+    {
+      "versions": [
+        {
+          "version_id": "e166f3b0-797f-40db-825e-a693ec3eaf4f",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-10T03:58:18.176385Z"
+    },
+    {
+      "versions": [
+        {
+          "version_id": "eb469f49-cdc5-42a5-badc-5e50f12f5020",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-10T03:56:49.117785Z"
+    },
+    {
+      "versions": [
+        {
+          "version_id": "261d06c0-9c29-4aae-a958-5a45bb63f047",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-10T03:23:49.074041Z"
+    },
+    {
+      "versions": [
+        {
+          "version_id": "b7287a22-9241-43db-b865-994944fa65a6",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-10T03:19:00.949443Z"
+    },
+    {
+      "versions": [
+        {
+          "version_id": "d28991f6-9ab4-4ac8-bc34-09e192eddbb4",
+          "percentage": 100
+        }
+      ],
+      "created_on": "2026-12-10T03:17:17.274824Z"
+    }
+  ],
+  "http": [
+    {
+      "resource": "d1/database/92e91228-9558-41c9-8f13-b8b8fc2926f3",
+      "status": 200,
+      "cf_ray": "a6833e7b8fab9152-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "d1/database/92e91228-9558-41c9-8f13-b8b8fc2926f3",
+      "status": 200,
+      "cf_ray": "a6833e7dd9529152-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "d1/database/92e91228-9558-41c9-8f13-b8b8fc2926f3",
+      "status": 200,
+      "cf_ray": "a6833e7ecd559152-SIN",
+      "success": true,
+      "errors": []
+    },
+    {
+      "resource": "workers/scripts/sdd-performance-project",
+      "status": 200,
+      "cf_ray": "a6833e7fda169152-SIN",
+      "success": true,
+      "errors": []
+    }
+  ]
+}

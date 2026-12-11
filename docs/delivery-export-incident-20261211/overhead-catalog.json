@@ -1,0 +1,299 @@
+{
+  "checked_at": "2026-12-11T08:30:59.901Z",
+  "read_only": true,
+  "publication_executed": false,
+  "routines": [
+    {
+      "signature": "publish_sdd_delivery_compact(uuid,text,text,timestamp with time zone,jsonb,jsonb,text[],boolean)",
+      "definition": "CREATE OR REPLACE FUNCTION public.publish_sdd_delivery_compact(p_job_id uuid, p_worker_id text, p_snapshot_id text, p_snapshot_at timestamp with time zone, p_records jsonb, p_groups jsonb, p_areas text[], p_complete boolean DEFAULT false)\n RETURNS integer\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog'\n SET statement_timeout TO '60s'\n SET work_mem TO '16MB'\nAS $function$\r\ndeclare expanded jsonb;\r\nbegin\r\n if jsonb_typeof(p_records) is distinct from 'array' or jsonb_typeof(p_groups) is distinct from 'array' then raise exception 'Invalid compact arrays'; end if;\r\n if exists(select 1 from jsonb_array_elements(p_groups) g where case when jsonb_typeof(g)<>'array' then true else jsonb_array_length(g)<>7 end) then raise exception 'Invalid compact group'; end if;\r\n if exists(select 1 from jsonb_array_elements(p_records) r where case when jsonb_typeof(r)<>'array' then true when jsonb_array_length(r) NOT IN (4,5) then true else\r\n   jsonb_typeof(r->3) is distinct from 'number' or (r->>3)!~'^[0-9]+$' end) then raise exception 'Invalid compact record'; end if;\r\n if exists(select 1 from jsonb_array_elements(p_records) r where (r->>3)::numeric>=jsonb_array_length(p_groups)) then raise exception 'Invalid compact group reference'; end if;\r\n select coalesce(jsonb_agg(jsonb_build_object(\r\n  'shipment_id',r->>0,'create_time',r->>1,'received_time',r->>2,'input_weight_kg',r->4,\r\n  'report_date',g->>0,'ward',g->>1,'district',g->>2,'area',g->>3,\r\n  'zone_id',g->>4,'order_type',g->>5,'cot_group',g->>6,'status','LMHub_Received')),'[]'::jsonb)\r\n into expanded from jsonb_array_elements(p_records) r cross join lateral (select p_groups->((r->>3)::int) as g) d;\r\n return public.publish_sdd_delivery_inventory(p_job_id,p_worker_id,p_snapshot_id,p_snapshot_at,expanded,p_areas,p_complete);\r\nend $function$\n",
+      "sha256": "6ab9b7733887526e7cc8c1fb79fd823aa7617f62725ee0c9b85d2e8ce48ea447"
+    },
+    {
+      "signature": "publish_sdd_delivery_inventory(uuid,text,text,timestamp with time zone,jsonb,text[],boolean)",
+      "definition": "CREATE OR REPLACE FUNCTION public.publish_sdd_delivery_inventory(p_job_id uuid, p_worker_id text, p_snapshot_id text, p_snapshot_at timestamp with time zone, p_rows jsonb, p_areas text[], p_complete boolean)\n RETURNS integer\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog'\n SET statement_timeout TO '60s'\nAS $function$\r\ndeclare job public.lmhub_fetch_jobs;\r\nbegin\r\n  if jsonb_typeof(p_rows) is distinct from 'array' then raise exception 'Expected inventory array'; end if;\r\n  if jsonb_array_length(p_rows)>0 then return public.publish_sdd_delivery_inventory(p_job_id,p_worker_id,p_snapshot_id,p_snapshot_at,p_rows,p_areas); end if;\r\n  if p_complete is distinct from true then raise exception 'Incomplete empty delivery snapshot'; end if;\r\n  perform pg_advisory_xact_lock(734291,12);\r\n  select * into job from public.lmhub_fetch_jobs where id=p_job_id for update;\r\n  if job.worker_id is distinct from p_worker_id then raise exception 'Delivery job ownership lost'; end if;\r\n  if job.status='DONE' and job.snapshot_id=p_snapshot_id then return job.row_count; end if;\r\n  if job.status is distinct from 'RUNNING' or job.updated_at<now()-interval '5 minutes' then raise exception 'Delivery job inactive'; end if;\r\n  if nullif(btrim(p_snapshot_id),'') is null or p_snapshot_at is null or p_snapshot_at>now()+interval '1 minute' then raise exception 'Invalid snapshot'; end if;\r\n  if p_areas is null or cardinality(p_areas)=0 or not p_areas<@array['KV1','KV2','KV3','KV4','KV5']::text[] then raise exception 'Invalid scope'; end if;\r\n  delete from public.lmhub_inventory_rows where area=any(p_areas);\r\n  update public.lmhub_fetch_jobs set status='DONE',snapshot_id=p_snapshot_id,row_count=0,message='Delivery · 0 đơn · nguồn đã đọc đủ',error_message=null,finished_at=clock_timestamp(),updated_at=clock_timestamp() where id=p_job_id;\r\n  return 0;\r\nend $function$\n",
+      "sha256": "6f17844b3eeee5b7623afb31062aa522b8a56db492d62178e025157f470267bc"
+    },
+    {
+      "signature": "publish_sdd_delivery_inventory(uuid,text,text,timestamp with time zone,jsonb,text[])",
+      "definition": "CREATE OR REPLACE FUNCTION public.publish_sdd_delivery_inventory(p_job_id uuid, p_worker_id text, p_snapshot_id text, p_snapshot_at timestamp with time zone, p_rows jsonb, p_areas text[])\n RETURNS integer\n LANGUAGE plpgsql\n SET search_path TO ''\n SET statement_timeout TO '60s'\n SET work_mem TO '16MB'\nAS $function$\r\ndeclare job public.lmhub_fetch_jobs; row_total integer;\r\nbegin\r\n  perform pg_catalog.pg_advisory_xact_lock(734291, 12);\r\n  select * into job from public.lmhub_fetch_jobs where id=p_job_id for update;\r\n  if job.worker_id is distinct from p_worker_id then raise exception 'Delivery job ownership lost'; end if;\r\n  -- A network retry after a committed response must not publish twice.\r\n  if job.status='DONE' and job.snapshot_id=p_snapshot_id then return job.row_count; end if;\r\n  if job.status is distinct from 'RUNNING' or job.updated_at < now()-interval '5 minutes' then\r\n    raise exception 'Delivery job is not running or lease expired';\r\n  end if;\r\n  if p_snapshot_id is null or trim(p_snapshot_id)='' or p_snapshot_at is null\r\n    or p_snapshot_at > now()+interval '1 minute' then raise exception 'Invalid snapshot'; end if;\r\n  if p_areas is null or cardinality(p_areas)=0\r\n    or not p_areas <@ array['KV1','KV2','KV3','KV4','KV5']::text[] then raise exception 'Invalid area scope'; end if;\r\n  if jsonb_typeof(p_rows) is distinct from 'array' then raise exception 'Expected inventory array'; end if;\r\n  row_total := jsonb_array_length(p_rows);\r\n  if row_total=0 then raise exception 'Empty snapshot: retaining previous inventory'; end if;\r\n  if exists(select 1 from jsonb_to_recordset(p_rows) as r(shipment_id text,received_time timestamptz,area text,status text)\r\n    where nullif(trim(r.shipment_id),'') is null or r.received_time is null\r\n      or r.area is null or not r.area=any(p_areas) or r.status is distinct from 'LMHub_Received') then\r\n    raise exception 'Invalid inventory row';\r\n  end if;\r\n  -- Sort only shipment IDs, not full JSON order objects (which spill to disk).\r\n  if (select count(distinct r.shipment_id) from jsonb_to_recordset(p_rows) as r(shipment_id text)) <> row_total then\r\n    raise exception 'Duplicate inventory shipment';\r\n  end if;\r\n  insert into public.lmhub_inventory_rows(snapshot_id,snapshot_at,shipment_id,create_time,received_time,\r\n    report_date,ward,district,area,zone_id,status,order_type,cot_group,input_weight_kg)\r\n  select p_snapshot_id,p_snapshot_at,r.shipment_id,r.create_time,r.received_time,r.report_date,\r\n    coalesce(r.ward,''),coalesce(r.district,''),r.area,coalesce(r.zone_id,''),r.status,\r\n    coalesce(r.order_type,''),coalesce(r.cot_group,''),r.input_weight_kg\r\n  from jsonb_to_recordset(p_rows) as r(shipment_id text,create_time timestamptz,received_time timestamptz,\r\n    report_date date,ward text,district text,area text,zone_id text,status text,order_type text,cot_group text,input_weight_kg numeric);\r\n  delete from public.lmhub_inventory_rows where area=any(p_areas) and snapshot_id<>p_snapshot_id;\r\n  update public.lmhub_fetch_jobs set status='DONE',snapshot_id=p_snapshot_id,row_count=row_total,\r\n    message='Delivery · '||row_total||' đơn · snapshot '||p_snapshot_id,error_message=null,\r\n    finished_at=clock_timestamp(),updated_at=clock_timestamp() where id=p_job_id;\r\n  return row_total;\r\nend;\r\n$function$\n",
+      "sha256": "2732b6c9f12a27f3fae9f4263da2c48f8c84342f8ee2f549dbc92d053dcaa01c"
+    }
+  ],
+  "indexes": [
+    {
+      "indexname": "lmhub_inventory_rows_pkey",
+      "indexdef": "CREATE UNIQUE INDEX lmhub_inventory_rows_pkey ON public.lmhub_inventory_rows USING btree (id)"
+    },
+    {
+      "indexname": "lmhub_inventory_rows_snapshot_id_shipment_id_key",
+      "indexdef": "CREATE UNIQUE INDEX lmhub_inventory_rows_snapshot_id_shipment_id_key ON public.lmhub_inventory_rows USING btree (snapshot_id, shipment_id)"
+    },
+    {
+      "indexname": "lmhub_inventory_rows_area_idx",
+      "indexdef": "CREATE INDEX lmhub_inventory_rows_area_idx ON public.lmhub_inventory_rows USING btree (snapshot_id, area)"
+    },
+    {
+      "indexname": "lmhub_inventory_rows_district_idx",
+      "indexdef": "CREATE INDEX lmhub_inventory_rows_district_idx ON public.lmhub_inventory_rows USING btree (snapshot_id, district)"
+    },
+    {
+      "indexname": "lmhub_inventory_rows_received_idx",
+      "indexdef": "CREATE INDEX lmhub_inventory_rows_received_idx ON public.lmhub_inventory_rows USING btree (snapshot_id, received_time DESC)"
+    },
+    {
+      "indexname": "lmhub_inventory_rows_snapshot_idx",
+      "indexdef": "CREATE INDEX lmhub_inventory_rows_snapshot_idx ON public.lmhub_inventory_rows USING btree (snapshot_id, snapshot_at DESC)"
+    },
+    {
+      "indexname": "lmhub_inventory_rows_status_idx",
+      "indexdef": "CREATE INDEX lmhub_inventory_rows_status_idx ON public.lmhub_inventory_rows USING btree (snapshot_id, status)"
+    },
+    {
+      "indexname": "lmhub_inventory_rows_ward_idx",
+      "indexdef": "CREATE INDEX lmhub_inventory_rows_ward_idx ON public.lmhub_inventory_rows USING btree (snapshot_id, ward)"
+    }
+  ],
+  "triggers": [
+    {
+      "tgname": "audit_user_changes",
+      "definition": "CREATE TRIGGER audit_user_changes AFTER INSERT OR DELETE OR UPDATE ON public.lmhub_inventory_rows FOR EACH ROW EXECUTE FUNCTION ops_private.audit_user_change()"
+    }
+  ],
+  "audit_definition": [
+    {
+      "definition": "CREATE OR REPLACE FUNCTION ops_private.audit_user_change()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\ndeclare actor uuid := ops_private.request_actor();\n  before_row jsonb := case when TG_OP='INSERT' then '{}'::jsonb else to_jsonb(old) end;\n  after_row jsonb := case when TG_OP='DELETE' then '{}'::jsonb else to_jsonb(new) end;\n  difference jsonb; email text; actor_name text;\n  request_headers jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;\nbegin\n  if actor is null then return null; end if;\n  select p.email, p.full_name into email, actor_name from public.profiles p where p.id=actor;\n  select coalesce(jsonb_object_agg(k, case\n      when k ~* '(password|secret|token|credential|private_key|api_key|raw_data|content|body|payload|config|connection|settings|preferences|encrypted)'\n        or jsonb_typeof(coalesce(after_row->k,before_row->k)) in ('object','array') then jsonb_build_object('redacted',true)\n      else jsonb_build_object('before',before_row->k,'after',after_row->k) end),'{}'::jsonb)\n    into difference from (select jsonb_object_keys(before_row || after_row) k) fields\n    where before_row->k is distinct from after_row->k and k not in ('updated_at','created_at');\n  if TG_OP='UPDATE' and difference='{}'::jsonb then return null; end if;\n  insert into public.user_activity_logs(actor_id,actor_email,actor_name,event_type,entity_type,entity_id,path,summary,changes)\n    values(actor,coalesce(email,''),actor_name,lower(TG_OP),TG_TABLE_NAME,\n      coalesce(after_row->>'id',before_row->>'id',after_row->>'summary_id',before_row->>'summary_id'),\n      request_headers->>'x-app-audit-path',\n      case when TG_TABLE_NAME='activity_logs' then coalesce(after_row->>'message','Thao tác hệ thống') else\n        TG_TABLE_NAME || ' · ' || TG_OP || coalesce(' · ' || coalesce(after_row->>'rider_code',before_row->>'rider_code'),'') end,difference);\n  return null;\nend $function$\n"
+    }
+  ],
+  "function_stats": [],
+  "compact_shape": {
+    "records": 8276,
+    "groups": 748,
+    "encoded_bytes": 598072
+  },
+  "expansion_plan": [
+    {
+      "QUERY PLAN": [
+        {
+          "Plan": {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 11.26,
+            "Total Cost": 11.27,
+            "Plan Rows": 1,
+            "Plan Width": 32,
+            "Actual Startup Time": 200.97,
+            "Actual Total Time": 200.972,
+            "Actual Rows": 1,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "jsonb_array_elements",
+                "Alias": "r",
+                "Startup Cost": 0,
+                "Total Cost": 1,
+                "Plan Rows": 100,
+                "Plan Width": 32,
+                "Actual Startup Time": 2.847,
+                "Actual Total Time": 3.956,
+                "Actual Rows": 8276,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          },
+          "Planning": {
+            "Shared Hit Blocks": 6,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 1.929,
+          "Triggers": [],
+          "Execution Time": 207.041
+        }
+      ]
+    }
+  ],
+  "active_delivery": [],
+  "table_stats": [
+    {
+      "n_live_tup": "8276",
+      "n_dead_tup": "0",
+      "last_analyze": null,
+      "last_autoanalyze": "2026-12-11T08:29:50.140Z"
+    }
+  ],
+  "scan_plan": [
+    {
+      "QUERY PLAN": [
+        {
+          "Plan": {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 267.15,
+            "Total Cost": 267.16,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Actual Startup Time": 16.193,
+            "Actual Total Time": 16.194,
+            "Actual Rows": 1,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 13,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Index Only Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "lmhub_inventory_rows_area_idx",
+                "Relation Name": "lmhub_inventory_rows",
+                "Alias": "lmhub_inventory_rows",
+                "Startup Cost": 0.29,
+                "Total Cost": 253.18,
+                "Plan Rows": 5586,
+                "Plan Width": 0,
+                "Actual Startup Time": 3.876,
+                "Actual Total Time": 15.503,
+                "Actual Rows": 8276,
+                "Actual Loops": 1,
+                "Index Cond": "(area = ANY ('{KV1,KV2,KV3,KV4,KV5}'::text[]))",
+                "Rows Removed by Index Recheck": 0,
+                "Filter": "(snapshot_id <> '1e91d0f0-36f9-4425-9629-c3012c8f57a3'::text)",
+                "Rows Removed by Filter": 0,
+                "Heap Fetches": 0,
+                "Shared Hit Blocks": 13,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          },
+          "Planning": {
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 0.786,
+          "Triggers": [],
+          "Execution Time": 16.234
+        }
+      ]
+    }
+  ],
+  "pg_stat_statements": [
+    {
+      "calls": "56",
+      "mean_exec_time": 7933.05867680357,
+      "total_exec_time": 444251.285901,
+      "rows": "56",
+      "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_job_id\", \"p_worker_id\", \"p_snapshot_id\", \"p_snapshot_at\", \"p_records\", \"p_groups\", \"p_areas\", \"p_complete\" FROM json_to_record(pgrst_payload.json_data) AS _(\"p_job_id\" uuid, \"p_worker"
+    },
+    {
+      "calls": "6",
+      "mean_exec_time": 942.00034,
+      "total_exec_time": 5652.00204,
+      "rows": "6",
+      "query": "SELECT diint_c0b179ca4d7047e8baffcad21d2fa3bb.publish_sdd_delivery_inventory($1,$6,$2,$3,$4::jsonb,ARRAY[$7]::text[],$5) n"
+    },
+    {
+      "calls": "6",
+      "mean_exec_time": 125.099552833333,
+      "total_exec_time": 750.597317,
+      "rows": "6",
+      "query": "SELECT diint_811fa20cf6824147b887c47058429f25.publish_sdd_delivery_inventory($1,$6,$2,$3,$4::jsonb,ARRAY[$7]::text[],$5) n"
+    },
+    {
+      "calls": "6",
+      "mean_exec_time": 107.702548833333,
+      "total_exec_time": 646.215293,
+      "rows": "6",
+      "query": "SELECT diint_eda426250fdf41ff975d607382fdb3cd.publish_sdd_delivery_inventory($1,$6,$2,$3,$4::jsonb,ARRAY[$7]::text[],$5) n"
+    },
+    {
+      "calls": "1",
+      "mean_exec_time": 377.891654,
+      "total_exec_time": 377.891654,
+      "rows": "1",
+      "query": "SELECT diint_c0b179ca4d7047e8baffcad21d2fa3bb.publish_sdd_delivery_compact($1,$6,$2,$3,$4::jsonb,$5::jsonb,ARRAY[$7],$8)"
+    },
+    {
+      "calls": "6",
+      "mean_exec_time": 55.9544066666667,
+      "total_exec_time": 335.72644,
+      "rows": "6",
+      "query": "SELECT diint_21f108122ce14de59499131ca1ca634f.publish_sdd_delivery_inventory($1,$6,$2,$3,$4::jsonb,ARRAY[$7]::text[],$5) n"
+    },
+    {
+      "calls": "4",
+      "mean_exec_time": 73.310603,
+      "total_exec_time": 293.242412,
+      "rows": "4",
+      "query": "SELECT diint_cb4f9d5cf31e43669c00a59d934fd01d.publish_sdd_delivery_inventory($1,$6,$2,$3,$4::jsonb,ARRAY[$7]::text[],$5) n"
+    },
+    {
+      "calls": "4",
+      "mean_exec_time": 72.445668,
+      "total_exec_time": 289.782672,
+      "rows": "4",
+      "query": "SELECT diint_726b085e0fd84f919a654646cc097f6a.publish_sdd_delivery_inventory($1,$6,$2,$3,$4::jsonb,ARRAY[$7]::text[],$5) n"
+    }
+  ]
+}

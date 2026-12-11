@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-11T07:28:13.762Z",
+  "read_only": true,
+  "routines": [
+    {
+      "signature": "publish_sdd_delivery_compact(uuid,text,text,timestamp with time zone,jsonb,jsonb,text[],boolean)",
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "security_definer": false
+    },
+    {
+      "signature": "publish_sdd_delivery_inventory(uuid,text,text,timestamp with time zone,jsonb,text[],boolean)",
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "security_definer": false
+    },
+    {
+      "signature": "publish_sdd_delivery_inventory(uuid,text,text,timestamp with time zone,jsonb,text[])",
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "security_definer": false
+    },
+    {
+      "signature": "read_delivery_backlog_live(text)",
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "security_definer": false
+    }
+  ],
+  "table": {
+    "rls_enabled": true
+  },
+  "policies": [
+    {
+      "polname": "Authenticated users can read lmhub inventory",
+      "polcmd": "r",
+      "roles": "{16485}",
+      "expression_md5": "b326b5062b2f0e69046810717534cb09"
+    }
+  ],
+  "private_publishers": true,
+  "rls_enabled": true
+}

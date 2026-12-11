@@ -1,0 +1,161 @@
+{
+  "checked_at": 1796974247.8726196,
+  "job_id": "d205f428-59f0-4504-8580-35311250e31f",
+  "read_only": true,
+  "ready": true,
+  "job": {
+    "id": "d205f428-59f0-4504-8580-35311250e31f",
+    "status": "SUCCEEDED",
+    "phase": "finished",
+    "started_at": "2026-12-11T07:18:48.875759+00:00",
+    "finished_at": "2026-12-11T07:30:42.699836+00:00"
+  },
+  "source_task_id": 26137042,
+  "stats": {
+    "input": 3149,
+    "new_ward_matched": 15,
+    "assigned_skipped": 1,
+    "unmapped": 1,
+    "included": 3147,
+    "unmapped_zones": {
+      "XÃ TÂN HÙNG-01": 1
+    },
+    "source_complete": true,
+    "reader": "received_export",
+    "reference_task": 26136595,
+    "canonical": {
+      "task_id": 26137042,
+      "physical_rows": 3149,
+      "unique_rows": 3149,
+      "parts": 1,
+      "part_cap": 10000,
+      "exact_cap_reached": false,
+      "sha256": "1659346cfab43ec5070041d44c6ed774f834e70f809f600239eafbb8b51973b0",
+      "proof": "successful exact-scope export, all parts/records parsed, below owner-supplied physical row cap",
+      "independent_server_count_available": false,
+      "file_record_limit_zero_treated_as_unlimited": false,
+      "source_time_basis": "Received Time",
+      "source_export_created_at": 1796974188,
+      "source_export_updated_at": 1796974224
+    },
+    "temporal_skew": {
+      "collection_unique": 3062,
+      "canonical_unique": 3149,
+      "arrived_since_collection": 87,
+      "removed_since_collection": 0,
+      "changed_common": 0
+    },
+    "fetch": {
+      "source_complete": true,
+      "task_attempts": 10,
+      "initial_windows": 10,
+      "fetch_calls": 10,
+      "resumed_windows": 0,
+      "leaf_windows": [
+        {
+          "start": 1795763930,
+          "stop": 1795884889,
+          "task_id": 26136661,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1795884889,
+          "stop": 1796005849,
+          "task_id": 26136803,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796005849,
+          "stop": 1796126809,
+          "task_id": 26136832,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796126809,
+          "stop": 1796247769,
+          "task_id": 26136851,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796247769,
+          "stop": 1796368729,
+          "task_id": 26136878,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796368729,
+          "stop": 1796489689,
+          "task_id": 26136896,
+          "unique_rows": 5,
+          "csv_rows": 5
+        },
+        {
+          "start": 1796489689,
+          "stop": 1796610649,
+          "task_id": 26136969,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796610649,
+          "stop": 1796731609,
+          "task_id": 26136988,
+          "unique_rows": 10,
+          "csv_rows": 10
+        },
+        {
+          "start": 1796731609,
+          "stop": 1796852569,
+          "task_id": 26137008,
+          "unique_rows": 19,
+          "csv_rows": 19
+        },
+        {
+          "start": 1796852569,
+          "stop": 1796973529,
+          "task_id": 26137019,
+          "unique_rows": 3022,
+          "csv_rows": 3022
+        }
+      ],
+      "unique_rows": 3062
+    },
+    "time_field": "received_time",
+    "input_weight_unit": "kg",
+    "source_window": [
+      1795763930,
+      1796973529
+    ],
+    "coverage_cached_at": 1796971803.210454,
+    "prepare_seconds": 706.641
+  },
+  "source_physical_rows": 3149,
+  "expected_eligible_rows": 3147,
+  "database_rows": 3147,
+  "unique_rows": 3147,
+  "missing_ids": 0,
+  "extra_ids": 0,
+  "mismatches": {},
+  "data_days": {
+    "2026-12-07": 5,
+    "2026-12-11": 3002,
+    "2026-12-10": 106,
+    "2026-12-09": 18,
+    "2026-12-08": 6,
+    "2026-12-05": 4,
+    "2026-11-29": 1,
+    "2026-12-02": 1,
+    "2026-11-28": 1,
+    "2026-12-04": 1,
+    "2026-12-06": 1,
+    "2026-12-01": 1
+  },
+  "nonnull_weight": 3147,
+  "null_create_time": 3147,
+  "all_passed": true
+}

@@ -1,0 +1,20 @@
+{
+  "report": "C:\\code\\sdd-web-data\\docs\\delivery-export-20261211\\report.md",
+  "archives": [
+    {
+      "path": "C:\\code\\sdd-web-data\\docs\\delivery-export-20261211\\delivery-received-source-evidence.zip",
+      "bytes": 309320,
+      "sha256": "c87e2e21dff1df6a0d0b4caf7910a3e1bfcede599cc6b0313205d778f17ebe68"
+    },
+    {
+      "path": "C:\\code\\sdd-web-data\\docs\\delivery-export-20261211\\delivery-received-worker-52daa5ad.zip",
+      "bytes": 80227432,
+      "sha256": "d59e89a2217e94d9566a94f2bf429dea0b199ba72ac30fbcd576b3df95898017"
+    }
+  ],
+  "artifact_files_verified": 2983,
+  "evidence_files": 57,
+  "service_key_scan_passed": true,
+  "raw_csv_included": false,
+  "secrets_or_signed_urls_included": false
+}

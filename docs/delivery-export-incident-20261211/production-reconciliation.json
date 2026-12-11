@@ -1,0 +1,224 @@
+{
+  "checked_at": 1796977365.669432,
+  "job_id": "1e91d0f0-36f9-4425-9629-c3012c8f57a3",
+  "read_only": true,
+  "ready": true,
+  "job": {
+    "id": "1e91d0f0-36f9-4425-9629-c3012c8f57a3",
+    "status": "SUCCEEDED",
+    "phase": "finished",
+    "started_at": "2026-12-11T08:20:53.535383+00:00",
+    "finished_at": "2026-12-11T08:22:43.14954+00:00"
+  },
+  "source_task_id": 26138903,
+  "stats": {
+    "input": 7642,
+    "new_ward_matched": 39,
+    "assigned_skipped": 1,
+    "unmapped": 1,
+    "included": 7640,
+    "unmapped_zones": {
+      "XÃ TÂN HÙNG-01": 1
+    },
+    "source_complete": true,
+    "reader": "received_export",
+    "collection_mode": "canonical_local_windows",
+    "actual_export_tasks": 1,
+    "reference_task": 26138903,
+    "canonical": {
+      "task_id": 26138903,
+      "physical_rows": 7642,
+      "unique_rows": 7642,
+      "parts": 1,
+      "part_cap": 10000,
+      "exact_cap_reached": false,
+      "sha256": "0646f7d7bf61d5d38fa663aed4d96156f98768d86bc5bdc1eeaee97f384f1642",
+      "proof": "successful exact-scope export, all parts/records parsed, below owner-supplied physical row cap",
+      "independent_server_count_available": false,
+      "file_record_limit_zero_treated_as_unlimited": false,
+      "source_time_basis": "Received Time",
+      "source_export_created_at": 1796977254,
+      "source_export_updated_at": 1796977341
+    },
+    "temporal_skew": {
+      "collection_unique": 7642,
+      "canonical_unique": 7642,
+      "arrived_since_collection": 0,
+      "removed_since_collection": 0,
+      "changed_common": 0
+    },
+    "fetch": {
+      "source_complete": true,
+      "task_attempts": 10,
+      "initial_windows": 10,
+      "fetch_calls": 10,
+      "resumed_windows": 0,
+      "leaf_windows": [
+        {
+          "start": 1795767655,
+          "stop": 1795888614,
+          "task_id": 26138903,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1795888614,
+          "stop": 1796009574,
+          "task_id": 26138903,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796009574,
+          "stop": 1796130534,
+          "task_id": 26138903,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796130534,
+          "stop": 1796251494,
+          "task_id": 26138903,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796251494,
+          "stop": 1796372454,
+          "task_id": 26138903,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796372454,
+          "stop": 1796493414,
+          "task_id": 26138903,
+          "unique_rows": 5,
+          "csv_rows": 5
+        },
+        {
+          "start": 1796493414,
+          "stop": 1796614374,
+          "task_id": 26138903,
+          "unique_rows": 1,
+          "csv_rows": 1
+        },
+        {
+          "start": 1796614374,
+          "stop": 1796735334,
+          "task_id": 26138903,
+          "unique_rows": 10,
+          "csv_rows": 10
+        },
+        {
+          "start": 1796735334,
+          "stop": 1796856294,
+          "task_id": 26138903,
+          "unique_rows": 20,
+          "csv_rows": 20
+        },
+        {
+          "start": 1796856294,
+          "stop": 1796977254,
+          "task_id": 26138903,
+          "unique_rows": 7601,
+          "csv_rows": 7601
+        }
+      ],
+      "unique_rows": 7642
+    },
+    "time_field": "received_time",
+    "input_weight_unit": "kg",
+    "source_window": [
+      1795767655,
+      1796977254
+    ],
+    "coverage_cached_at": 1796971803.210454,
+    "prepare_seconds": 99.453,
+    "timing": {
+      "attempt": "2026-12-11T08:20:55.304649+00:00",
+      "elapsed_seconds": 99.484,
+      "seconds": {
+        "create_pacing_started": 0,
+        "create_pacing": 0,
+        "create_http_started": 0,
+        "create_http": 0.203,
+        "export_wait_observed_started": 0,
+        "poll_http": 1.251,
+        "poll_sleep": 95.0,
+        "server_queue_and_export": 87,
+        "export_wait_observed": 96.406,
+        "signed_download_started": 0,
+        "signed_download": 0.687,
+        "raw_file_checkpoint_started": 0,
+        "raw_file_checkpoint": 0.016,
+        "parse_file_started": 0,
+        "parse_file": 0.344,
+        "validate_canonical_started": 0,
+        "validate_canonical": 0.375,
+        "collect_windows_started": 0,
+        "checkpoint_read_started": 0,
+        "checkpoint_read": 0.141,
+        "checkpoint_write_started": 0,
+        "checkpoint_write": 0.423,
+        "collect_windows": 0.875,
+        "transform_inventory_started": 0,
+        "transform_inventory": 0.422,
+        "prepared": 0
+      },
+      "counts": {
+        "create_pacing_started": 1,
+        "create_pacing": 1,
+        "create_http_started": 1,
+        "create_http": 1,
+        "export_wait_observed_started": 1,
+        "poll_http": 10,
+        "poll_sleep": 9,
+        "server_queue_and_export": 1,
+        "export_wait_observed": 1,
+        "signed_download_started": 1,
+        "signed_download": 1,
+        "raw_file_checkpoint_started": 1,
+        "raw_file_checkpoint": 1,
+        "parse_file_started": 1,
+        "parse_file": 1,
+        "validate_canonical_started": 1,
+        "validate_canonical": 1,
+        "collect_windows_started": 1,
+        "checkpoint_read_started": 10,
+        "checkpoint_read": 10,
+        "checkpoint_write_started": 10,
+        "checkpoint_write": 10,
+        "collect_windows": 1,
+        "transform_inventory_started": 1,
+        "transform_inventory": 1,
+        "prepared": 1
+      },
+      "timing_note": "Nested spans overlap; server lifecycle is queue plus execution, not separately observable."
+    }
+  },
+  "source_physical_rows": 7642,
+  "expected_eligible_rows": 7640,
+  "database_rows": 7640,
+  "unique_rows": 7640,
+  "missing_ids": 0,
+  "extra_ids": 0,
+  "mismatches": {},
+  "data_days": {
+    "2026-12-07": 5,
+    "2026-12-11": 7493,
+    "2026-12-10": 108,
+    "2026-12-09": 18,
+    "2026-12-08": 6,
+    "2026-12-05": 4,
+    "2026-11-29": 1,
+    "2026-12-02": 1,
+    "2026-11-28": 1,
+    "2026-12-04": 1,
+    "2026-12-06": 1,
+    "2026-12-01": 1
+  },
+  "nonnull_weight": 7640,
+  "null_create_time": 7640,
+  "all_passed": true
+}

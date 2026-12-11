@@ -1,0 +1,2738 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "57918ed50afc3348fef8070148f10ed8671e69b2f0087495a376b6abc0178ec7"
+  },
+  {
+    "path": "app/(workspace)/admin/rider-volume-mask/page.tsx",
+    "sha256": "5a74241a23b94f26d9bfbd74f3d188a171830f7ceca08a5721cfe034283c0dcb"
+  },
+  {
+    "path": "app/(workspace)/backlog-history/page.tsx",
+    "sha256": "6574493a8f41af52aed76737e64a979fd0f10d2aeee249d42ab77b8875a5a253"
+  },
+  {
+    "path": "app/(workspace)/dashboard/page.tsx",
+    "sha256": "7ec27b138482d4f2f450879bcb982819342d11575c1ff95ff30f3115cf2509f9"
+  },
+  {
+    "path": "app/(workspace)/data-sources/page.tsx",
+    "sha256": "01cc495e87d65f2855b033c0a85cc680719547f56d382c13f5813092c78b7094"
+  },
+  {
+    "path": "app/(workspace)/feedback/page.tsx",
+    "sha256": "d8f9cc6e2663a4f84e2b8b2852606867fd1f1e6d5fa016b4105501e7eb678fc6"
+  },
+  {
+    "path": "app/(workspace)/imports/page.tsx",
+    "sha256": "3b458e044767c41de489fef780763eb3546aa259d9241afcfd58ea0fbd8a62a7"
+  },
+  {
+    "path": "app/(workspace)/inventory-delivery/page.tsx",
+    "sha256": "7267f22e4683145c30fd565d7446abbefef57cf92c3ae341ce922ff7f8ee1f19"
+  },
+  {
+    "path": "app/(workspace)/layout.tsx",
+    "sha256": "0b752b42ab7ceea25b8ae58988bebafdeb8cfade22094aa7c7e62b5e222fd774"
+  },
+  {
+    "path": "app/(workspace)/linehaul/page.tsx",
+    "sha256": "fa27cf58e5ff2de386a8cf430c0d326e90cb3701b3bce3a4bbb32464adce2695"
+  },
+  {
+    "path": "app/(workspace)/lmhub-inventory/page.tsx",
+    "sha256": "573c02cc7382581c45fe75a399156817937e7d8c81ede58992d89e4e97c8b3c9"
+  },
+  {
+    "path": "app/(workspace)/loading.tsx",
+    "sha256": "0404f0d8db7eea481ac2a46b2082cced0b893132cbbeeb1e37763b56269c3ab5"
+  },
+  {
+    "path": "app/(workspace)/lost/page.tsx",
+    "sha256": "22022a9b81e2daf3c820723a350d6b51b77952b8b939e8e28d536415cd9cea41"
+  },
+  {
+    "path": "app/(workspace)/notes/page.tsx",
+    "sha256": "8bfc7aaf497bb321770cf55b5be1739a984d6fc85310e6ad802dc87a255baa28"
+  },
+  {
+    "path": "app/(workspace)/onhold/page.tsx",
+    "sha256": "a8fdebd613b432980b0c7716198c590674e6a3af041978bf16e610dcaa057e4a"
+  },
+  {
+    "path": "app/(workspace)/overnight-holds/page.tsx",
+    "sha256": "619c5cbea44f9e50e15b148d2e76df0dad0e56e5d9ea7247dcb0cade882e7a5f"
+  },
+  {
+    "path": "app/(workspace)/performance/page.tsx",
+    "sha256": "288a6cc109065d1cbde14fe2b72b4051b3ab0019ab2e7e67c02465e44ac2fcaa"
+  },
+  {
+    "path": "app/(workspace)/pickup-daily-report/page.tsx",
+    "sha256": "8da0e1e8afa19ba91769d8a4d5ef578aab8b56407bc4eec1a02451bad1a7fb7d"
+  },
+  {
+    "path": "app/(workspace)/pickup-daily-report/pickup-daily-report.module.css",
+    "sha256": "3dc95df73d6387af852fb5ded8a1a2e723b16652f8861fb6c4fad050f33f0418"
+  },
+  {
+    "path": "app/(workspace)/pickup-management/page.tsx",
+    "sha256": "0ba3061a02c09e817054105bef6090ed01f5b6bfce78d2420b7db905eb715f15"
+  },
+  {
+    "path": "app/(workspace)/pickup-onhold-snapshots/page.tsx",
+    "sha256": "a0cbe4788cdebb1deb3aae19b9dba026e43fd0c15f28697ceb4524b14beab6e2"
+  },
+  {
+    "path": "app/(workspace)/pickup-realtime/page.tsx",
+    "sha256": "25e6f36beec398c0154eb2a5b19eae25f1d2bc629bf18e35788a9298f128a543"
+  },
+  {
+    "path": "app/(workspace)/policy-center/page.tsx",
+    "sha256": "4c8be33ce846967928cb916dfffd089407307993c2f0ba5215a5efd979792cba"
+  },
+  {
+    "path": "app/(workspace)/policy-center/policy-center.module.css",
+    "sha256": "7140c2794127d7f566ea4e2a889cb7f45491006d8f93ce3eb24d3778d196e717"
+  },
+  {
+    "path": "app/(workspace)/realtime-dashboard/page.tsx",
+    "sha256": "20b6c3f2088134c280bad7f4496be1264e9354f7587aef68a1853d9b5ba5b73e"
+  },
+  {
+    "path": "app/(workspace)/return-orders/loading.tsx",
+    "sha256": "7a208ed4057a9112a81f7f93f3712ee77c9a79162279cb94da0714835484f595"
+  },
+  {
+    "path": "app/(workspace)/return-orders/page.tsx",
+    "sha256": "3d0a167dbc888c214d445b0a88f85503f4739373bcd22df48994d41873fa419a"
+  },
+  {
+    "path": "app/(workspace)/riders/[id]/performance/page.tsx",
+    "sha256": "65b40ecbfa95f11a37c1a309ab384e8dc664473e1b7f973dcbd1caa9338341c8"
+  },
+  {
+    "path": "app/(workspace)/riders/churn/page.tsx",
+    "sha256": "2d399e764e0052e5b986e24dcae24d9ae7398ba268d158181c0eb9139574b377"
+  },
+  {
+    "path": "app/(workspace)/riders/page.tsx",
+    "sha256": "fa6604e9fdb659cb73b2772926301c4df50c21809bfd15ca230b2ec50c6d7da4"
+  },
+  {
+    "path": "app/(workspace)/role-permissions/page.tsx",
+    "sha256": "ea4bd8220978e2feb23409c3ff3a642d007fc8fc485aa8222029c3ba40ace5af"
+  },
+  {
+    "path": "app/(workspace)/route-sheet/page.tsx",
+    "sha256": "a0173016367eb88c6d2cf2a46c767384a73ab9c656ab53ec661d57b4d8117379"
+  },
+  {
+    "path": "app/(workspace)/settings/page.tsx",
+    "sha256": "417b180e7746395fe1198f13644fe02a0068859187015329a8e5a33b21c693e1"
+  },
+  {
+    "path": "app/(workspace)/site-health/page.tsx",
+    "sha256": "442a206e0e2d34499002c8c8f920ec4122459aaa0cb8025a1ad131987d634cf7"
+  },
+  {
+    "path": "app/(workspace)/team/off-review/page.tsx",
+    "sha256": "b4768ba71275899f9ab0b6876af13c88e6b724004c97fd57821e6d3edf22ae7b"
+  },
+  {
+    "path": "app/(workspace)/team/page.tsx",
+    "sha256": "55dd04edac13052a8684e31d4e6f0347ed18711c029c5e2fca545035d5ef91c1"
+  },
+  {
+    "path": "app/(workspace)/team/rider-schedule/[id]/page.tsx",
+    "sha256": "9ec4ab6aa39c82d376d71aa48a76889992d054ff0100a35143d5afb3f304fd40"
+  },
+  {
+    "path": "app/(workspace)/team/rider-schedule/page.tsx",
+    "sha256": "03d92b7d3916b361a95fa53e2a007751bd02647a1c1ec4cdc29e762ba2f6de21"
+  },
+  {
+    "path": "app/(workspace)/ticket-management/page.tsx",
+    "sha256": "ff6a4d9c5815efe97f07798660c5c795029b242c89d319fb19d54ac18d4afd03"
+  },
+  {
+    "path": "app/(workspace)/user-activity/page.tsx",
+    "sha256": "2d6a5bbe7f82669e1c122627de98aee31e6980cb751547052ca3f8ff440d0a2f"
+  },
+  {
+    "path": "app/(workspace)/violations/overview/page.tsx",
+    "sha256": "70385384a8bc53a7c364ccbc3ca8a45b6c6c39fc8fb55c7a7ea36d6b4516b2ca"
+  },
+  {
+    "path": "app/(workspace)/violations/page.tsx",
+    "sha256": "07085824e3cb120d5edfa84aa2585116a8ee5d08fedf7dfed21efbb20a834db9"
+  },
+  {
+    "path": "app/(workspace)/violations/scan/page.tsx",
+    "sha256": "1121d0820d0f8dbe0f73e8ed39d81c458009fc5ce0334bdcab277265c52f7189"
+  },
+  {
+    "path": "app/(workspace)/volume/delivery/page.tsx",
+    "sha256": "07a5507029c5c493cfffc1c913d23d7ba527601d9151c3e1f45856a057d86718"
+  },
+  {
+    "path": "app/(workspace)/volume/page.tsx",
+    "sha256": "21faac3d2222c4256fee8bef44926d4fbfb5779cb1dc3198ff6af1b0556c3970"
+  },
+  {
+    "path": "app/(workspace)/volume/pickup/page.tsx",
+    "sha256": "03f3179a0c9f4fdd705f68a354f93ee49884c0d3ff5a2411075e40e762c71b90"
+  },
+  {
+    "path": "app/(workspace)/volume/pickup/routes/page.tsx",
+    "sha256": "1f509cf0a9a09c05d5269e48ba9507b21eaf5ef0a06a47cd2455ec24f301b4ee"
+  },
+  {
+    "path": "app/(workspace)/wh-dashboard/page.tsx",
+    "sha256": "30695a787fdcbeedb9ca7a02ca93e1a285bbe837bdcca4b03c900f2b5a853e48"
+  },
+  {
+    "path": "app/(workspace)/zone-builder/page.tsx",
+    "sha256": "bf9b7eea31d915976c505abbcef1f9d9cb281682dd4f0e5e3c355c881658c47d"
+  },
+  {
+    "path": "app/(workspace)/zones/page.tsx",
+    "sha256": "8eee399a726d3bee2a4e0af4d8523fdfb91ca22c5f0f3370ae881d4b7c979ad0"
+  },
+  {
+    "path": "app/api/activity/route.ts",
+    "sha256": "d18f53e4fadc8f53a0e6a3386f408712031c83bcd6a2903b9910f9c9d9d3b5fe"
+  },
+  {
+    "path": "app/api/admin/activity/route.ts",
+    "sha256": "bd66e902b1b88a18e75663dc640c18774ef8dfbe03d1bc6d0e198b9e4094836d"
+  },
+  {
+    "path": "app/api/admin/members/route.ts",
+    "sha256": "41e5e4683333ae7b2127c953f851f5aa92bc024950895ab209fe169125089a28"
+  },
+  {
+    "path": "app/api/admin/rider-volume-mask/route.ts",
+    "sha256": "8543b55e1014244727b3b62681aad2ce43eb78daaafda769c3e59efc02abe763"
+  },
+  {
+    "path": "app/api/admin/role-permissions/route.ts",
+    "sha256": "e5fa0394b6a35709119b0c9a4cf80feef1e15e804c7d3ff6de701d6a641df10f"
+  },
+  {
+    "path": "app/api/ai/analysis/route.ts",
+    "sha256": "b2826fa3fcca2b90731a065bab320c970dcf7f567116bbe136632445b00db20b"
+  },
+  {
+    "path": "app/api/ai/briefing/route.ts",
+    "sha256": "95fc38c3cbfb7e23a8895d1d4e85d29a1020429e552c6f2c0b5a7c46724b0b74"
+  },
+  {
+    "path": "app/api/ai/chat/route.ts",
+    "sha256": "273c776709cbe63433790e024bf655ba8b8a17e855f71182f41b6322c3ab5f8b"
+  },
+  {
+    "path": "app/api/ai/connection/route.ts",
+    "sha256": "33d359fb3cbbeb6e3170c208ca92edf534ec6674d4bad8a78cc351abbc06dae0"
+  },
+  {
+    "path": "app/api/ai/hub-risk/route.ts",
+    "sha256": "0f8909b0cf767f7ef658594d1f8ec7a87b016858638ab8d32cbb157783734a68"
+  },
+  {
+    "path": "app/api/ai/memory/route.ts",
+    "sha256": "9495ef1e4bee61ef06d4e83972e1a133e9eb5e62007a294d06376251539907a3"
+  },
+  {
+    "path": "app/api/attendance/riders/[id]/route.ts",
+    "sha256": "2fd11280adc1d1d68a62c8220b90e731cadc30c38d82602249b8380e9139d5de"
+  },
+  {
+    "path": "app/api/attendance/schedule/google-sheet/route.ts",
+    "sha256": "67b5e1cbc6811fe4b2ea408689af370d5591325b07089aa4a0d6ab09b0fe4fc7"
+  },
+  {
+    "path": "app/api/attendance/schedule/google-webhook/route.ts",
+    "sha256": "705cde3c8dd9541ef03df205a1dfc1900a9ec721c90ded9296a1b329c7cea13f"
+  },
+  {
+    "path": "app/api/attendance/schedule/import/route.ts",
+    "sha256": "8b4d65f54fa41e9a57a9faf070143669c6361df2b86c0127322b4aeaf749e6e3"
+  },
+  {
+    "path": "app/api/attendance/schedule/off-review/route.ts",
+    "sha256": "98b60bc1be5e8a17948e3e83ccb358baac2a5b1a686744c4d7ffb0e2cd6f0a7f"
+  },
+  {
+    "path": "app/api/attendance/schedule/reconcile/route.ts",
+    "sha256": "3d5fcf9ed6d1dadc48ba9bb25d0a588ab02be654ee446d312215f9efb30421ca"
+  },
+  {
+    "path": "app/api/attendance/schedule/route.ts",
+    "sha256": "e50473056078e78149f708294ad58e544a39ca18c81092be1798b2f07cf88749"
+  },
+  {
+    "path": "app/api/attendance/schedule/sync/route.ts",
+    "sha256": "859919a0e2a4708d3c70d307e43fcee638e46ee676e6ddc7e424f6618046afe5"
+  },
+  {
+    "path": "app/api/auth/login/route.ts",
+    "sha256": "a44c8f20e2157f881ee1aacc07352f9c3593a057f0cf77cd2841307d3427200b"
+  },
+  {
+    "path": "app/api/backlog-history/route.ts",
+    "sha256": "72b4f4b7995442b265d1b4ee328ef8c5cde63e76284f7ee12dedc8bc4e4efcc6"
+  },
+  {
+    "path": "app/api/dashboard/district-onhold/route.ts",
+    "sha256": "4ed6ecdb31b24b9dd4dcd2afb52a7d99c8a1a95996c24cca2a58c72dbefd9bb5"
+  },
+  {
+    "path": "app/api/dashboard/failed-leaders/route.ts",
+    "sha256": "8392120f50fad7c66d27cab89723b4fe509961280b3d6f00f839385387e654da"
+  },
+  {
+    "path": "app/api/dashboard/hub-sheet/route.ts",
+    "sha256": "1820b3e20c58ef6c209427f3b4759e5805987afff3cc843c536bbaf3c0114914"
+  },
+  {
+    "path": "app/api/dashboard/oh-riders/route.ts",
+    "sha256": "3d7e612fd53ed400f288000d70cc3b5cd694a6cc9c0e72c2e7f3d0330665483a"
+  },
+  {
+    "path": "app/api/dashboard/operations/route.ts",
+    "sha256": "8ced425d076b14a21ca2298e9fae11102313b7d7c26673d1418f0209aef096a1"
+  },
+  {
+    "path": "app/api/dashboard/return-overdue/route.ts",
+    "sha256": "4cc955cb42ce8abcc040f36a2f9640a1bb9696f70d5bff938d787e6f4b143120"
+  },
+  {
+    "path": "app/api/dashboard/rider-no-orders/route.ts",
+    "sha256": "eaae95db32ddcc0a6d3b8603c1259e7086099ffca0381258e0245c9ef6d02a0b"
+  },
+  {
+    "path": "app/api/dashboard/volume/route.ts",
+    "sha256": "8951b34b2d97f46cf719904b0db80664642b63a15c2f26e45a3f1b7e8c25b423"
+  },
+  {
+    "path": "app/api/data-sources/route.ts",
+    "sha256": "15429e3382a130090ccbb647976a13614f867084036ac2272c42dbeb86c8db3d"
+  },
+  {
+    "path": "app/api/data-sources/session/route.ts",
+    "sha256": "153f9aa0ca56e804039be751a33e8482b208eff3fa0c2f7ac2003a6de77e53da"
+  },
+  {
+    "path": "app/api/driver-performance/route.ts",
+    "sha256": "f9ff6b12c21e05c8ba59ab508ee74166da984a4fff371d46044c692a9b028997"
+  },
+  {
+    "path": "app/api/feedback-notifications/[id]/read/route.ts",
+    "sha256": "17850281096fd7a5674513d440e14eb3a5741e88b4e1ee00b07f43aac230a5c0"
+  },
+  {
+    "path": "app/api/feedback/[id]/route.ts",
+    "sha256": "a495e9ffb187da664ab0b9b7627b5f321e7908f29bbe94dfbcb1695d9f57e210"
+  },
+  {
+    "path": "app/api/feedback/route.ts",
+    "sha256": "fe5ee7315d4487c8e7e47c908f79b025470aaee44fa4af8d8667c13145452c79"
+  },
+  {
+    "path": "app/api/geocode/route.ts",
+    "sha256": "84e2dc235dc0a4e40ef5fcf5731d4c6bc836520977ec6649972472510a5b1e70"
+  },
+  {
+    "path": "app/api/gpt/rider-ops/overview/route.ts",
+    "sha256": "ea714248b970d0ec72b62c5bb75133579781ecb802f638c099288feebc7a6223"
+  },
+  {
+    "path": "app/api/gpt/rider-ops/rider-realtime/route.ts",
+    "sha256": "c6b3911b2ad38ad5a52e2c46585812c4fd752347d132c5b22eb69c540076340e"
+  },
+  {
+    "path": "app/api/gpt/rider-ops/riders/route.ts",
+    "sha256": "bfa52db81780d49ef253b2b7335afa3869eb457569a8aa949578abcb3ea5d5f3"
+  },
+  {
+    "path": "app/api/import/attendance/route.ts",
+    "sha256": "7bbb5fbe02648cb69818ace97799e0a0f4006dbbc2f6fdfb7595d69d512a5f49"
+  },
+  {
+    "path": "app/api/import/delivery-volume/route.ts",
+    "sha256": "2c2d5aeb34f446c44059875674a9445e1003746b330f946d18378d201230fc24"
+  },
+  {
+    "path": "app/api/import/pickup-assignments/route.ts",
+    "sha256": "02fc40952eeb35f030754786c288f268a98fac761d9498031b5fd91b5429047f"
+  },
+  {
+    "path": "app/api/import/pickup-volume/route.ts",
+    "sha256": "17cfeade9c4ff1b0c74441f6dd37b8fc12d5d0ff1af87116b952b6eebd6bdf5a"
+  },
+  {
+    "path": "app/api/import/riders/route.ts",
+    "sha256": "11f8c11079ccbcb76f09d0ff0f748144702c1398c170e5e8b2cf0d9302e07f6e"
+  },
+  {
+    "path": "app/api/inventory-delivery/route.ts",
+    "sha256": "9d77c9b4b6187402011e2e5c35235e1754adb35e9b21d60454a392ce0d475c3e"
+  },
+  {
+    "path": "app/api/linehaul/eta/route.ts",
+    "sha256": "f0d9335d5eabf77369d037a75b6592fb5635c8936c68ec4203f9d11ab518d499"
+  },
+  {
+    "path": "app/api/linehaul/route.ts",
+    "sha256": "2235b977064b7d6086ee58848f5ab09232614cd4afc03a05cf06a933ab307da5"
+  },
+  {
+    "path": "app/api/linehaul/route/route.ts",
+    "sha256": "70d147ea632736df1842634ef919f25f324b55d00f8f58247c4a0750e70f1e2d"
+  },
+  {
+    "path": "app/api/lmhub-inventory/refresh/route.ts",
+    "sha256": "63b52483aaed9176bfde151e0104fd543a41c66aa035952947e13bdb91337a6f"
+  },
+  {
+    "path": "app/api/locations/hcm/route.ts",
+    "sha256": "ed2bb6bcf7aac98ee07a39d6c28b1075564302e6deb23fbd572883f14d05bd2e"
+  },
+  {
+    "path": "app/api/lost/route.ts",
+    "sha256": "e24a8acf365203bff746c99e0952a2b15c7a72aaf213d96772894e97ed931889"
+  },
+  {
+    "path": "app/api/morning-delivery/default-routes/route.ts",
+    "sha256": "5e286eb484b7546eed0b868b5de83fc21b688bdaad45a1179f18842622370c0b"
+  },
+  {
+    "path": "app/api/morning-delivery/export/route.ts",
+    "sha256": "6d1f09002c533172770d4ce4ad18e2e5912b9ec35c9fbabe267928a43678b9d8"
+  },
+  {
+    "path": "app/api/morning-delivery/route.ts",
+    "sha256": "50bafc599bca02f61b0da6e0fa287d33e54d3b9842364af39f843cd41de00834"
+  },
+  {
+    "path": "app/api/notes/[id]/route.ts",
+    "sha256": "bb2fdc15d87633ddd97a19efd9078b86a1e9bc61e22d26f19bb91b08f190ffc0"
+  },
+  {
+    "path": "app/api/notes/route.ts",
+    "sha256": "b6db5513642b0deb6d26ad903a37ca8fb87b9b51dc70788671c36250c3c16711"
+  },
+  {
+    "path": "app/api/onhold/orders/route.ts",
+    "sha256": "42f8aa23d4405eab2aed1b00e8bd7168a73c4a97ce9d670f1cf900f332978406"
+  },
+  {
+    "path": "app/api/onhold/route.ts",
+    "sha256": "aa12e99f50ee8e565600e4c1cdca9efecbc0d108fc25bd11087b28fd5489855e"
+  },
+  {
+    "path": "app/api/operations-sheet/route.ts",
+    "sha256": "f997d8e284a0def45f8a48745bdc8d7d25f7f9deed9ce15ebe4d7da78877bd28"
+  },
+  {
+    "path": "app/api/overnight-holds/capture/route.ts",
+    "sha256": "a34e5b8f4e1ed31e01846b46a2a83aead9744a55f54eac31ad4c21bc08465d17"
+  },
+  {
+    "path": "app/api/overnight-holds/route.ts",
+    "sha256": "9e82c697274b16a96c1dbe01c4ea268c56a7e7543520914ac8c681eaf6a30591"
+  },
+  {
+    "path": "app/api/overnight-holds/sync/route.ts",
+    "sha256": "d94207f3c3475c56b25c0bb587e767d4c891610ade676ebb6ed566b5bdfef507"
+  },
+  {
+    "path": "app/api/pickup-inventory/route.ts",
+    "sha256": "1a8e158db897c99c78c2d815cd2f1a2553ebe10e5f44ba52467190aee734f8f0"
+  },
+  {
+    "path": "app/api/pickup-points/ado/route.ts",
+    "sha256": "645655ee3a0c4f282072d9117f7ed3eb547b879fc65b71f1d49726dc47844250"
+  },
+  {
+    "path": "app/api/pickup-points/route.ts",
+    "sha256": "e4bf30a144c0df5c2e151b0d727c69ade93dde6941b311bef6efe8243386fcf3"
+  },
+  {
+    "path": "app/api/pickup-realtime/cot-snapshots/route.ts",
+    "sha256": "0f5e52644a99f1cef146cd515cf61fb9ba94741b385816c34d312fd11f9998d1"
+  },
+  {
+    "path": "app/api/pickup-realtime/onhold-snapshots/route.ts",
+    "sha256": "3d776b7c38ee55983721a261b1685da521de77af75a3d67a38aef02989b148f4"
+  },
+  {
+    "path": "app/api/pickup-realtime/route.ts",
+    "sha256": "afa24b15a06e525c9c4d8891eb575977ef8492ff1caa5163a2d4f744dcb375e2"
+  },
+  {
+    "path": "app/api/pickup-replacements/route.ts",
+    "sha256": "743ca79746d01e0697095c582f55ec96c46ad6d6dda8e3ebd4e7518a518c7cf1"
+  },
+  {
+    "path": "app/api/product-updates/[id]/read/route.ts",
+    "sha256": "e2561001e3292213d4f694d816ddb4f36c7648e3217b4db7e9dbcbc163e39c93"
+  },
+  {
+    "path": "app/api/product-updates/route.ts",
+    "sha256": "478415400e52bc0076490f2b54f1b5ed8b048299577fb3c1589579bc89eccb35"
+  },
+  {
+    "path": "app/api/public/off-requests/route.ts",
+    "sha256": "a71fa43b53626b2c407614b06269acb975b737ea5fad256dc239ee28006644e0"
+  },
+  {
+    "path": "app/api/realtime-delivery/route.ts",
+    "sha256": "21eba75113389240d87a515a9d9ecfb1a6107b8fff964ae9c83a13ce5506da4f"
+  },
+  {
+    "path": "app/api/return-orders/assign-batch/route.ts",
+    "sha256": "629bb6331e1a663ab590b886466c0adcd7e400c6cbfae52074c28a8fcfe2bbf6"
+  },
+  {
+    "path": "app/api/return-orders/assign/route.ts",
+    "sha256": "629bb6331e1a663ab590b886466c0adcd7e400c6cbfae52074c28a8fcfe2bbf6"
+  },
+  {
+    "path": "app/api/return-orders/handover/route.ts",
+    "sha256": "c5a50a20f420d6c48125278d4f8b9fd8f3830471d1d1acba947bd9822c1d6a6c"
+  },
+  {
+    "path": "app/api/return-orders/lookup/route.ts",
+    "sha256": "9367240cc302ae44a72c6a5b517adff7322728adf2d967828471822ba505e359"
+  },
+  {
+    "path": "app/api/return-orders/route.ts",
+    "sha256": "13203cc888323a5278c1f2c071ac9474606b3c4ff10fa9b765b99c5359fd32ef"
+  },
+  {
+    "path": "app/api/riders/[id]/avatar/route.ts",
+    "sha256": "eb99cbdfebbe39656dbb023e50aff346080f856a29439ad6dff743cb6b51afdb"
+  },
+  {
+    "path": "app/api/riders/[id]/performance/route.ts",
+    "sha256": "b3e146e4f0643737f0b9338de60c39c2210e97efeb395249e97299f1484f4c9e"
+  },
+  {
+    "path": "app/api/riders/churn/route.ts",
+    "sha256": "2164be09dcf5e4c611e71e135db7d989f6c93b0d8a97eec9edba6c033618d4d5"
+  },
+  {
+    "path": "app/api/riders/hiring/route.ts",
+    "sha256": "8def52ae64ef877f2d8d51d57bd600612617466d6ac6686d86ce54a4fbe5ac23"
+  },
+  {
+    "path": "app/api/riders/import/route.ts",
+    "sha256": "d5c3adeafcd445f6f4dab6783f5da8816a2bdffc09d9826f39ee7cfb4bed4cc7"
+  },
+  {
+    "path": "app/api/riders/route.ts",
+    "sha256": "9893a35206b8de127c27b91d7c8bf2d27774e5f7d1787ecb22d7dc7356557f22"
+  },
+  {
+    "path": "app/api/riders/sheet-sync/route.ts",
+    "sha256": "dceb4ed3cc99a988d3f20e514b6b538a2f06e11c7e0028dae46636542d0e61e1"
+  },
+  {
+    "path": "app/api/riders/template/route.ts",
+    "sha256": "d8ad4d0db8c3e9c65228067005ec6bd0f5005346ef1e758c26645138c6d71998"
+  },
+  {
+    "path": "app/api/riders/thi-cong-plan/route.ts",
+    "sha256": "fd2f8a7636f1e6f2330f7b8d58cc2ce299efd25de5432b4f92cf317a6283eb17"
+  },
+  {
+    "path": "app/api/riders/thi-cong-plan/write/route.ts",
+    "sha256": "1f58349a9c31f6e1c6549028e0db59dac71e873ee016a58ffca8ce3356d4615b"
+  },
+  {
+    "path": "app/api/team/import/route.ts",
+    "sha256": "3f653b86190b3efc387c68ad9c091c10557c5d3e20c42ebbc9e14354c45b66bc"
+  },
+  {
+    "path": "app/api/team/planning/route.ts",
+    "sha256": "2db65d4317da8b2f0791084e3104255916b47a5ce0a19f5dddbace559bd53dd2"
+  },
+  {
+    "path": "app/api/team/route.ts",
+    "sha256": "dabeb4a06a4b2cb1228f8ce76c2becaa388b920fd980a85a38624e4cb64cd6cf"
+  },
+  {
+    "path": "app/api/violations/[id]/evidence/route.ts",
+    "sha256": "c6c2f52db855e45aaafcf604cdafbbcb072cc83c15994962d8e9e2ec6f9d811f"
+  },
+  {
+    "path": "app/api/violations/[id]/history/route.ts",
+    "sha256": "73816bc98b05115ac0d4670147b782eb2699e06bc6e58360732f59556a4a900f"
+  },
+  {
+    "path": "app/api/violations/[id]/photos/route.ts",
+    "sha256": "9fbddbcf24faab2f043c5ab7301915847ac4c659d904da753fb4d208b6908a23"
+  },
+  {
+    "path": "app/api/violations/drive-content/route.ts",
+    "sha256": "4d869811ef3eed18f97faf65766fff509aad69cff43b5692cbafe305699c7990"
+  },
+  {
+    "path": "app/api/violations/route.ts",
+    "sha256": "772f9a3fe460dab4b2224e27f46b6cd840bffbc003314aa743edeeb729bad282"
+  },
+  {
+    "path": "app/api/web-vitals/route.ts",
+    "sha256": "96eacc540beaac5eef109b79142eafd641036501fb101c16da743f9cce50b34a"
+  },
+  {
+    "path": "app/api/wh-dashboard/route.ts",
+    "sha256": "a7d5c191b9a46e6f0685a2b81321e01d68cca76540183db26763666d6173fe31"
+  },
+  {
+    "path": "app/api/wh-dashboard/seatalk/route.ts",
+    "sha256": "9b8933cffafd0c7f168f15fe642957c3fd88df92b26898723a27d44653f19067"
+  },
+  {
+    "path": "app/api/zones/plan/route.ts",
+    "sha256": "5ea8b51eb0f5367ae81262d736a887d235f48e874c1682bc2575e96c29c8414f"
+  },
+  {
+    "path": "app/api/zones/volume/route.ts",
+    "sha256": "7dfde9166245e850aa26d5a20bc38a828cdd5c92cdc8c357a840b0e62f028169"
+  },
+  {
+    "path": "app/auth/callback/route.ts",
+    "sha256": "9fd5e2bf47a821027f91e2a823a97bce865e12c7c12de8ea29f868299f99b379"
+  },
+  {
+    "path": "app/dashboard.css",
+    "sha256": "4122b41aaab33ed3d8d05e5bbb03d72d47363be42c19eb538770125775a39892"
+  },
+  {
+    "path": "app/design-system.css",
+    "sha256": "b8cfd172c6f0a8ef4cdbd70acc4bd9c148d876ba2632e232dec199768b6665dd"
+  },
+  {
+    "path": "app/globals.css",
+    "sha256": "8d5a32510bd269468b10f430a37cd1997b243d7236389cbb2765a6e7cfd44c01"
+  },
+  {
+    "path": "app/layout.tsx",
+    "sha256": "eca4c58989d985f5cf2ae659a01a0ece5b576b8c7b1c8525ffa34b162fa3f15a"
+  },
+  {
+    "path": "app/login/page.tsx",
+    "sha256": "442ed0c0a5d9fd8a9421a5d3c09167a2864373ac5fc675885131e02231233ce3"
+  },
+  {
+    "path": "app/morning-delivery/page.tsx",
+    "sha256": "5bcc36b109732221f52eaa5d8faff06f84cd9ddb66990b1a2e57c56aa2a8905c"
+  },
+  {
+    "path": "app/navigation-motion.css",
+    "sha256": "60aa4838325e5c3292b40cf0682d06ba19b09fa67afbe132ee08a3a98adb0ba0"
+  },
+  {
+    "path": "app/off-registration/page.tsx",
+    "sha256": "e9d28694bc210b5078fae58ba5dabd507c7b21884411e1beef681bb55bbfcd25"
+  },
+  {
+    "path": "app/page.tsx",
+    "sha256": "109a7a597568eb46b00550e7f4bb9925eb958406325836568a5667de2d4ebe32"
+  },
+  {
+    "path": "app/policy-center/document/route.ts",
+    "sha256": "3c32f6cbf209f0f425f0d24ffeb442223028a57dacda492875d5cfa105fbb725"
+  },
+  {
+    "path": "app/realtime.css",
+    "sha256": "f34cf83dd48f16b1ad2d71032d528ceedd70ba6f01f4dbb28a8eb60675fe415d"
+  },
+  {
+    "path": "app/workspace.css",
+    "sha256": "f2cbbec449aeb38d179cf1d6251f6cf367aba827815e90cab5bd5f3337193f9b"
+  },
+  {
+    "path": "components/admin/rider-mask-dialog.tsx",
+    "sha256": "a665cf226a53d2f47670dd19e97681b33471ce1d02900a4ee64297a4719240bc"
+  },
+  {
+    "path": "components/admin/rider-preview-toggle.tsx",
+    "sha256": "31d2d38744d3963f99970c16ace912f4fdc3040d778bd85559ac77da84a84ffb"
+  },
+  {
+    "path": "components/admin/rider-volume-mask-view.tsx",
+    "sha256": "b4f017f750f8ff1838cbec540c4fd3d62b0534182117bedb91ac9aa417ba4c0b"
+  },
+  {
+    "path": "components/ai/ai-launcher.tsx",
+    "sha256": "33350c04732c0f818a60fcc112429610954e1e313872db7c025bff1b28bd5f88"
+  },
+  {
+    "path": "components/ai/ai-workspace.module.css",
+    "sha256": "67c5730aa62d066b884ccf4bb4fdfb912a8a13f663e4d72ce4384e5ba29e4252"
+  },
+  {
+    "path": "components/ai/floating-ai-bot.tsx",
+    "sha256": "496340b2acf0477d1b1f00e22b5f2cd32fad64442320aa48fc770c08f11c7588"
+  },
+  {
+    "path": "components/ai/nova-3d-bot.tsx",
+    "sha256": "ee207e901b9192a7ffe2748bbf73ecbf74801ed5ba231258a5a684e5d0b4abbb"
+  },
+  {
+    "path": "components/ai/nova-markdown.tsx",
+    "sha256": "a018d98d6c281b4e1fdad6614091389ca12936f415a335efe269a23855ab64af"
+  },
+  {
+    "path": "components/ai/ollama-chatbox.tsx",
+    "sha256": "a46eafd1f62f5339d78359a645b7c0f04d53db8419ecd5764141d49668b79e2e"
+  },
+  {
+    "path": "components/ai/operations-analysis.tsx",
+    "sha256": "18b13cd1809ea1254b7916a6425a517ec0cbe2f7b29caad99b36c93f4b57865e"
+  },
+  {
+    "path": "components/ai/operations-assistant.tsx",
+    "sha256": "57b33a41b3c1bd152666554e933fa53cc841a321271cba589cfa6f3b6fdd2988"
+  },
+  {
+    "path": "components/ai/return-history.tsx",
+    "sha256": "d5c9a1ba04f0375718dd5dee5c8f4188d2696ee17e3069b7e88112fa41f3fa1b"
+  },
+  {
+    "path": "components/attendance/attendance-view.tsx",
+    "sha256": "8da86dc8a6b8f6b6464754af683583261dcaf399adb8918251392191e3d46ec8"
+  },
+  {
+    "path": "components/attendance/off-review-view.tsx",
+    "sha256": "23169e7e72bb7963400abb8fd86e587177a3ca17821023efb75ce3607a54be33"
+  },
+  {
+    "path": "components/attendance/rider-month-view.tsx",
+    "sha256": "615fd8e4a6a8799c2645c5f3d086dac8bc196e36424552ec5ee3e079ab5fda38"
+  },
+  {
+    "path": "components/attendance/weekly-attendance-dashboard.tsx",
+    "sha256": "45612b589a0776cb6cbcf364d270266fff16f33b544679c3644d16c807d63a0c"
+  },
+  {
+    "path": "components/dashboard/daily-report-canvas.ts",
+    "sha256": "55c2adecf97d3aa469eeb48f10fa7afc6154ec6b50478470d3e49e4f64af8758"
+  },
+  {
+    "path": "components/dashboard/dashboard-fc.tsx",
+    "sha256": "6b865861374b847ae2992ff8b0cbf777abeaac5bfb0109656f4ba26a77421ce3"
+  },
+  {
+    "path": "components/dashboard/dashboard-hiring.module.css",
+    "sha256": "bd850ecb2eb2c12a98257a2e750f28a790e44f4189d98518914330af89f3abc8"
+  },
+  {
+    "path": "components/dashboard/dashboard-hiring.tsx",
+    "sha256": "142b075a78434dac6d306310ae235c74f9d8b6bad7eeedb548a9db527d408230"
+  },
+  {
+    "path": "components/dashboard/dashboard-hub-sheet.module.css",
+    "sha256": "f28519483036c3c22d0f68d4691d71c0739934006602485b179ae0cdc0854b5f"
+  },
+  {
+    "path": "components/dashboard/dashboard-hub-sheet.tsx",
+    "sha256": "294726d7e84ed9e9f5fa05b1c7ecf5ad9943b22d537030c4baee612fa25e3da8"
+  },
+  {
+    "path": "components/dashboard/dashboard-modules.module.css",
+    "sha256": "4715e746a62546f28e70a4667aa3a8897e722ead453fbc173e0eb5059942f99f"
+  },
+  {
+    "path": "components/dashboard/dashboard-report-button.tsx",
+    "sha256": "6946fb6b76846a9621cb3cf1fc41b45a78bc906644c0f09dd88929a0c75fcf3e"
+  },
+  {
+    "path": "components/dashboard/dashboard-report.module.css",
+    "sha256": "1174119015e3db2260cfe8d0e8a89740d77a3a8974480d5b49f7444551aa2594"
+  },
+  {
+    "path": "components/dashboard/dashboard-spotlight.module.css",
+    "sha256": "2b53bcfe1ba49bd10d0fd4855ca231607fee6855e2920fea57a07ebbdcaa4848"
+  },
+  {
+    "path": "components/dashboard/dashboard-spotlight.tsx",
+    "sha256": "96a8bdbdd8a7b3433acb8bf9dd7d9a5fee954c78a1fc6b143d7a833d0efd7e2a"
+  },
+  {
+    "path": "components/dashboard/dashboard-view.tsx",
+    "sha256": "414bf28ec2884fb411fd83a8739854cc513fc73d41c631e19a275ef6200a4b91"
+  },
+  {
+    "path": "components/dashboard/dashboard-volume.module.css",
+    "sha256": "7f960c83026b13a4a12197e57e3fb588ea543e699f425db68cde5624d3074f99"
+  },
+  {
+    "path": "components/dashboard/dashboard-volume.tsx",
+    "sha256": "7a5715715ee0b5bdc840723a72e828b4b51053f1088d5e9298aeeb7d2a7ef330"
+  },
+  {
+    "path": "components/dashboard/hub-risk-panel.module.css",
+    "sha256": "90a203fbcbe798e290032f227530bcb2aff8f83c99e7dde3feae2f2adcb994ae"
+  },
+  {
+    "path": "components/dashboard/hub-risk-panel.tsx",
+    "sha256": "2f290b4b7586d77a7de30dbb03730a2639b6045024b61dbec1d9ed2c3cd6ed75"
+  },
+  {
+    "path": "components/dashboard/operations-dashboard.module.css",
+    "sha256": "cc8305e7a6e44ec2f49ebf125a616d14f0cef7c79f900ae69cc8ea6a9c2db238"
+  },
+  {
+    "path": "components/dashboard/operations-dashboard.tsx",
+    "sha256": "4941c6335d90c533f0176453a7b3f810e5f8180889eb631aac224e776ed08042"
+  },
+  {
+    "path": "components/dashboard/top-oh-riders.module.css",
+    "sha256": "e22f47946763f448fc42d805696c69a64ed5cb19f7c2199668bad66d660db160"
+  },
+  {
+    "path": "components/dashboard/top-oh-riders.tsx",
+    "sha256": "bd19dcd1225a8221afe7405cc34f88ff3ac053a6ba15f7af07fea2f461678313"
+  },
+  {
+    "path": "components/data-sources/data-sources-view.tsx",
+    "sha256": "6022d9b513cbbde2161f021fc53ce2be0007b19b416b8c960b8a0030036ba100"
+  },
+  {
+    "path": "components/data-sources/data-sources.css",
+    "sha256": "0ff58bdb258e83a053f1a31fe859b3d09a89f9f6a906683714d89cb8f4716a6e"
+  },
+  {
+    "path": "components/data-sources/source-schedule.tsx",
+    "sha256": "93bab79db5c098429fe0a0f276ba2e5e3e4a33a3b112628a739a3cb264d5383a"
+  },
+  {
+    "path": "components/data-sources/spx-session.tsx",
+    "sha256": "8ea853591892e4e6db6ff4651192a76400f811693a0c7cb8d7d3a82faf11933a"
+  },
+  {
+    "path": "components/feedback/feedback-form.tsx",
+    "sha256": "db025bd040f8cd7bfeac2eda7bed3fe1e9051dfdaae96c2a6831a484a5a20c71"
+  },
+  {
+    "path": "components/feedback/feedback-popup.tsx",
+    "sha256": "6f30174d779dc6af24b0dd6bd242cf2cee3be1048fedd4ab6cb0fcb843fe4b3c"
+  },
+  {
+    "path": "components/feedback/feedback-view.tsx",
+    "sha256": "2d8e19b9d6299948dc54acfadddad0357c0c369ae93f36fb647fcb75c07a651c"
+  },
+  {
+    "path": "components/feedback/feedback.module.css",
+    "sha256": "fc181a217f3139a7016d98667300892123abcf933caba72e89faa24c7aa57107"
+  },
+  {
+    "path": "components/feedback/product-update-notifications.tsx",
+    "sha256": "4d0d6db4646bea463f77fd8148bff42910eaa27154c36b9df4b22059aee763d9"
+  },
+  {
+    "path": "components/feedback/use-product-updates.tsx",
+    "sha256": "191c8c62f0219021075a6ddd91379e8fa2b45a119da5183ae82feb9007869954"
+  },
+  {
+    "path": "components/layout/app-brand.tsx",
+    "sha256": "abcd8af433ea195011b8cdf8e3a912c9c0b817ad0d61c98acecb2ebdae4f0928"
+  },
+  {
+    "path": "components/layout/app-loading-overlay.tsx",
+    "sha256": "7811ff0d67ac3b4af30612717e3dbd4f1a94585b72186637b746036b232ec319"
+  },
+  {
+    "path": "components/layout/app-loading-store.ts",
+    "sha256": "99bbb17822101b293bd2113ab0530d30cab10cf12893a256f0eb41a464f4c7fc"
+  },
+  {
+    "path": "components/layout/app-shell.tsx",
+    "sha256": "1f7b56b1b4aa3172dc34da36726859c3f740eb76058c6f6cb288714e9f386837"
+  },
+  {
+    "path": "components/layout/filter-memory.tsx",
+    "sha256": "fae30b3ae4f3a1bb9f7701b6ad53b4fab38f69bb2663815d3c6ae3de87a60232"
+  },
+  {
+    "path": "components/layout/login-form.tsx",
+    "sha256": "0f20fc94b545e24cf23083f9e2b3de4036716ee99be0f0f789fe70dd680ec340"
+  },
+  {
+    "path": "components/layout/navigation-group.tsx",
+    "sha256": "440a7658459ccf9de119da6df4c47c44056855b287ef10160f1ecf1a79f47c12"
+  },
+  {
+    "path": "components/layout/navigation-pending-indicator.preview.tsx",
+    "sha256": "1b9e5f27e42ddad604ed3316ef6d0a011616a1c4657f6af30e3a2454221da7fb"
+  },
+  {
+    "path": "components/layout/navigation-pending-indicator.tsx",
+    "sha256": "389f7e00718d3c7e854f49cc910afd4c7e9bdf7060f11d3c16b706585c705db5"
+  },
+  {
+    "path": "components/layout/page-loading.module.css",
+    "sha256": "38480a325812e76fdbf1eab808a08310f5b566b892561e5875f8dc73fa3ed1cd"
+  },
+  {
+    "path": "components/layout/protected-page.tsx",
+    "sha256": "ba248ff00729812afa656ce11057844201670dfe1d549deff2efc00b65444be6"
+  },
+  {
+    "path": "components/layout/route-reveal.tsx",
+    "sha256": "5bfeb04026f885d9095e420d74c5f32711bde9f701d4c64dd839c587d20de3ce"
+  },
+  {
+    "path": "components/layout/sidebar-navigation.tsx",
+    "sha256": "715b6a5d81cf32db6d1585c0e2222679c869ed2dc8b6b1fd03c904f757b3cb01"
+  },
+  {
+    "path": "components/layout/user-activity-tracker.tsx",
+    "sha256": "255948f0bbbbdc9b8c7caacd25171ae7721aa59cb968d892f1d390142cc64b58"
+  },
+  {
+    "path": "components/layout/web-vitals-reporter.tsx",
+    "sha256": "74daa7e23daff73e22fab10c9d587a9653aecf2cd38b679259f9e9f282ceb711"
+  },
+  {
+    "path": "components/layout/workspace-header.module.css",
+    "sha256": "789d18e0e00ba651fd1f96613e4323bbb2a0e4817ace56c311214823e4746086"
+  },
+  {
+    "path": "components/linehaul/linehaul-map.tsx",
+    "sha256": "aa6d935d4ec5f0e2a62e471d0c513d1fc134cee3ba3fb3f72086e3876537ce6f"
+  },
+  {
+    "path": "components/linehaul/linehaul-view.tsx",
+    "sha256": "0d94e3381cf607cc3e21414f1085e225ac34b943b2741c2ccc20f631f4251a62"
+  },
+  {
+    "path": "components/linehaul/linehaul.module.css",
+    "sha256": "53e87f54bec7ee24828c5efa0c7b22e194357d8972cda90816fdb10255091904"
+  },
+  {
+    "path": "components/linehaul/trip-road-distance.tsx",
+    "sha256": "7c26bdf8dfd5bf7a6285ed15421d14b90193779efb4539d4d832b012197605bd"
+  },
+  {
+    "path": "components/linehaul/trip-traffic-eta.tsx",
+    "sha256": "52b9e2ee3b037c7786662a90b0009b13ff15dc316bcb54404323eeeefdb9395f"
+  },
+  {
+    "path": "components/lmhub-inventory/backlog-cutoffs.tsx",
+    "sha256": "4981e2913bf56edf5db8d17dbfcc405b3f3cb36194a5c15ee026b8619694a947"
+  },
+  {
+    "path": "components/lmhub-inventory/backlog-history-view.tsx",
+    "sha256": "37739bc050174b35fbc1b4d94504a8d0584e171671592c85d53ba2cfd68beeb9"
+  },
+  {
+    "path": "components/lmhub-inventory/backlog-history.module.css",
+    "sha256": "5892f6a140b7c8a83760e84d9c3bc88cc192192c7bae9c38eca5196161efa351"
+  },
+  {
+    "path": "components/lmhub-inventory/backlog-hourly-charts.tsx",
+    "sha256": "31fbd6020577eb646bf8648cd18c2fc2ac862f4d162d6c3db395d05ee3f45da7"
+  },
+  {
+    "path": "components/lmhub-inventory/backlog-order-actions.tsx",
+    "sha256": "a039c57a32c0f5c5d66e4a145da3257e7da1b63601638289d1d7a9975d1ca03d"
+  },
+  {
+    "path": "components/lmhub-inventory/delivery-backlog-report-model.ts",
+    "sha256": "a07090259c7302fff5deda1424821ec2574cdfbc873385f33ebcb777e8bc6f30"
+  },
+  {
+    "path": "components/lmhub-inventory/delivery-backlog-report.tsx",
+    "sha256": "5e2d0c2db6181f8cc48634c90d17fb32136a28560ec9b8767a7124ad5c6456c6"
+  },
+  {
+    "path": "components/lmhub-inventory/delivery-checkpoint-movement.tsx",
+    "sha256": "ea000d19437b4e54c6ab79c40311244687376aa2d8c60a6287dc34d382f90c28"
+  },
+  {
+    "path": "components/lmhub-inventory/delivery-inventory-board.tsx",
+    "sha256": "1a23aa3a696ae17092e8f9859ed05fc7d4b5cff5c5e46c5547ed8e8dfcd33d98"
+  },
+  {
+    "path": "components/lmhub-inventory/delivery-inventory.css",
+    "sha256": "f59a8c1a9ed026feef6ebfa4423c68c7ab6984465bc227e6eaf6e1ffc9f13a79"
+  },
+  {
+    "path": "components/lmhub-inventory/lmhub-inventory-boards.tsx",
+    "sha256": "b8fde720f1620019902ca0f6e25476c152d9bbe698e7c82239c4512ff9f056d1"
+  },
+  {
+    "path": "components/lmhub-inventory/lmhub-inventory-charts.tsx",
+    "sha256": "4e3be34fa7229d41c1ba7fa1946e9e482f3f1557618f27fe4cd22f14c663230e"
+  },
+  {
+    "path": "components/lmhub-inventory/lmhub-inventory-model.ts",
+    "sha256": "085631d0785ce3e36df736d65a3a5428492c858cd4734027a3de5421b6ef951a"
+  },
+  {
+    "path": "components/lmhub-inventory/lmhub-inventory-view.tsx",
+    "sha256": "a131a5dc44c424332c1003b8c731aaa1219eba8bfeab4e2a3d6a3fc94f81f247"
+  },
+  {
+    "path": "components/lmhub-inventory/pickup-checkpoint-orders.tsx",
+    "sha256": "26d88685ce52a299bdac0ef8c99ed9d0f11850ce64cd79d9814c121fa77fae2e"
+  },
+  {
+    "path": "components/lmhub-inventory/pickup-inventory-model.ts",
+    "sha256": "6095e0103859deb865145f5662056ce65d4de67fc1d45ad87493450e4f2d3311"
+  },
+  {
+    "path": "components/lmhub-inventory/pickup-inventory-view.tsx",
+    "sha256": "86fcd718afbc7c5dd5c297ca304d4107a2c2d36785ac972379a836b155b92123"
+  },
+  {
+    "path": "components/lmhub-inventory/pickup-inventory.css",
+    "sha256": "23c60ae4882f56eb9d62bed0759c80c3d60e4d4fe8b336f228916ec782f423ed"
+  },
+  {
+    "path": "components/lmhub-inventory/pickup-order-dialog.tsx",
+    "sha256": "46105f5eb3d3b3bdd87b0d0e25187fc7931501b37a8fa1e42ee516335c53d807"
+  },
+  {
+    "path": "components/lmhub-inventory/pickup-rider-inventory.css",
+    "sha256": "1a74dc59f017629a24ef52b80680ec6922c1123ded66d14e5b96ce6cc3770d79"
+  },
+  {
+    "path": "components/lmhub-inventory/pickup-rider-inventory.tsx",
+    "sha256": "65859e30936065efda12d870e3ba50a1e27cbcaaa11c5184ea968c36119cc47f"
+  },
+  {
+    "path": "components/lmhub-inventory/pickup-ward-zones.tsx",
+    "sha256": "e69c53b9fb3861d8f207568cb78ed5db3c45c217b6e0bb0358a61da493d3bcd0"
+  },
+  {
+    "path": "components/lmhub-inventory/use-pickup-ward-riders.ts",
+    "sha256": "6a41248deb73f3b2b10a3d3f0b1f6387902d5f7f08d0d5d35692fab99ad23e4d"
+  },
+  {
+    "path": "components/lost/lost-analysis.module.css",
+    "sha256": "93d10bb37a5ae27b96119752504e9a5bd1bc691d451f457c829b06c041325c06"
+  },
+  {
+    "path": "components/lost/lost-analysis.tsx",
+    "sha256": "b4ffa399a52973b7d01541bcba3d6948b58b51558980927e6bd75167a1076b08"
+  },
+  {
+    "path": "components/lost/lost-compensation.module.css",
+    "sha256": "d189a96616c1b81b0e75f888e5d9c39ceb6f90b74013555fb904bc519408cdb3"
+  },
+  {
+    "path": "components/lost/lost-compensation.tsx",
+    "sha256": "10261b8e442bf001463e63b7ca20a7ff24a8ddcb3655b342893fff5f01522fff"
+  },
+  {
+    "path": "components/lost/lost-view.tsx",
+    "sha256": "158312a24177384188fa83c3f6214fad5533af3d8376fbcb85a22973f11fa4af"
+  },
+  {
+    "path": "components/lost/lost.module.css",
+    "sha256": "2b490184b87e6015d4a482febbb3ad225f3f80085a619a0c50b8e80dfb41a0ab"
+  },
+  {
+    "path": "components/morning-delivery/morning-delivery-view.tsx",
+    "sha256": "fba180590e9182bd84cce0cefcb49a6d23c8fc2b74b37df057250fe6c11dc0a4"
+  },
+  {
+    "path": "components/notes/notes-view.module.css",
+    "sha256": "4f2d9b58d3d098faedcb9652652ba6f84052c945b6d4b1141efec1cd02a7811d"
+  },
+  {
+    "path": "components/notes/notes-view.tsx",
+    "sha256": "2ff6d2faaf8752cb2769f279a1efc07260bd11f9ff4dcd19c684891821946e36"
+  },
+  {
+    "path": "components/notes/quick-note-button.preview.tsx",
+    "sha256": "e4ea03a0cfda627d4fdaefc259ad11048fd10008a960f3a08727a459b2448600"
+  },
+  {
+    "path": "components/notes/quick-note-button.tsx",
+    "sha256": "55eaf2def1e57d0cad19b1e042b883251bbe09b20284d97800d7e7bcbe7e1b77"
+  },
+  {
+    "path": "components/off-registration/off-registration-form.tsx",
+    "sha256": "3101ae4e74f1adf7f29904a9e0e4a8f3b6ee7ddb4a668525f9a11bb779e20511"
+  },
+  {
+    "path": "components/off-registration/off-registration.module.css",
+    "sha256": "736972c79d8ada07e8bc04e56663266e1b2bb402423bf8bd3a1a9e2df223961d"
+  },
+  {
+    "path": "components/onhold/oh-analysis.module.css",
+    "sha256": "8144867d42f63a0c72e16c62a138042649dfb10ae9a8382623eeb87fc64bb804"
+  },
+  {
+    "path": "components/onhold/oh-analysis.tsx",
+    "sha256": "9f759d9b7b4c83d7a2d6053b879eb05e9064b6a68290bf91ea62af7518481bf8"
+  },
+  {
+    "path": "components/onhold/oh-full-rankings-dialog.tsx",
+    "sha256": "fbf95f7291b9f8646df5c10ea2b4f8dbc1ed822fd49033b35e308f3532a6b72e"
+  },
+  {
+    "path": "components/onhold/oh-order-dialog.tsx",
+    "sha256": "babe73efab729e60aa6c6c6e4fc0ed783a418098f90de18169ba88ffc990e9fc"
+  },
+  {
+    "path": "components/onhold/oh-workspace.module.css",
+    "sha256": "3478107ef6f3611fa0ada6d8f05c4f5729a33199d530629c5c7bc75438c5f24b"
+  },
+  {
+    "path": "components/onhold/oh-workspace.tsx",
+    "sha256": "40ce856e70d207e8a224c3189ad0f2d5ab337570d6481ada65925e4d94cde570"
+  },
+  {
+    "path": "components/overnight-holds/overnight-holds-view.tsx",
+    "sha256": "fe983ac7154f7df2f02b1ac6f1857b154355df129a24228043d31be9b7649605"
+  },
+  {
+    "path": "components/overnight-holds/overnight-holds.module.css",
+    "sha256": "ee70fba6b3655fc46e10f7473de93ebe71dff3f3662a2623edd256cc6e41a607"
+  },
+  {
+    "path": "components/performance/driver-performance-view.tsx",
+    "sha256": "daadf010ff7f7d0913511629f4879fb1845a5afde614eb5e5dd8de05af9c15cb"
+  },
+  {
+    "path": "components/performance/performance-analysis.module.css",
+    "sha256": "3ac14f43c26c02b5ee003e2e3e5f00b6042bb248f15e4018d313420c52718295"
+  },
+  {
+    "path": "components/performance/performance-analysis.tsx",
+    "sha256": "54e5fdb5fcc035af7e5afdf466844aacef9dfc93324cecb2f2efc1c8e18928d3"
+  },
+  {
+    "path": "components/performance/performance-date-picker.tsx",
+    "sha256": "f652199fde8ccb0e3a71ab8d4a39d34689e908aa63ccd0c1c548e254096242d8"
+  },
+  {
+    "path": "components/performance/performance-delivery-report.module.css",
+    "sha256": "ff592c8593a408d029b754a0547659aacb222dad083cdafbbd3e3ffb77984d89"
+  },
+  {
+    "path": "components/performance/performance-delivery-report.tsx",
+    "sha256": "beb15effc1199d3c6f2fb3605c7b5cf230cd01c0abed59c8cc6c5050c0f69d2e"
+  },
+  {
+    "path": "components/performance/performance-export-dialog.module.css",
+    "sha256": "9e19fc8e83ee995a9e36d314972458df90d71892787d8392e750e006f9183ef5"
+  },
+  {
+    "path": "components/performance/performance-export-dialog.tsx",
+    "sha256": "e0b7bca3cd15b37e40364180231d921a067c0a7877a2f74d99d23697ead07546"
+  },
+  {
+    "path": "components/performance/performance-filters.module.css",
+    "sha256": "2342d140af3a55112f39152d29f43043e307805569d99b8f692c641cc26ae33e"
+  },
+  {
+    "path": "components/performance/performance-table.module.css",
+    "sha256": "dabe1a69a4d2370c1a90e9bfb4cfc039fec130437919e70553a272b686407a33"
+  },
+  {
+    "path": "components/pickup-realtime/cot-oh-snapshots.tsx",
+    "sha256": "2840910d98ffc8a599c7fbdabe95e2d52b47de044af0c71861ed03abb36f019c"
+  },
+  {
+    "path": "components/pickup-realtime/pickup-oh-bar-chart.tsx",
+    "sha256": "0d347b387093a932762be7024810483161db7b097b921c403cf03a0134568263"
+  },
+  {
+    "path": "components/pickup-realtime/pickup-onhold-snapshots-view.tsx",
+    "sha256": "6adfef824f72b23fdc9e63c6acdab9c442e4043a97ee41cc669415c1bfe5868a"
+  },
+  {
+    "path": "components/pickup-realtime/pickup-onhold-snapshots.module.css",
+    "sha256": "74c10648a724f68cdaba159865c0732aae2b32dbd4049a3e07d3dca67a110893"
+  },
+  {
+    "path": "components/pickup-realtime/pickup-realtime-view.tsx",
+    "sha256": "a6d64f4ac90fa0ebe7a9031ecd781990f322113c802f1d976f98962b1795b7da"
+  },
+  {
+    "path": "components/pickup-realtime/pickup-realtime.module.css",
+    "sha256": "230f8f14409cf92be9f7679c5ca2008d5a6d2e1523138129eb7c1b9b34425cab"
+  },
+  {
+    "path": "components/pickup/pickup-management-view.module.css",
+    "sha256": "ef74658feec797163f99f817b4bf14ed6db56af95468632d95c366a679d4a76b"
+  },
+  {
+    "path": "components/pickup/pickup-management-view.tsx",
+    "sha256": "f57c416552ca41b522c6b854ba594ce798612923d4c6666c1cc70c98ab4caa84"
+  },
+  {
+    "path": "components/pickup/pickup-replacement-view.module.css",
+    "sha256": "b1e2073761ee7bee1829462e42db3125648476c895dbb68f217a3e89305b8a0e"
+  },
+  {
+    "path": "components/pickup/pickup-replacement-view.tsx",
+    "sha256": "42b6b2dd248397663d17213884ba59ea7e6b159007a8e0424f164dd26865387e"
+  },
+  {
+    "path": "components/pickup/pickup-tools-view.module.css",
+    "sha256": "34db5f2270fb703edff1cbeeef790c1bdbc748190f8824167630d16be2567fdd"
+  },
+  {
+    "path": "components/pickup/pickup-tools-view.tsx",
+    "sha256": "fb23fdd807f2154054593dfacd5af4e51cc6e7442b6f45a8529c73bb4ac05a1e"
+  },
+  {
+    "path": "components/realtime-dashboard/realtime-dashboard-view.tsx",
+    "sha256": "6fc40f8dd50a78152a2929512533ecc448b6234a877ac586169d921c7d60af36"
+  },
+  {
+    "path": "components/return-orders/return-assign-board.tsx",
+    "sha256": "c9ea5b3747cd09a842f4f67654cfd0dbe6b7feef4783d93a01757af0325fb6a7"
+  },
+  {
+    "path": "components/return-orders/return-dashboard-board.tsx",
+    "sha256": "0ab92a0631dcbada5d6be889fceab048dcf95371d7a3340cdc26128e9a9aad87"
+  },
+  {
+    "path": "components/return-orders/return-dispatch-pivot.tsx",
+    "sha256": "ee15aa3938731ba3d1600ed811db42b40ffb6166e3919f3812b1cac2f57300f4"
+  },
+  {
+    "path": "components/return-orders/return-handover-scanner.tsx",
+    "sha256": "0110abe2e6606c3b78f9c8b796711c481a44f44e899d19e1ad16ac48ab580e6b"
+  },
+  {
+    "path": "components/return-orders/return-order-filters.tsx",
+    "sha256": "dda6a69bf6cf340e96f9ea161e57f84f79ffaf28a688785d020ea87f508b8338"
+  },
+  {
+    "path": "components/return-orders/return-order-lookup-scanner.tsx",
+    "sha256": "fb8b47811c0207cce54fee0b93dd335d29e03aa6ac604db17138288b9c456e07"
+  },
+  {
+    "path": "components/return-orders/return-orders-tabs.tsx",
+    "sha256": "7d1be533f74de6538cd08b7f6d4663355e4c9822bb19ab850b81e4fbd133da60"
+  },
+  {
+    "path": "components/return-orders/return-rider-assignment.preview.tsx",
+    "sha256": "deec0c7f7245969a0d406d841ad1ad604118784b38867e81e7dad72f6ddd8809"
+  },
+  {
+    "path": "components/return-orders/return-rider-assignment.tsx",
+    "sha256": "2fd41f6d214d0863397b4639be38084b5f95c8189954e50fd54f8550dfc9893e"
+  },
+  {
+    "path": "components/return-orders/return-workspace.module.css",
+    "sha256": "bd3419315562bd2131aee886f5333e1fa47973ec440cbf43f14919b43a6d64f2"
+  },
+  {
+    "path": "components/return-orders/return-workspace.tsx",
+    "sha256": "a35bbaa287fde67d148778e841765b8218dc31709f48a34bd3ddce48da52a2c8"
+  },
+  {
+    "path": "components/return-orders/returning-rider-board.preview.tsx",
+    "sha256": "a96de62d898e4b9f33f0c9d36e5749509856bb7c9fe8264f739fec555983720a"
+  },
+  {
+    "path": "components/return-orders/returning-rider-board.tsx",
+    "sha256": "70582ec777f12cb8a177a71864cfc0aeab0c2cbc572ad61d6f6b00c47d680c56"
+  },
+  {
+    "path": "components/riders/directory-overview.tsx",
+    "sha256": "8d54739ea03b0ee5fb113ec8ddf64d4e5f4ca97b9edd430ff989f0e0089833e6"
+  },
+  {
+    "path": "components/riders/rider-avatar-editor.tsx",
+    "sha256": "79ddf1a0db6a949301e82ee2b8feede81438c8ab7ef10c1638584453115b912f"
+  },
+  {
+    "path": "components/riders/rider-churn-view.tsx",
+    "sha256": "5a035dc16acb91263abaf2fdf1c4ef60b5c6d5d7216164df1de1fba35e5722a9"
+  },
+  {
+    "path": "components/riders/rider-directory.module.css",
+    "sha256": "cde2fcbe7ed603f5a2b631bdadbf2d62ba2fc1ee45180a750ea911af06bf1196"
+  },
+  {
+    "path": "components/riders/rider-hiring.tsx",
+    "sha256": "56056670126c5d183aca43a11bf91f8eb82087d1f83370a9d08e1c39b38a5bf2"
+  },
+  {
+    "path": "components/riders/rider-performance-view.tsx",
+    "sha256": "8f0cbc5f380173eff2ab86ec9993e94b8cf7bd96c9a52f8e50702181b3f499e9"
+  },
+  {
+    "path": "components/riders/rider-performance.module.css",
+    "sha256": "654b26f0460849cae4758912f60339613b8192d0dea3263877feaeb607f7faca"
+  },
+  {
+    "path": "components/riders/rider-sheet-status.tsx",
+    "sha256": "1bd60930ca1d67289426c4aa3fe45a91397472a1cb3d411bad3de1120654fc17"
+  },
+  {
+    "path": "components/riders/riders-view.tsx",
+    "sha256": "01f7b21c8caddba7e5b8d2f20025dc5b35951898de3f441415c11818b3ca7e07"
+  },
+  {
+    "path": "components/settings/ai-connection-settings.tsx",
+    "sha256": "38fddace3c3cb9d57b092bb262c98ab3198cf901cfae02f6e8c78ef6b83f9ca7"
+  },
+  {
+    "path": "components/settings/member-management.tsx",
+    "sha256": "67389520dc588af0a543037221694489e15e30849e4d9adc08a660f276b32ce6"
+  },
+  {
+    "path": "components/settings/role-permissions.tsx",
+    "sha256": "e05eb8f29fcb4ec7a0cd93ab0f38afa5fe45da1bae176a24d3a97d1144e58da2"
+  },
+  {
+    "path": "components/settings/route-sheet-view.tsx",
+    "sha256": "f8cf0c6976963259b902ddd0e215b799e942247fa0b1a23f3f3cbde6741ae209"
+  },
+  {
+    "path": "components/settings/site-health-view.tsx",
+    "sha256": "f3dcd6b4edb83e64e2c5c1d1db07416acf83fd583eecb99f9d8cc96dda3d696f"
+  },
+  {
+    "path": "components/settings/user-activity-view.tsx",
+    "sha256": "69b14c0d38160b7ce0d801b17f004f27a9a2796d7fd58780e5ac2c774d083a59"
+  },
+  {
+    "path": "components/team/planning-view.tsx",
+    "sha256": "07114189897bce006e5451c45a53cf1e0965bbb8c7d3ac48379042d1ab0886a2"
+  },
+  {
+    "path": "components/team/planning.module.css",
+    "sha256": "d339ece190fbda78928a34fbb527dea18e49d212d72d5f1d59c9320cd24d1566"
+  },
+  {
+    "path": "components/team/team-view.tsx",
+    "sha256": "1142267d948d99f61eb98960d2696fe83c3c621bf872d064483f3fba82737421"
+  },
+  {
+    "path": "components/team/team.module.css",
+    "sha256": "d6336fe8441a4f6541940f86d0cf352b3f412e620751ec3d194464266099eaed"
+  },
+  {
+    "path": "components/tickets/ticket-list.module.css",
+    "sha256": "b7a7870c2d77976a0f2c1e0648bbc004cf81178247f79684ae215fa304886185"
+  },
+  {
+    "path": "components/tickets/ticket-overview.module.css",
+    "sha256": "22163dd0b39577083b87cb9e07f0abb906117762ed8e914c23f1c016d82d7a5f"
+  },
+  {
+    "path": "components/tickets/ticket-overview.tsx",
+    "sha256": "ab3ae92d4ea61d9c1b27f4a780e54283f35099179c426084bdf9fcc57cfe73e5"
+  },
+  {
+    "path": "components/ui/aurora-background.tsx",
+    "sha256": "cf8125c6a111fd67bef8cd04239ce1f5c9c54d5381ffd479ce8d2c7519648077"
+  },
+  {
+    "path": "components/ui/badge.tsx",
+    "sha256": "e7014fe179f7fd9a5bb17124dc7869a3e31724c53f259f2e963990e117f7de43"
+  },
+  {
+    "path": "components/ui/button.tsx",
+    "sha256": "f4be755c77c5f0c1bf3d4f1347eed4d6a0057cc7823ac31c229fff3dc78fa736"
+  },
+  {
+    "path": "components/ui/card.tsx",
+    "sha256": "fe4e6b64982316c654e3242a24130f47b5c953d500dbd3059e1cc95ed02ec098"
+  },
+  {
+    "path": "components/ui/input.tsx",
+    "sha256": "34af5178b443244d6c14c2109dfb9bddc3c4c656c0b59e13bff54ce9d0f6962e"
+  },
+  {
+    "path": "components/ui/rider-page-loader.tsx",
+    "sha256": "dcb3ee1cb8ef9ed7f98b9a0065770d8bbea14c45a866c81124a024f4aeda517f"
+  },
+  {
+    "path": "components/ui/select.tsx",
+    "sha256": "719d312e04843e522b804cc004f0c9d00084436ffadd72b3bb4c513fed3e079a"
+  },
+  {
+    "path": "components/ui/theme-toggle.tsx",
+    "sha256": "480042f344bd59271ec4e9799bf2411ac77a786c0abb4dc73374bf914c9fb237"
+  },
+  {
+    "path": "components/violations/compress-photo.ts",
+    "sha256": "dcad6bfb66f20b7971e42094a32a6eb0f26947943fb1d8e6ec13b2fe5d82cb78"
+  },
+  {
+    "path": "components/violations/rider-picker.tsx",
+    "sha256": "fa9ee2bff1f059bdee5655f2f487b97750ab3b95fbc7dcd3cb5740d42d2f0d82"
+  },
+  {
+    "path": "components/violations/scan-ocr.ts",
+    "sha256": "94e6c6efd33d6d517e27c8f5fd702cbe6df8921fbc8da33740595f43df675057"
+  },
+  {
+    "path": "components/violations/violation-attachments.tsx",
+    "sha256": "0e8c02766d3f040fecd922d0e44c8fd3908713a2c3fd1ac2a1fd96e9eeae321f"
+  },
+  {
+    "path": "components/violations/violation-catalog-picker.tsx",
+    "sha256": "44d0cbee6f6fd0d78661ac516a4a6b2c3f67db33255c624473ed60a670cdcb9a"
+  },
+  {
+    "path": "components/violations/violation-client.ts",
+    "sha256": "32c2e7b79f7514dc746942915bc0ed7144c3e7229b098046d2cc51afa003bdd2"
+  },
+  {
+    "path": "components/violations/violation-create-button.tsx",
+    "sha256": "de29480ffdafcd48b788477788476d86ce76097c74eeab5fe9a261f502d6cdaf"
+  },
+  {
+    "path": "components/violations/violation-dialog.tsx",
+    "sha256": "b959af3502905307ba39cbfa0494d59c8b090ae2fc77cc2fe9e3f8629ca77773"
+  },
+  {
+    "path": "components/violations/violation-history.tsx",
+    "sha256": "8cd1beada1e949fb19fa7dbc0940aaac63ecc79e82931964b5153a0cecc4c071"
+  },
+  {
+    "path": "components/violations/violation-overview.module.css",
+    "sha256": "6e4fe2e7254c523fdcd4eb45e687f9e34d39d636d85d29c0673ce19db104f8dc"
+  },
+  {
+    "path": "components/violations/violation-overview.tsx",
+    "sha256": "ab03d1b220c724a1f04084f3d372a60cbded46c13b2c674d4abd38e9799192a9"
+  },
+  {
+    "path": "components/violations/violation-photos.tsx",
+    "sha256": "f63f28a17dfe14a7766838bf6564e45dcc071362f653dfe849d61c78eed29b99"
+  },
+  {
+    "path": "components/violations/violation-scan-view.tsx",
+    "sha256": "c527b21c074f86979d94023dc1d2ddc82890eb5a8b1f44cfa7c04b413537e9aa"
+  },
+  {
+    "path": "components/violations/violation-scan.module.css",
+    "sha256": "2a31d62c58547999a3191c04df0bd53a43dcce055ce88425456ad5304958e2a7"
+  },
+  {
+    "path": "components/violations/violations-view.tsx",
+    "sha256": "a29cd3575775b4dd811cdda73d98726a0ad2418d11a6dae146b33c0b13e2096f"
+  },
+  {
+    "path": "components/violations/violations.module.css",
+    "sha256": "a1941e1dff4d69200b8ade1a47f30f1e6001d9d8948fdb971c0dbfa9a8c92262"
+  },
+  {
+    "path": "components/volume/delivery-volume-dashboard.tsx",
+    "sha256": "e9c686d61d4a3adc4ad97692ec036a5bd893dd5743a0a87c7fa23d8edb56d346"
+  },
+  {
+    "path": "components/volume/pickup-volume-dashboard.tsx",
+    "sha256": "11e5d3dd7675d73d5dee1aa29d0d482f6a9575ea7dbd0dbdb584e5b706c69b89"
+  },
+  {
+    "path": "components/volume/volume-comparison.module.css",
+    "sha256": "733e74250366390a77b783fdc10db01d09ee50f678764a965c2fa4cdc7bc9204"
+  },
+  {
+    "path": "components/volume/volume-comparison.tsx",
+    "sha256": "f2ef9743a3970b272b0f6250620a4c1db530bdb897934b4c846198bf7938fb9f"
+  },
+  {
+    "path": "components/volume/volume-export-button.tsx",
+    "sha256": "496cc18222e931fe00d2e91b8a1c50305c44113fed39c5e214cb83e4423f8f79"
+  },
+  {
+    "path": "components/volume/volume-view.tsx",
+    "sha256": "a87fdd0b2fec6b9aeca5c59aa33ab22ab8944a192cff04bacde065d528321c9f"
+  },
+  {
+    "path": "components/wh/wh-daily-trend.module.css",
+    "sha256": "f2da15a69f4cbd38f4666c03ddd7f06d6d49b384de5482c9adc9b2141fe15def"
+  },
+  {
+    "path": "components/wh/wh-daily-trend.tsx",
+    "sha256": "bc066960527e514f9985eab9927c0ecdec82bc139b76e093024069d33d5e4394"
+  },
+  {
+    "path": "components/wh/wh-dashboard.tsx",
+    "sha256": "fc18291d171c09713a0088727699896fcecc41917508549230227f36b504a7f5"
+  },
+  {
+    "path": "components/wh/wh-date-picker.module.css",
+    "sha256": "2723c2bfaf0a6d479db00dee2e41ac50f6d3fefc4c1725810aa4ecbfcc6cb943"
+  },
+  {
+    "path": "components/wh/wh-date-picker.tsx",
+    "sha256": "1105d5fcf849d8d2f592254dc8b382866978d64ec8da46fafd5c1ffd8212aaa0"
+  },
+  {
+    "path": "components/wh/wh-seatalk-report.tsx",
+    "sha256": "d205593aa42db0b8381af589a791cafb5b3461fcfce14308e16e11c900bd2053"
+  },
+  {
+    "path": "components/wh/wh.module.css",
+    "sha256": "d97b89150d8c77d7a2d786fb2fc2d192c0146b2568d7c462fd86db3969adc879"
+  },
+  {
+    "path": "components/zone-builder/zone-builder-map.tsx",
+    "sha256": "ba62b4554f3824cdc34e2051265694bd43bad9f882f053ea7d0958710f8a196a"
+  },
+  {
+    "path": "components/zone-builder/zone-builder-view.tsx",
+    "sha256": "1527a29e43fb1d14e91d215d95e487eb05d8e153ac3f0e39e40e40ebc1ad2282"
+  },
+  {
+    "path": "components/zones/geometry-bounds.ts",
+    "sha256": "b2f8cc235541805e531da6d51c513bc17c0fb864adfd39232a12fc7c64b226a7"
+  },
+  {
+    "path": "components/zones/hcm-leaflet-map.tsx",
+    "sha256": "132b4508b2e34c8d0d87f30e33867907b5a4fafc575edbd110585a589decadbc"
+  },
+  {
+    "path": "components/zones/hcm-zone-map.tsx",
+    "sha256": "4257dce064ee6433f9bcf5fa9a99bd5eb2e70f8bbccfd5e35cf5ac72fd97bb94"
+  },
+  {
+    "path": "components/zones/region-outline.ts",
+    "sha256": "c63a9164476fe13c25a95ec8bd13a8d795fbbd2376c2c53a044a558bb2cbc2a0"
+  },
+  {
+    "path": "components/zones/zone-address-search.tsx",
+    "sha256": "9dab607166c6f8eb3800bfc700e47bef2664431f5547afbfc914f18cbfbf6f34"
+  },
+  {
+    "path": "components/zones/zone-filter-panel.tsx",
+    "sha256": "3434a54ffc0478a6271a8a685d3ad859918679e5c47321f1543c2f22a6fd4946"
+  },
+  {
+    "path": "components/zones/zone-legend.tsx",
+    "sha256": "428ea3c86fd15b912b5b874f2b52905a11bc7b6e66dfa60364792a92819e6f99"
+  },
+  {
+    "path": "components/zones/zone-map-types.ts",
+    "sha256": "c46bbd89bc38685ac5a89585db1ed6605e67c9f11787621cf183a99b49b8d4e8"
+  },
+  {
+    "path": "components/zones/zone-model.ts",
+    "sha256": "812606160b994f6d3e6644868f9dc6ed2910ba05926cd63ff17db4d6a2cb5686"
+  },
+  {
+    "path": "components/zones/zone-polygon.tsx",
+    "sha256": "bcb484041e790c621d4daee25531ac3d539ff6cf1be2a7f086367a4e7dac6826"
+  },
+  {
+    "path": "components/zones/zones-view.tsx",
+    "sha256": "6d2b5ab77b667e4ec3505782e317de2b42331054298ba1b24ffd352a5e9e01d7"
+  },
+  {
+    "path": "hooks/use-supabase-realtime.ts",
+    "sha256": "5e9a6253dc9ece33b8db5f7ff6e1380b1d5cbe91a9a11a85da74b4490283d0a7"
+  },
+  {
+    "path": "hooks/use-visible-polling.ts",
+    "sha256": "c85b40600ff336d50509ccc3922d87db75385ed0bf2630f323ce18ae0a160a25"
+  },
+  {
+    "path": "instrumentation.ts",
+    "sha256": "718fdfd9302065e1611ed17c1cecaf9925e5eaa7328d94abd22445cef6049fbc"
+  },
+  {
+    "path": "lib/ai/ai-chat-store.ts",
+    "sha256": "393077e9e7a00b64a33384450e9311605e109c1a5bf493fc1a6db2aac5d08913"
+  },
+  {
+    "path": "lib/ai/briefing-server.ts",
+    "sha256": "291d4c71cba622b09025df9a64a1d079c752219ac85636e79e9a64af0d212ec4"
+  },
+  {
+    "path": "lib/ai/briefing.ts",
+    "sha256": "9cdc6f60e6b27af63173a6cd85908bc98067b23ffe9ab0cfffb255b9bddddc87"
+  },
+  {
+    "path": "lib/ai/browser-config.ts",
+    "sha256": "37ac8b0f82af6eea7a9463f655e9930c7e1135c9c87f1bc865dc5cd254639792"
+  },
+  {
+    "path": "lib/ai/hub-risk-server.ts",
+    "sha256": "d2ff059ccbef4e1bffc17beaf00548961eb08c8f8846a6c8de0d344e26795331"
+  },
+  {
+    "path": "lib/ai/hub-risk.ts",
+    "sha256": "d353fdb7320fba62c8e20f391227b7b05d93463465bbaee93439ebddd64ab71e"
+  },
+  {
+    "path": "lib/ai/operations-analysis-server.ts",
+    "sha256": "91d2d5dbb1b667a91ceb695b6cf492ef4ae626487b7cd3cc2cc4c5bcb89a2b76"
+  },
+  {
+    "path": "lib/ai/operations-analysis.ts",
+    "sha256": "74bcd8ca5d214c2c0c8674797e7a1fb53aff7226443fb11dd74ffb9443e3e436"
+  },
+  {
+    "path": "lib/ai/operations-context.ts",
+    "sha256": "60e7b91cb55c82387c5cb1916040e2262a88ce6e7455aa3e746e199ca747ab66"
+  },
+  {
+    "path": "lib/ai/rider-lookup.ts",
+    "sha256": "616bf0fb9dc77fec1827a6d2f4c277747b83b893cef88dbe66ea2413b00273b0"
+  },
+  {
+    "path": "lib/ai/rider-matcher.ts",
+    "sha256": "b5988f7498bb60e2226935a8ecd61cde87603066640290eeafdf8f7da3ffa2be"
+  },
+  {
+    "path": "lib/ai/sheets-off-schedule.ts",
+    "sha256": "e51ecdbd738714fab9b34e031999b0c3e291fdb12589993b769442f134f702a3"
+  },
+  {
+    "path": "lib/ai/source-access.ts",
+    "sha256": "80d4ed23af3f1195e480768aff72f227407e401fb10971a5282845a22cc473c0"
+  },
+  {
+    "path": "lib/ai/ward-volume-lookup.ts",
+    "sha256": "0c86d4f5ebc070a7b7424a6dde5d0442b1ddfdc0910ffdf03175b23d716eb6b5"
+  },
+  {
+    "path": "lib/ai/wh-context.ts",
+    "sha256": "2eb554755b3339ebf0c4a17dc3b0f75ca15a3ecd800e35db3182781549aed2ed"
+  },
+  {
+    "path": "lib/ai/work-date.ts",
+    "sha256": "9a7e0a5fde563bce48cd38298f00abe6ca898fdaa24e159bc19e7289ab0b63ee"
+  },
+  {
+    "path": "lib/attendance/database.ts",
+    "sha256": "d35834ca119c2a81eb72e59b5d1013b1a20ff5b576291e6f59d1ccdbf3c3ea35"
+  },
+  {
+    "path": "lib/attendance/schedule-archive.ts",
+    "sha256": "2bfd7323adb3c31030571724e101250d34e00b30841982fa74eb987f1a44e939"
+  },
+  {
+    "path": "lib/attendance/statuses.ts",
+    "sha256": "6e7bf5751db40956fcf095f826f0c6dd6907457d229d66f4190da33d89895a63"
+  },
+  {
+    "path": "lib/audit/actor.ts",
+    "sha256": "3b112edea0a9da7f9644af08e4b4c9f556dc2fb5860c343b93899b8c9f3378a4"
+  },
+  {
+    "path": "lib/audit/events.ts",
+    "sha256": "4f87dc299cf542d448baf6d2a82de5b39eeea3bbd1fd75ee239cc6f68871d5e9"
+  },
+  {
+    "path": "lib/auth/current-user.ts",
+    "sha256": "84931b125c5f1291dcedbcd6822f9ca54031fbe4dd017b70a28bbc17cb5fcd7f"
+  },
+  {
+    "path": "lib/auth/local-admin-login.ts",
+    "sha256": "ffa9aa4365a3885e1cf354ca0e4c307606b4a1d30b2076f5c7880428cfde50a0"
+  },
+  {
+    "path": "lib/auth/page-access.ts",
+    "sha256": "b61d6cddfb1340c4836ac2205cb3dfed232d41ded20d87382c43da77441bd480"
+  },
+  {
+    "path": "lib/auth/permissions.ts",
+    "sha256": "e473615a27df5c1a2f2387ec0af118f52068907bf4f887c5ed24fa9b21ce384e"
+  },
+  {
+    "path": "lib/auth/rider-scope.ts",
+    "sha256": "381f80b19edcdd1ddd107ae4acd335860c9983108a800fe31449ad8fd89a4a24"
+  },
+  {
+    "path": "lib/auth/role-access-server.ts",
+    "sha256": "1da7d944b04d00d70503ce4f9ae8642002b87dee99d33b893b890f519d428cd5"
+  },
+  {
+    "path": "lib/auth/super-admin.ts",
+    "sha256": "2fca4bdf9b31c1cd3e8ced918a2f9a15ffa4f3703118c273757b63f146c1adb4"
+  },
+  {
+    "path": "lib/cache/operations-cache.ts",
+    "sha256": "c15c542a38a4660963173fc80b2b834b715f03f40e42bce58bde1931c83121c2"
+  },
+  {
+    "path": "lib/cache/ttl-cache.ts",
+    "sha256": "3353f5e23e16468b8e35347a42053b4d535728ec003e9a6e1109364acae7c279"
+  },
+  {
+    "path": "lib/dashboard/backlog-history.ts",
+    "sha256": "72f52932739b2a23e00a030db86b38544e4fabee234b370daf4c06f7a6fcc717"
+  },
+  {
+    "path": "lib/dashboard/backlog-hourly-server.ts",
+    "sha256": "fff2efae8a60d339045b2725277d9e4620f508f449dbf6d9ae1a282e87b5342a"
+  },
+  {
+    "path": "lib/dashboard/daily-report.ts",
+    "sha256": "e37481f9e72ea19c92da925a60fd5c317601ad142fe45ee794817fdac4ea333d"
+  },
+  {
+    "path": "lib/dashboard/delivery-backlog-movement-server.ts",
+    "sha256": "86a8aca2b345d3b6fdc1d81e823fe8494509bf0181290631cef2d6a635ad1882"
+  },
+  {
+    "path": "lib/dashboard/delivery-backlog-movement.ts",
+    "sha256": "c2a3225e2396f6813f7c6cf177e1c68b9ced3b0ca948489a97ca115281cadc46"
+  },
+  {
+    "path": "lib/dashboard/delivery-progress.ts",
+    "sha256": "f70f925e58190c9c1e819b4893197c3cd12f5141887da32e7ea90fbc6bc9d0dc"
+  },
+  {
+    "path": "lib/dashboard/hub-fc.ts",
+    "sha256": "816ed7f9c88f82828df2fdc5635ffe35742623a06f2345b2f91fdf87913e126e"
+  },
+  {
+    "path": "lib/dashboard/hub-roster.ts",
+    "sha256": "41a786d58dcf8285f89cf3dd8304e062588dfba18987d1d7999988d1105342c0"
+  },
+  {
+    "path": "lib/dashboard/hub-sheet.ts",
+    "sha256": "217d21aaf18ec0f0d4ac88e96bfa45ad7b6b42394ebb2cffadbc31feda44bce6"
+  },
+  {
+    "path": "lib/dashboard/live-delivery-riders.ts",
+    "sha256": "e8b0d7f9c890e89ebf51e5e71ca2fb571cb3ffdc8c662afbe5facf8cbef980ea"
+  },
+  {
+    "path": "lib/dashboard/oh-riders-server.ts",
+    "sha256": "c3f8aad3e33a6b499e11ef6cb2d6a396abf262b05974a62a8da944134a1106d9"
+  },
+  {
+    "path": "lib/dashboard/oh-riders.ts",
+    "sha256": "2335d99bd9950c973d7439dbccd732b8751f1a0786bec2a2b2d4f89c008fed50"
+  },
+  {
+    "path": "lib/dashboard/onhold-overview.ts",
+    "sha256": "ee192ab927a9ddaffa50cb3ee76f8e4e586cb976a4752ad27f5999f205c884a6"
+  },
+  {
+    "path": "lib/dashboard/operations-overview.ts",
+    "sha256": "7c0a5cbe816ca7aa7c0811de422237e1fc3bef95f695af99f33cc9e180e7264c"
+  },
+  {
+    "path": "lib/dashboard/rider-churn.ts",
+    "sha256": "ed36135bf81dfca44aadb2f94953e81fe0fe0d56d87b41d59a57927a3f172fea"
+  },
+  {
+    "path": "lib/dashboard/rider-hiring.ts",
+    "sha256": "aed9dfd99ff5441ccb9ba85c087db348f33c67c6e2ff062cc6e1b1d6ac33d1ed"
+  },
+  {
+    "path": "lib/dashboard/rider-no-orders.ts",
+    "sha256": "a7a07aa28c7fd5a5324f266abd72f602f6fbcf4d5f19a26a7459abae5ce00a08"
+  },
+  {
+    "path": "lib/dashboard/volume-averages.ts",
+    "sha256": "f8eff28dafeee9b7e874bb1fb30f3671b91a4136d2ffebcbe590a2544202c722"
+  },
+  {
+    "path": "lib/dashboard/volume-export.ts",
+    "sha256": "576a2bee359e387189a48e5283918f8eea935c55b6961c7ff5403cc40bcc8432"
+  },
+  {
+    "path": "lib/dashboard/volume-geography.ts",
+    "sha256": "d6af3294430064ebf47793cc9eff0c8c57bacad2de2a418f1a33710bc982c89c"
+  },
+  {
+    "path": "lib/dashboard/volume-overview.ts",
+    "sha256": "a3e7eaae65fba737f801e3a1ab5adfdefb5fbf91333c770ed94f290fea684db7"
+  },
+  {
+    "path": "lib/data-sources/catalog.ts",
+    "sha256": "5acff16ba88d38810ea27a0d326b6e0ef7f53e3e9f804fd70d6fe4522ff9df27"
+  },
+  {
+    "path": "lib/data-sources/metrics.ts",
+    "sha256": "dd2c8440ad4aa85922fa7630bce79836035a7229ea39f0930b89f42baac46b50"
+  },
+  {
+    "path": "lib/data-sources/pickup-sync-server.ts",
+    "sha256": "20dc24d9d1e4328f9803a2a7693796e841425063838d8d2497a6c0bd9444504b"
+  },
+  {
+    "path": "lib/data-sources/pickup-sync.ts",
+    "sha256": "97fefd22ea1bf59981c7062ce55c9d71a2a250923bddb051efbd6af44638689f"
+  },
+  {
+    "path": "lib/data-sources/spx-credentials.ts",
+    "sha256": "4b9edfce1cccccd7dac77691a07ad79d7f7c5b9e4ad96deac4f19c18406bfcc2"
+  },
+  {
+    "path": "lib/delivery/backlog-export.ts",
+    "sha256": "655645a95f9909e25e1ae84a6ff1f8755059629b184fd081865ea8945f216d49"
+  },
+  {
+    "path": "lib/delivery/weight-classification.ts",
+    "sha256": "f04ad420b07801dba1c5af77b404ef08d19cd479c7c478e1251768686c10b5bd"
+  },
+  {
+    "path": "lib/feedback/model.ts",
+    "sha256": "72f7344bf7eabaf284c0d5fc3bf83d3366cc3559cb7c06dc67805891d69a47e2"
+  },
+  {
+    "path": "lib/feedback/query.ts",
+    "sha256": "386f0aa960d341f3b3ab07f3bf8bd526c2057ffe8ee5745f78cae131292eda84"
+  },
+  {
+    "path": "lib/filters/assistant-scope.ts",
+    "sha256": "1efc0e990e4ffe800d1362ba6246a560a064ac14b27442e48e63a03ee0e48bb6"
+  },
+  {
+    "path": "lib/filters/remembered-state.ts",
+    "sha256": "24dae97e1d0a0e2c5e3d751b0afd59652eb5033a32551fd4b688f0420d0b6c0f"
+  },
+  {
+    "path": "lib/google/attendance-sheet-sync.ts",
+    "sha256": "e916e0ed548156a7815180141ca60435345c1e095f0b689fa1ee441ba0c988ea"
+  },
+  {
+    "path": "lib/google/off-schedule.ts",
+    "sha256": "b86b36e97e1f5160b4b5636464f325b0ca9ba6faf2c0487d8cff973c1d3bcd98"
+  },
+  {
+    "path": "lib/google/pickup-replacements.ts",
+    "sha256": "caeb6db88687b0a3f6494d268662806b881f9596bbcc3d02f87d43263624c2c3"
+  },
+  {
+    "path": "lib/google/rider-plan-source.ts",
+    "sha256": "1c262d6f8e8d3af61258b847311b013d260041986206946df0fbb60202b6f95e"
+  },
+  {
+    "path": "lib/google/rider-plan.ts",
+    "sha256": "3be98f14f01aa7e504912a89c9e0f698d181a5a55dd8bbd7b37be3425c655807"
+  },
+  {
+    "path": "lib/google/thi-cong-plan.ts",
+    "sha256": "1066de4413754c2220d77e9ecb5565f1051fc8438058e9cdb0431d0b68ec7316"
+  },
+  {
+    "path": "lib/google/violation-drive.ts",
+    "sha256": "138c063a19acd2b71b1ccdf8385a046debce428116c63f457b9a317a1b262ad5"
+  },
+  {
+    "path": "lib/gpt-actions/server.ts",
+    "sha256": "db8535662e3666115d9f9c0b32e5d210d3c6a71cc028a0ce7d677b4f5284ec3e"
+  },
+  {
+    "path": "lib/http/json-response.ts",
+    "sha256": "53af0a90a6f453a7c8109b04d2567262b98c4316f8c5b0fc352d712f23792638"
+  },
+  {
+    "path": "lib/linehaul/d1-report.ts",
+    "sha256": "464a7857975a2aa5640a16ced8ce392906de58be2e999c2289d9daded270101f"
+  },
+  {
+    "path": "lib/linehaul/d1-runtime.ts",
+    "sha256": "00d60fa5b42d5de0e1490f451a18f79d75673d533fdeb9fda28faaade4d658f0"
+  },
+  {
+    "path": "lib/linehaul/export.ts",
+    "sha256": "407b391d5715870e240e7b7e64c3f140941281a7952717f4eca90529922dd599"
+  },
+  {
+    "path": "lib/linehaul/model.ts",
+    "sha256": "c14dcaab5e9e2697b7b6ed41b4f5e61b000f8e3bd79947d54bfbcf36a3709686"
+  },
+  {
+    "path": "lib/linehaul/road-route.ts",
+    "sha256": "bcbc6c59fdd8fa70b2efd6173a6a243e92325ee8a1876c5d08253d5e1260e219"
+  },
+  {
+    "path": "lib/linehaul/routing-server.ts",
+    "sha256": "81c8168bf26ca59ebd7c422c6921c23a3551ca3510f594ab12c96cd47ed0f997"
+  },
+  {
+    "path": "lib/linehaul/summary.ts",
+    "sha256": "ab763391ddbd08a2d0340a3bf71db3c3a198ee03746de623a3111e36b03a6b44"
+  },
+  {
+    "path": "lib/linehaul/traffic-eta.ts",
+    "sha256": "acb593b4d4d6828869364af00fa584b4d2ed970f57f8f308c50982a53b4e8410"
+  },
+  {
+    "path": "lib/linehaul/traffic-server.ts",
+    "sha256": "5ae64428a995cd1da743d710a6380b156cf2d66ea4f1d2c6145aafd3a165bce5"
+  },
+  {
+    "path": "lib/lmhub/fetch-queue.ts",
+    "sha256": "74d4461b73e2f6b8409ce90a1503aebb714a290707d66f8ea68a2d7c7025d849"
+  },
+  {
+    "path": "lib/locations/hcm-map-wards.json",
+    "sha256": "d8d483ebceb5e3494aeb4377f6a6a2338ae168bb70f89a418b2bb9a076020043"
+  },
+  {
+    "path": "lib/locations/hcm.ts",
+    "sha256": "ccd153fcd255ce7b4ab531f6203363dec7431186f1677c41049a2276629cc5c8"
+  },
+  {
+    "path": "lib/locations/operating-areas.ts",
+    "sha256": "dc910a8a6ffcc503ac11f63a283b7c46357f9f0c76da633dd6f450999544fd6c"
+  },
+  {
+    "path": "lib/locations/operational-districts.ts",
+    "sha256": "25e3a97ffbf0ef77c7749af9bfa9ff54cb0abda5484963f17552ec281efdcef3"
+  },
+  {
+    "path": "lib/locations/zone-plan.ts",
+    "sha256": "924a40aaf94daf8d32a64cfd978e660571364da26ce87d3b908251b4163634cb"
+  },
+  {
+    "path": "lib/lost/analysis.ts",
+    "sha256": "7e62c0d8b2c1796f1187ac33fc4717cec8b4be6e117064d2d925edab571c22bf"
+  },
+  {
+    "path": "lib/lost/d1-read-runtime.ts",
+    "sha256": "219d29400ea3f792dc4f0965fdeaca45b5e08345b29b3b2d2e031431bfa8c8dc"
+  },
+  {
+    "path": "lib/lost/d1-read.ts",
+    "sha256": "f7ad2a25778dc693c357456598416aa3c2e23bbce7757ba3954bf157a31b0fa2"
+  },
+  {
+    "path": "lib/lost/list-server.ts",
+    "sha256": "ac729948c386639650f05bddf6fac37f7f16cad1fa323ab6f29b0f78ae76bd95"
+  },
+  {
+    "path": "lib/lost/list.ts",
+    "sha256": "6838b3efe49e9aba848d7224c34a8555ed76f52a0abcbb4735624e4473c7b3ed"
+  },
+  {
+    "path": "lib/lost/model.ts",
+    "sha256": "92494c7c868ca1ee0b39b79bdc10b3b93175dc80eb844b9cbe882cb3fa82ddce"
+  },
+  {
+    "path": "lib/metrics/paths.ts",
+    "sha256": "d9451d4180e9c5495070463cb6b44a7557e5905cd6e657aae171536d5c9bb637"
+  },
+  {
+    "path": "lib/metrics/web-vitals.ts",
+    "sha256": "60ece08c3c61e832cbe730265fd23bf54f08a59909c7b0832e928a83ef19f02c"
+  },
+  {
+    "path": "lib/off-registration/approved-schedule.ts",
+    "sha256": "2168bf54154549078a0762ef5a219187cc4d6b6c19d27cf313ec975e3c0fbbe1"
+  },
+  {
+    "path": "lib/off-registration/model.ts",
+    "sha256": "f4a0bb2a5e01c840b267073fb46f36873a80e4af23bd644146a0b2a743b6b4f0"
+  },
+  {
+    "path": "lib/off-registration/review.ts",
+    "sha256": "178c8820b305b0e21ab4eeaadaa562321adc080c756b76afe6d5d61f5448d484"
+  },
+  {
+    "path": "lib/off-registration/sheets.ts",
+    "sha256": "bd1eb90a581346b1b68888217e5245ec7ff3dfb90e527fd61501689eb2d6e85f"
+  },
+  {
+    "path": "lib/onhold/archive.ts",
+    "sha256": "152bb8d3af1c35bbd4a86cda281fe45f43764cb2430a3f1fca2d40008a57df63"
+  },
+  {
+    "path": "lib/onhold/export.ts",
+    "sha256": "aafec293b296adbf81bb05b6f0d2245f48f95ce8ef39fe2161d9abdd3ed218d0"
+  },
+  {
+    "path": "lib/onhold/model.ts",
+    "sha256": "1ccde755c9e551181c7b99e4e8c62b3871a9abbb92f900f3112a77ef9f19b28c"
+  },
+  {
+    "path": "lib/onhold/server.ts",
+    "sha256": "b16daabab564d630d18b6a40c51dc3eb5d8d607903344c3d4b4b069d09858148"
+  },
+  {
+    "path": "lib/onhold/transport.ts",
+    "sha256": "7604ec72d7ea25916c58ac5077c0b2b279a9dce0b5420a4fc4d4bf4b48db83f9"
+  },
+  {
+    "path": "lib/operations-sheet/preview-token.ts",
+    "sha256": "38cda601b1a508518a017d375a512bb85d550a8128fc9179a1e08b94c6475368"
+  },
+  {
+    "path": "lib/operations-sheet/schema.ts",
+    "sha256": "302f19295d0e30772b05acc2c68d46b9d6b788bb8d34f916980c5c7f508d3ffd"
+  },
+  {
+    "path": "lib/operations-sheet/service.ts",
+    "sha256": "3c832a2d441b5579beda37225b4f1cd024991d5544a1c867f8e60050cc3cd888"
+  },
+  {
+    "path": "lib/overnight-holds/dates.ts",
+    "sha256": "d8ee8f47798451b16dfef2ca9d6315ffbaf0843861a4fddabfa8f087e436ea69"
+  },
+  {
+    "path": "lib/overnight-holds/model.ts",
+    "sha256": "b3ec63d518370018ffd8ec3e601d5f743ed9cc5b71227bbd08485e9a5a8348f3"
+  },
+  {
+    "path": "lib/overnight-holds/notes-client-intent.ts",
+    "sha256": "385c351c0f3d110d4a8a4d1cc1387651343ac8ae353619bae6fcd51557ae8ecb"
+  },
+  {
+    "path": "lib/overnight-holds/notes-journal.ts",
+    "sha256": "0aeff14def8ef24ad4b978a37c23b902a742f370f6ad491f57e6f502ba842792"
+  },
+  {
+    "path": "lib/overnight-holds/notes-runtime.ts",
+    "sha256": "ce1d1e2cce3bd4e65b994c90140da9180d526a0d8ca0b7d54b7a28bd981bc387"
+  },
+  {
+    "path": "lib/overnight-holds/riders.ts",
+    "sha256": "061b38ada3a4400b909c0fb9e6f9ce997850c62abe6e19d21d70ea882cdb9704"
+  },
+  {
+    "path": "lib/overnight-holds/server.ts",
+    "sha256": "10a5f67a4b1183391d6680b3e248d2dc0d5616b01686773473dbed32b1436469"
+  },
+  {
+    "path": "lib/parcel/osp.ts",
+    "sha256": "35a09eeeb934685d8697e3b16bdd50f994e24f45b0ddf3e99f05a200bd669b85"
+  },
+  {
+    "path": "lib/performance/analysis.ts",
+    "sha256": "cc2471b6f113d29fa51537a662c48bac03c9a5dc813544b890a474d32493c33b"
+  },
+  {
+    "path": "lib/performance/calendar.ts",
+    "sha256": "a53fbf06e0af0580423d0239b117b1b2305f272fa68282143e6f1cd62e77b3eb"
+  },
+  {
+    "path": "lib/performance/conversion.ts",
+    "sha256": "493ac10f19ccc4fdc03bb64cae3cb1d28aaa39cecd43126d0a6b473eafe4cb53"
+  },
+  {
+    "path": "lib/performance/cot-allocation.ts",
+    "sha256": "defbda2368dc11b195a80466983860f601eb8dc4edb574d1d6d753bf7756d0a6"
+  },
+  {
+    "path": "lib/performance/database-url.ts",
+    "sha256": "98e61063f36d22589b45504344730099488a1f7f43f7eac4dbc032497f97ec74"
+  },
+  {
+    "path": "lib/performance/database.ts",
+    "sha256": "3381c316259da84587f8181b0871ba00b9beb18949b5fad10cd4cbee4d4a14b8"
+  },
+  {
+    "path": "lib/performance/delivery-report-export.ts",
+    "sha256": "c8879c010d888efbcec5acdea258989180b0a674976a0fc123011227bc0d210a"
+  },
+  {
+    "path": "lib/performance/delivery-report.ts",
+    "sha256": "c2338d0aa5876851e0a6f3234027b14468df035184be87c795cab4d21c49c654"
+  },
+  {
+    "path": "lib/performance/driver-performance.ts",
+    "sha256": "9479be568158915ec390044b24017748dc40562d1604b5944dd81509bf679d3e"
+  },
+  {
+    "path": "lib/performance/filters.ts",
+    "sha256": "3608dda4a1bd85c4ca0ceca33c9c8d4b752cc72a5ac4e1cb6ca7f80230e4fa43"
+  },
+  {
+    "path": "lib/performance/list-export.ts",
+    "sha256": "09677642e6270b9bb4b589ad70b9a90e5aaeaff6e5118612f5e277f531ca7e66"
+  },
+  {
+    "path": "lib/performance/pickup-warning.ts",
+    "sha256": "6ab52377b6ca3fc5656d21e1364e209a8c793e95b42457a3400cff8f07a1dd7b"
+  },
+  {
+    "path": "lib/performance/rider-detail.ts",
+    "sha256": "af59578adca2eb71c9c1904051cf2ee4e460af4d9acf00e7b5f8e8c060ba926e"
+  },
+  {
+    "path": "lib/performance/rider-export.ts",
+    "sha256": "88c9a77b8d6e706e5f56e910b82b0eb69cc9af9439bd10bd32c6771433ed3d71"
+  },
+  {
+    "path": "lib/pickup/backlog-summary.ts",
+    "sha256": "9a652c5a7ae7e1c800d148e8d2917bd1766c15aca4f5fca9df70bcdc7c8f9732"
+  },
+  {
+    "path": "lib/pickup/cot-oh-breakdown.ts",
+    "sha256": "5e881064c1c2a56883785fe8e0d5d3df4fe0acc256ee4a195bde57f60da49e3f"
+  },
+  {
+    "path": "lib/pickup/csv.ts",
+    "sha256": "e27829ae7a862e5ec1b83c65ebd588dae08a02b64c27c751b8a7bb149d581bee"
+  },
+  {
+    "path": "lib/pickup/daily-orders.ts",
+    "sha256": "c21aec22fca1afd03f71ea0d9d62a4959234e99be527ed3178509154393aa62b"
+  },
+  {
+    "path": "lib/pickup/daily-report-server.ts",
+    "sha256": "5cd96b52228dee5c0ec0afad7637236d0fbb1934a204c9029b51a07d6da02250"
+  },
+  {
+    "path": "lib/pickup/inventory-orders.ts",
+    "sha256": "17e3c73bfbfe69884c305013279955cc93960204505e3a0580a5a18ddc6c4866"
+  },
+  {
+    "path": "lib/pickup/inventory-riders.ts",
+    "sha256": "7c1a4c05a05468a7cd7e0faf7d05d0d95bc39d5cc06a89f5d560c110853b4e9d"
+  },
+  {
+    "path": "lib/pickup/onhold-export.ts",
+    "sha256": "a0b8b33e7eec52800791240b50844e2c890768abf0ac92ae3a5e85f3bac38a39"
+  },
+  {
+    "path": "lib/pickup/onhold-snapshots-server.ts",
+    "sha256": "e74de89f3ca8246142aceab9302f13ddc7f1c8317b27e5d02854bf1e82c87ddc"
+  },
+  {
+    "path": "lib/pickup/onhold-snapshots.ts",
+    "sha256": "618ecb37719c6a168956014709b46fa6d727a3aaa2d5d49ebee8dea99a5b5086"
+  },
+  {
+    "path": "lib/pickup/realtime.ts",
+    "sha256": "472f502dc4f6aa2c0b210c77ab7d29e784418c4ab0a6c9ffa74890dda581c8d9"
+  },
+  {
+    "path": "lib/pickup/recommendations.ts",
+    "sha256": "eaa7636414622187e91d3eeccf9bf02d84def9515f9f501a9ce15fb39c11171c"
+  },
+  {
+    "path": "lib/pickup/workload.ts",
+    "sha256": "8a64d992b9a90fa40ca50637eb1305bda23424e96a83f030125a934b37c48006"
+  },
+  {
+    "path": "lib/policy-center/document.ts",
+    "sha256": "0dc59926a1b74cf8ba9e272830cdfe419ac236afbcfc302ea99229cc7864be79"
+  },
+  {
+    "path": "lib/polling/visible-poller.ts",
+    "sha256": "836279a40dca3ecc0d5577f570fa9eada30d2614e9b7b48824b961007a02df7b"
+  },
+  {
+    "path": "lib/prisma/client.ts",
+    "sha256": "ac78fa3ce464c4cb2b2f6a2edaa1103f87fc9c5cce4e3cb3d5f7465fa48ba56c"
+  },
+  {
+    "path": "lib/return-orders/d1-workspace-runtime.ts",
+    "sha256": "b1f26569bea28c2cb3008f7f7b8be809f8f0784fddeaf6d1a205e80ae9d0f092"
+  },
+  {
+    "path": "lib/return-orders/d1-workspace.ts",
+    "sha256": "8527a219579ad801ed6177fd73b74989448e88576ef4245e5af79b1bd878f5c6"
+  },
+  {
+    "path": "lib/return-orders/history-server.ts",
+    "sha256": "b42940c3685a2c36e1248643322eec8c653bdc11637902c8489c5fedc3b57310"
+  },
+  {
+    "path": "lib/return-orders/history.ts",
+    "sha256": "b5f8d3a986c05a11a5666e0449cb5ff2c4b2b0fc495b1234cf90ed9d1bd35f12"
+  },
+  {
+    "path": "lib/return-orders/return-orders.ts",
+    "sha256": "c85c13ea9274873df9a73729f6947968ddbafba562a962997cbbf743976e25d2"
+  },
+  {
+    "path": "lib/return-orders/return-view.ts",
+    "sha256": "b16bb805bb79bf263cdfa3f3ef1422d8ccee4166adcface03db6c30bf1b4b7a9"
+  },
+  {
+    "path": "lib/return-orders/scope.ts",
+    "sha256": "7e1a17c84f59eb1d3bf7a770bc6b9670627e3d4c2fd0e46db75e7fb0b968ba96"
+  },
+  {
+    "path": "lib/return-orders/workspace-server.ts",
+    "sha256": "70478c29f1c0ad7e455dce09a94321488d5e1c9dc64113fdd6b844449d670c15"
+  },
+  {
+    "path": "lib/return-orders/workspace.ts",
+    "sha256": "25e7ea8f9f608131f04d92124e2e0e8356580d73abc0d108ff71a1920aa6392d"
+  },
+  {
+    "path": "lib/rider-volume-mask/calculations.ts",
+    "sha256": "676da42246f90cb0440d40f32532e012de85ecf5ed1b209a4eb629ae30a824b6"
+  },
+  {
+    "path": "lib/rider-volume-mask/client-intent.ts",
+    "sha256": "35b45ea4846f2a5d8c26d2c397547e67dd798c947146bee735bf4a7328d85832"
+  },
+  {
+    "path": "lib/rider-volume-mask/journal.ts",
+    "sha256": "1b3c75d8add0025071ef3bf8651020c4f3392e5c1d1a94f5baced32688f6ba89"
+  },
+  {
+    "path": "lib/rider-volume-mask/runtime.ts",
+    "sha256": "3784d84c9068490f8c4dadf49fe2985a5089dfc2fe8ad8ae67fd1d65e1e39e4b"
+  },
+  {
+    "path": "lib/rider-volume-mask/service.ts",
+    "sha256": "68600fb7f83134d9d31ee84851120d722484c8fef646e25261f8f3ef1f511ae3"
+  },
+  {
+    "path": "lib/rider-volume-mask/shadow.ts",
+    "sha256": "fc1fc8861238a5db6282359e870e4f1fccf762363a0c32bbb49d958598253f14"
+  },
+  {
+    "path": "lib/riders/churn-reconciliation.ts",
+    "sha256": "b0a76e74750ad5ff8ce1d10190ed5658f269190bebc7c780b6e5df8211cd0992"
+  },
+  {
+    "path": "lib/riders/d1-replica.ts",
+    "sha256": "8948d5576d5a7cac3a9b7812564d0d1581e915b8c1128786c5a06895857b4dd4"
+  },
+  {
+    "path": "lib/riders/d1-write-runtime.ts",
+    "sha256": "cfe49e9988d43d16c4045c6bc5fc5a50f996247b7741434b5991bd7a3b4d4707"
+  },
+  {
+    "path": "lib/riders/d1-writer.ts",
+    "sha256": "9d3d4abb8b6e0716dae080852bd46cbbb8ba14593eb14b6bdb6fc262a64584a1"
+  },
+  {
+    "path": "lib/riders/directory-analysis.ts",
+    "sha256": "d6a92487b85fbae5ab00c5ab8336788fd2132ee10595115aee4eab1915988e42"
+  },
+  {
+    "path": "lib/riders/mutation-client.ts",
+    "sha256": "d192d6b01b4afbaaa077b7572956b9eb8a14cbaf81b60aa6c784cbd60238839c"
+  },
+  {
+    "path": "lib/riders/native-client.ts",
+    "sha256": "f29759e3248069960e88600c608916e7eb0e31c83e0bc122e48d28b882850312"
+  },
+  {
+    "path": "lib/riders/native-runtime.ts",
+    "sha256": "79312781001892d88e610a2511d4660dbdf7f688ad16a8daf5202c8f93c28303"
+  },
+  {
+    "path": "lib/riders/native-writer.ts",
+    "sha256": "284c7ca5b512e68576f27c2e4101fea0872db6339276b2d652cbb52bab1a3643"
+  },
+  {
+    "path": "lib/riders/producer-auth.ts",
+    "sha256": "619b7593d1069c624ca87391e601e72d7afa3793402eb08f8dad8dba271550e4"
+  },
+  {
+    "path": "lib/riders/rider-registry.ts",
+    "sha256": "04a86f24ccfab514ef377fc46a6b8a7dc8653ae00e758af9eaeba67f3ccba6c6"
+  },
+  {
+    "path": "lib/supabase/admin.ts",
+    "sha256": "659e0e1713ff1dea5b927a1b695dd51b8f1f0cb0f8724ef2eb6bf5b4161d6f68"
+  },
+  {
+    "path": "lib/supabase/client.ts",
+    "sha256": "c35b8f14cf23320837caaebc17aeaa4132d250da23e50b59e471db6e4acd5296"
+  },
+  {
+    "path": "lib/supabase/operations-archive.ts",
+    "sha256": "c03e40726f5ee7ba3229fe3dca2ff390a63aafa95e5f84a2030443748a50c09d"
+  },
+  {
+    "path": "lib/supabase/realtime-subscription.ts",
+    "sha256": "4f409e995654894cbe50ba343d165d888f96b00608cce25d48f985efdf52f921"
+  },
+  {
+    "path": "lib/supabase/server.ts",
+    "sha256": "684d5d2de5e895c2562fbbce953a30a30bd0d5eeef57e10c4b0bc45359fcdc87"
+  },
+  {
+    "path": "lib/team/import.ts",
+    "sha256": "790e7f169c09dc86e2670ff7b40fc9f3da49d73c33865fc74ec34d188f12767f"
+  },
+  {
+    "path": "lib/team/model.ts",
+    "sha256": "eb4a7c6fac4f8d9b65948b36cc584c609f4b5db24d9ac3c04597abd4cf545545"
+  },
+  {
+    "path": "lib/team/planning-server.ts",
+    "sha256": "809b3bf2ebc69c9dd9a51e14e8d1665ce6ea7d4cb460eb2a12222cc3a5e5720d"
+  },
+  {
+    "path": "lib/team/planning.ts",
+    "sha256": "af74e7142551af5f8cb908aedc0a87fad6b95bcc7e9cc76fb47b3c35648795b8"
+  },
+  {
+    "path": "lib/team/server.ts",
+    "sha256": "65378d6fa0c6a9c392bbe9db4fb2b92cfd458b15b074c84495e0233c52c1a160"
+  },
+  {
+    "path": "lib/tickets/search.ts",
+    "sha256": "21c86b4078bc74b62704ed400010916bd470ebe2a12812cf6270b40cd2b5ce96"
+  },
+  {
+    "path": "lib/utils.ts",
+    "sha256": "74a147991a119f1c4cdc25a4d9b22713632fa32eb136e55ab6939b006d71b9d6"
+  },
+  {
+    "path": "lib/validators/import.ts",
+    "sha256": "97c67d7477ae6e738296242caf09f5f8a1e761f6e2e30a4b8c65d891d11c81c4"
+  },
+  {
+    "path": "lib/violations/access.ts",
+    "sha256": "73313b8ac08c7c2510cec310c89914c0e424fa61174890ae2143e6c6dd4a2e88"
+  },
+  {
+    "path": "lib/violations/catalog.ts",
+    "sha256": "7f2ff3e4b4610db375c787cbda4a9312ee5f1e11e4edb731367a38087e1224c7"
+  },
+  {
+    "path": "lib/violations/model.ts",
+    "sha256": "58a3339b009a1d4aa2c7ada5b03bd73762d4fcc9ca312a39c44e518df7a76b09"
+  },
+  {
+    "path": "lib/violations/photo.ts",
+    "sha256": "dab74d8ae85582ec3d3f1478bac41f444a9a02902e8bee6b390e5068f5207601"
+  },
+  {
+    "path": "lib/violations/privacy.ts",
+    "sha256": "ce191392cb9bfd20635d915d13d49073f96907127a70073c6a0983be68eb9909"
+  },
+  {
+    "path": "lib/violations/scan-document.ts",
+    "sha256": "21f58928db6a92fc24580494f10e525af89c5124f865d4f935f910e01cdd006e"
+  },
+  {
+    "path": "lib/wh/archive.ts",
+    "sha256": "393934c918a1b331182a8edd391a857ecf7799360c37d2f9e2a38614c4775834"
+  },
+  {
+    "path": "lib/wh/export.ts",
+    "sha256": "44288943e2c1a3fa89302616866da2bd1c4d29062e8dc6bee467d367a8cb02e3"
+  },
+  {
+    "path": "lib/wh/model.ts",
+    "sha256": "45deb9153223b7da92b7c4ebe9785f17cf2c719181b56edf060fa1a7fbd085f0"
+  },
+  {
+    "path": "lib/wh/seatalk-bot.ts",
+    "sha256": "0042dc413796db24452eafbc409764ce1b97f5385a45748d1d594cc24ca51a07"
+  },
+  {
+    "path": "lib/wh/seatalk-image.tsx",
+    "sha256": "6482a81269d1dea117680b2ebd890c6b44615951808fb016965844c9f09019ce"
+  },
+  {
+    "path": "lib/wh/seatalk-report.ts",
+    "sha256": "1d50a57a9efeb6c329a32d6c92080cafd9400979c7382c7fa19ae6c78936d63b"
+  },
+  {
+    "path": "lib/wh/seatalk-schedule.ts",
+    "sha256": "301e9de3ee1e56920729b9a5f02efbd461fa2d5a4a3a8b4d58e4d509318a843b"
+  },
+  {
+    "path": "lib/wh/seatalk-scheduler.ts",
+    "sha256": "65a55bbd225e87fdfc18bdc04f309f25161af6175fdf310e43c94ad64ffec1c0"
+  },
+  {
+    "path": "lib/wh/seatalk-send.ts",
+    "sha256": "3f274061f4167f7cde582f14d7df6dd8f4fddcef4fa2426155bf86a55fb7abdc"
+  },
+  {
+    "path": "lib/zone-builder/custom-zones.ts",
+    "sha256": "f0e7f3f5c711a74d5a4be880fe1b624cc05d394e698ae17796139f2d523006bf"
+  },
+  {
+    "path": "next.config.ts",
+    "sha256": "c62b749103c192eb0c8bec0bf2905f855c8a9fe447adddb8d5f8a23c42639c1b"
+  },
+  {
+    "path": "open-next.config.ts",
+    "sha256": "13adf7eb4ae72d4c97006a2c51a9895d3bb7d99c580c3efab0b0a5c4aa0c7782"
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "12e1789792b6b8c3a40bd7438ff8eb5b5cb169275f6164e9cbf52f22867892e5"
+  },
+  {
+    "path": "package.json",
+    "sha256": "2977405295119fd07a7d08330309a1bbed263780ab0fdfaa2998190ee3f5dd81"
+  },
+  {
+    "path": "postcss.config.mjs",
+    "sha256": "7b299d3d3b16699ddda397c0b2373b3af4f25f8fc9ccc9b3d9e64ef083bc1c21"
+  },
+  {
+    "path": "prisma/schema.prisma",
+    "sha256": "00004fed81d7d9502af6a999429c4de7a7db5f427e471f5dd5389c764e7842f1"
+  },
+  {
+    "path": "proxy.ts",
+    "sha256": "bf670d1bee80b8e60f0f20f056a3c80d7c3fa900a715461a352502e090caf0de"
+  },
+  {
+    "path": "public/bot/bot-1.jpg",
+    "sha256": "d4b01cd74a148a574a08f9b4931b357034886a33600fe7bd6872cc41081a22f6"
+  },
+  {
+    "path": "public/bot/bot-2.jpg",
+    "sha256": "92660173a3ee5644a46754fda158d1504010325cecb933563150f7c471ea55cc"
+  },
+  {
+    "path": "public/bot/bot-3.jpg",
+    "sha256": "e83d9873f8666f179c3da41aa945768cc1e038855caef432f3607a562ff693ef"
+  },
+  {
+    "path": "public/bot/nova-1.jpg",
+    "sha256": "d4b01cd74a148a574a08f9b4931b357034886a33600fe7bd6872cc41081a22f6"
+  },
+  {
+    "path": "public/bot/nova-2.jpg",
+    "sha256": "1653e44f1baed25bf26e8a49740cd612e57524c1a0e48f992961312ecebb46f4"
+  },
+  {
+    "path": "public/bot/nova-3.jpg",
+    "sha256": "031155866ebe7b2513be1b097ca28499abad6cc976ede5605ec296a276189cef"
+  },
+  {
+    "path": "public/bot/nova.jpg",
+    "sha256": "d4b01cd74a148a574a08f9b4931b357034886a33600fe7bd6872cc41081a22f6"
+  },
+  {
+    "path": "public/brand/sdd-ribbon-inverse.svg",
+    "sha256": "44513587e0039211b40f49f14fe985fe28443f7c0a1f242c48092c2e4be98246"
+  },
+  {
+    "path": "public/brand/sdd-ribbon.svg",
+    "sha256": "08251669e06cde896092d40819722ca9cd25eff928e9937192ce181de0286ccb"
+  },
+  {
+    "path": "public/data/hcm-legacy-wards.geojson",
+    "sha256": "480dcd1de44eeb120a25fa25ab46bc5e1fe294f6b4e23d1fa1f7ac50cb1fd339"
+  },
+  {
+    "path": "public/data/hcm-operating-regions.geojson",
+    "sha256": "e184f2ea5d9e951457c01fb53aa26d75fbb2afc6379663f4758dbde3b2965cda"
+  },
+  {
+    "path": "public/data/hoc-mon-hamlets-reference.geojson",
+    "sha256": "487ed635e0562024fa983f021a2e4db898d24d82ee289a8395005d5cb92f70d4"
+  },
+  {
+    "path": "public/design-preview/sidebar-options.html",
+    "sha256": "b799b0775ef0757c773e5f217b485ca2588e539f0e0dd8daa123223a40bac009"
+  },
+  {
+    "path": "public/file.svg",
+    "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4"
+  },
+  {
+    "path": "public/globe.svg",
+    "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+  },
+  {
+    "path": "public/models/tiny_face_detector_model-shard1",
+    "sha256": "b7503ce7df31039b1c43316a9b865cab6a70dd748cc602d3fa28b551503c3871"
+  },
+  {
+    "path": "public/models/tiny_face_detector_model-weights_manifest.json",
+    "sha256": "14c60659a31b6b7b1320077171b8f8adcb24ef0e62dde62ce603bcb49a1b49b5"
+  },
+  {
+    "path": "public/next.svg",
+    "sha256": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc"
+  },
+  {
+    "path": "public/templates/SDD_Quan_ly_tuyen.xlsx",
+    "sha256": "c097a3634cdb6ff19bb56b1a124a6efa8d3b7a512c837beb650471ae84bb8a17"
+  },
+  {
+    "path": "public/vercel.svg",
+    "sha256": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4"
+  },
+  {
+    "path": "public/window.svg",
+    "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1"
+  },
+  {
+    "path": "release/delivery-inventory-primary-candidate.sql",
+    "sha256": "750f8c17c1d3e6ee94fb7df4a08ca77056ccd4527224ca155c30137f7934660f"
+  },
+  {
+    "path": "release/delivery-inventory-primary-rollback.sql",
+    "sha256": "aa89e4ebd0b393fdfc8764038c95e4084d209de0ca5053889f3cc7d8fea987db"
+  },
+  {
+    "path": "release/delivery-inventory-producer.patch",
+    "sha256": "9d362a6b04fc270a1aa8574e5a375927206c0888bdd8138b30986e13079d646d"
+  },
+  {
+    "path": "release/delivery-inventory-producer/delivery_inventory_dual.py",
+    "sha256": "d8702c8e738fc468fd6abf2268e9836e36bf16edccb151dbdc8320be1cb7be74"
+  },
+  {
+    "path": "release/delivery-inventory-producer/source_job.py",
+    "sha256": "8bc07a7dc9836e950ce6a46cb2c8364e1b70b11ec2a4b853a48f7d44238b1b85"
+  },
+  {
+    "path": "release/delivery-inventory-protocol.mjs",
+    "sha256": "708ad83d30e16517014c9d26b145b1aa94be49421be7d8b257f979fc6bb19bbe"
+  },
+  {
+    "path": "release/delivery-inventory-serving-primary-candidate.sql",
+    "sha256": "66c40284a21a34e5536a4a283704cf4b519aa11859680adfa6f6d75267766df5"
+  },
+  {
+    "path": "release/delivery-inventory-serving-protocol.mjs",
+    "sha256": "fd23655fa106bb679188e5eb79492bb1e92360d8da85938b42d07cf550e56216"
+  },
+  {
+    "path": "release/delivery-received-baseline/components/lmhub-inventory/lmhub-inventory-model.ts.baseline",
+    "sha256": "e6f166f874ae7ff94b37596992ab4a6ee14b38f872e79b0fd421dbc03e32aac1"
+  },
+  {
+    "path": "release/delivery-received-overlays.json",
+    "sha256": "8aae8438a4c66e4a14764812d16d6c752d583aa5bd8ffd2f76850daa75ac4ab4"
+  },
+  {
+    "path": "release/linehaul-baseline/app/api/linehaul/eta/route.ts.baseline",
+    "sha256": "719d0cf73eec03b4bc10e9dae45fecfa03abddc95d6976a92c13f2831146fb4e"
+  },
+  {
+    "path": "release/linehaul-baseline/app/api/linehaul/route.ts.baseline",
+    "sha256": "32f5cdbfdacc3ce083c995e9f891f11200501755b8ec39047202db8d3d8465f3"
+  },
+  {
+    "path": "release/linehaul-baseline/app/api/linehaul/route/route.ts.baseline",
+    "sha256": "d9194d26f09761b552737b8343116b5000107c878ac044c7396db56410d25188"
+  },
+  {
+    "path": "release/linehaul-overlays.json",
+    "sha256": "96cc23a9046de1e1b05b710861c6c03a93d5b9a1752c9c50cc944c0da12793b0"
+  },
+  {
+    "path": "release/lost-read-baseline/lib/lost/list-server.ts.baseline",
+    "sha256": "114a5ddf212a2ae37d348e5dfac931ca8b15bc2b6a479a4fcbd31f0483b49496"
+  },
+  {
+    "path": "release/lost-read-overlays.json",
+    "sha256": "9ca5ac6f16cba12513419229c9e5973307cc875c1ca8cedcc622d1961740fb4e"
+  },
+  {
+    "path": "release/overnight-notes-baseline/app/api/overnight-holds/route.ts.baseline",
+    "sha256": "6b9be13fc291356728f7ba3cda197a7cca64278f19f7e80ac484fba76227031f"
+  },
+  {
+    "path": "release/overnight-notes-baseline/components/overnight-holds/overnight-holds-view.tsx.baseline",
+    "sha256": "50dfdb11aaf94be79c63d9ff63690141befd8d27fc8a1200199cc9c726f23f81"
+  },
+  {
+    "path": "release/overnight-notes-baseline/lib/overnight-holds/server.ts.baseline",
+    "sha256": "cc93000db2bae93d108da1141e19e9c94a6409ab38fd908e7401e65a690f886c"
+  },
+  {
+    "path": "release/overnight-notes-overlays.json",
+    "sha256": "dfcc64002f949dd701bc256511b881820b77710e114a1cac54d9d481328f53ae"
+  },
+  {
+    "path": "release/pickup-sync-overlays.json",
+    "sha256": "000afd1439690d64da89d534818daf54929188d6b5b0192dcd61c8cf63baedb2"
+  },
+  {
+    "path": "release/production-provenance.json",
+    "sha256": "dfe39fb0e61e9d141b521725b426b25306bc19fa78ca38074085d5a30077fdf3"
+  },
+  {
+    "path": "release/return-workspace-baseline/app/api/return-orders/route.ts.baseline",
+    "sha256": "a8d111684556d0bf5792f9ae1e4df5919a62a730dcfce5231543b89a54294439"
+  },
+  {
+    "path": "release/return-workspace-baseline/lib/return-orders/workspace-server.ts.baseline",
+    "sha256": "6277215f9c43edda1a8ceef23712b125b94fd16499f9e863747200c80a33b00e"
+  },
+  {
+    "path": "release/return-workspace-overlays.json",
+    "sha256": "bd98351c782786dbaae3cc1f42f9d33dd4787a6c7fb7588687276516ba8e1c86"
+  },
+  {
+    "path": "release/volume-export-baseline/components/volume/delivery-volume-dashboard.tsx.baseline",
+    "sha256": "56304385b98f411705ace95899c84b399545b9a13d003579030bc20fe8dcf537"
+  },
+  {
+    "path": "release/volume-export-baseline/components/volume/pickup-volume-dashboard.tsx.baseline",
+    "sha256": "dcc72addbb1421f702804a1488f8db13c6972ab30484d62d8872be1481a40350"
+  },
+  {
+    "path": "release/volume-export-baseline/components/volume/volume-comparison.tsx.baseline",
+    "sha256": "37d5f50eb9ec5a8b271fbcfc63d8cde2a7f974d924106c472280b376bd2a15ae"
+  },
+  {
+    "path": "release/volume-export-baseline/components/volume/volume-view.tsx.baseline",
+    "sha256": "a702fc3353df05354266b97f9f98a24df0ec0c62344f4fe06357c05afb0e6778"
+  },
+  {
+    "path": "release/volume-export-overlays.json",
+    "sha256": "ff7b6b211b2e7ebdf733fa0d7e5b12cede630124454e1268ccebb3c3c798cfed"
+  },
+  {
+    "path": "release/volume-mask-assets-manifest.json",
+    "sha256": "89507da446c5f7cc1bb21e79e21a1eed146b01d1dfbbd4d0a1fe74f44bace76c"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/0bs5rkbaq11wh.css",
+    "sha256": "94859c95f57a7b17ff36488283eb1942946b3c6b69b3b42819a2917d9172b4f4"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/0cz1d0mv5g_q7.js",
+    "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/0dmgggmhcw5g-.js",
+    "sha256": "50ee30d9f298c68dd6bfdd7b73b85d31e57399338f6a2e8fbafaaf12f918a22b"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/0f9nn59egdu42.js",
+    "sha256": "76c89d980bc7ca2d1a48a7be3211f77836c63010dc3e779f3e3fafbf2128f920"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/0iuw686pruoc7.js",
+    "sha256": "2616793a25d90545a762c977dc8a6837ca09bcc89f00b38d4f3c049b1c35db6b"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/0n8kzvw2z_6as.css",
+    "sha256": "da7ac3ed6ee938a9fa420c6708c055e65cb2dcde97b4b41ce96ecce95a295e52"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/0u2c9leoko84q.js",
+    "sha256": "89db0381805eaeb26a859f834aec7163d13e0f23edc345833bebab3339a8c9af"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/19rw_tmlu3kba.js",
+    "sha256": "85c6794f6e313cc0e79c6825540222ed7469a347d1a41ea69bc2ad762926ceda"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/19x3e_yxpg1mp.js",
+    "sha256": "0a30d05701af0b62de3a22fe5ba10eb065c89dab4f880380b6ec02629cbea77a"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/1ie_4_oumd995.css",
+    "sha256": "cde6081a6920c28e94a1c1a5c31b1163a5f4fa733a00040de806e71e738b7075"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/1p3u6bsh4j8vo.js",
+    "sha256": "63e0e246c514ed7da93b843da8caf148b16a392bd16735b1959147f12da385d6"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/1pnvq3gpqde6y.js",
+    "sha256": "b583488232f27ba1488ed08c9fa8b6294cd569cfdd4ae4f7fdb6c2b7b2569225"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/1zgmbervt4bfj.js",
+    "sha256": "f71868fdb0a4309b5a737952d1e04c476dfbaeb1f0cb41e129e9225b2024bcf9"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/23vk-5lwlm327.js",
+    "sha256": "6441ab15e378b25fbe54472313f97b802f61161cf57c197c704b1855fb6a7fee"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/29yuy0v1g0zok.js",
+    "sha256": "f0dbbafe8288e5a4f6c3e28fdd9397e35d0d46d0fd7ac303dfd94ad96635bbad"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/2pwf6nq6zup5v.js",
+    "sha256": "878eb6b212c29ed23946d1d6368fd0c2657e8d0d044d470601acd25191843a5d"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/2v7ex2elzskin.js",
+    "sha256": "46e75d69f160371c9f019c4c050b2bd045073a112465f3987becf1c4ac6543a0"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/328_watz9d_wu.js",
+    "sha256": "cca91c83c5c89cb95c7962495f80b191c4b722ba15263eab2a682ae96619ae31"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/38m77rss_gcpy.css",
+    "sha256": "06fc2bf59da337a517c6e1e1edbeb4a62cd2a08f8b1ff6a042ebc7f03b9bd160"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/3bcjztyeqd0qt.css",
+    "sha256": "fb88de0e56256acfa51c6f83a761649862580d70e7eec50aadc0156ba4777d55"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/3hc2oynluce-j.js",
+    "sha256": "2522564ac500f6022a4f8c24dd4ead20762945d348f9914bfbc154871fa9e0dd"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/3lbm-r_1xmrrq.js",
+    "sha256": "b441d4ae66005abf8111cf2635cc24f13cc7f0298fb915d980f022e9a155b275"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/3r_93_i5lfrec.js",
+    "sha256": "5c907265f6fbf11dc008bfb42b0960060b79eb3169ac18f5b1cc24c44e051b95"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/3tenp-yti7pfg.css",
+    "sha256": "e733d48a541c7d25e29619017b3cd16ee5e3b913e09db73e52280c7861530608"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/3wq0ta_azwl56.js",
+    "sha256": "5ef6123164a56b800a30aa38e3557bd5ec06a795538534255528ef56b3ec40c1"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/3z7eolnimfq0a.css",
+    "sha256": "1f16e8beb24886a44e24b313e4e00d14ce213cb857aa97b6d418b0546eac9d90"
+  },
+  {
+    "path": "release/volume-mask-assets/_next/static/chunks/turbopack-077hmtqrhcoji.js",
+    "sha256": "3f0ba0c36a0758d76b55b6717fd77e65f46ae1295bb22fa441476e1eb7854d51"
+  },
+  {
+    "path": "release/volume-mask-baseline/app/api/admin/rider-volume-mask/route.ts.baseline",
+    "sha256": "d2ac30941e92b68937978229a2ef48b3fd99989e36db59fe0f18d66698861d30"
+  },
+  {
+    "path": "release/volume-mask-baseline/components/admin/rider-mask-dialog.tsx.baseline",
+    "sha256": "b822c5cbc915fa8ec167a80a41963aa1e543d65471878be9f4681e49227355bf"
+  },
+  {
+    "path": "release/volume-mask-baseline/components/admin/rider-volume-mask-view.tsx.baseline",
+    "sha256": "6fbe87e4fbbf68168ee96567012f68f8df6f84b483e04e381dd3c1c4d29b41e7"
+  },
+  {
+    "path": "release/volume-mask-baseline/lib/rider-volume-mask/service.ts.baseline",
+    "sha256": "f39e57d7b399b1a767bc6c4fbebd763734eed9041a26682a142a350c069e49df"
+  },
+  {
+    "path": "release/volume-mask-overlays.json",
+    "sha256": "0ae82aff406b4b322191db340c01cd2a97b19450624f254a6ac8f81ac72e6853"
+  },
+  {
+    "path": "scripts/build-cloudflare.mjs",
+    "sha256": "04ac8e722abde1ef33f3203bbb2fecc9b826b7215af9176ac75df47a37c5d089"
+  },
+  {
+    "path": "scripts/opennext-windows.cjs",
+    "sha256": "c01dafd95d4eef95c6ae40f0e545e9b14a10da7fa41804ff4a26d4e400499e6f"
+  },
+  {
+    "path": "scripts/verify-production-provenance.cjs",
+    "sha256": "ed93e47bad158c5f3e872b21295941429c590026b3ae5c292ec9ce09ff9a4534"
+  },
+  {
+    "path": "tokens.css",
+    "sha256": "bf1dd67c947eb5cb4179735af2cf365e08de3addfd922f9adddc4d7fec47ac69"
+  },
+  {
+    "path": "tsconfig.json",
+    "sha256": "3d7861a4d989eaa0dda7508b553fce6d90f58053afb378d231cf5bf10790a55f"
+  },
+  {
+    "path": "types.ts",
+    "sha256": "329c9c7120501c48d565855abaf9161128d0b62f390cf4ef298955705d6798b7"
+  },
+  {
+    "path": "utils/cn.ts",
+    "sha256": "c0adf27efbfa148d5abcf99e860f8e3e6c8fc77a1f99e023c08ef4f12e6ece29"
+  },
+  {
+    "path": "wrangler.jsonc",
+    "sha256": "454a63203f8b30280db52ac6655d2b68a220d70e085382f760ea2cc0f9403239"
+  }
+]

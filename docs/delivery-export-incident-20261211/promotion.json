@@ -1,0 +1,18 @@
+{
+  "promoted_at": 1796977243.0331326,
+  "files": {
+    "sdd_data/delivery_export_metrics.py": "499cef2ea1f01ad5b6d202c1555eb750ef50c17da45d8644501ff8ec9a6b9e3e",
+    "sdd_data/spx_export.py": "f49afcdc9bd3f6ec3765d5e30deb18ef8355cd0cc427872324ef45d53c506fac",
+    "sdd_data/delivery_export_files.py": "460c64116ec0d5178e40249879c088ed923fef172f042b6a627117cefdb06461",
+    "sdd_data/delivery_received_source.py": "08950c6a7ad6f5a0c42b2a276a7b63d716455c1a548dd8ad72eb79dbc362a564",
+    "sdd_data/source_job.py": "cc6b55b815c5be6af042683a3fb4ae86c30ae0baddbac77d1e7a299d35b8f563"
+  },
+  "config_sha256": "0e8f9f058c7c66c453f2ef5d867cff4d554384969fff668c7017a03a5bf53c77",
+  "collection_mode": "canonical_local_windows",
+  "previous_mode": "api_windows",
+  "active_delivery_jobs": 0,
+  "latest_recorded_retry_at": 1796977109.4010837,
+  "daemon_restarted": false,
+  "web_deployed": false,
+  "schedule_changed": false
+}

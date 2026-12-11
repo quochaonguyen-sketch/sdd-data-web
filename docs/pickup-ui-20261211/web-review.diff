@@ -1,0 +1,92 @@
+--- app/api/data-sources/route.ts
++++ app/api/data-sources/route.ts
+@@ -3,6 +3,10 @@
+ import { getCurrentUserContext } from "@/lib/auth/current-user";
+ import { createAdminClient } from "@/lib/supabase/admin";
+ import { DATA_SOURCES, sourceAllowed, sourceAction,canViewSource } from "@/lib/data-sources/catalog";
++import {readPickupSync} from '@/lib/data-sources/pickup-sync-server';
++
++export const dynamic='force-dynamic';
++export const revalidate=0;
+ 
+ export async function GET() {
+   const context = await getCurrentUserContext().catch(() => null);
+@@ -12,11 +16,14 @@
+   const db=createAdminClient(), ids=sources.map(s=>s.id);
+   const [settings,jobs,workers]=await Promise.all([
+     db.from("data_source_settings").select("*").in("source_id",ids),
+-    db.from("data_source_jobs").select("id,source_id,report_date,status,phase,requested_at,started_at,finished_at,message,events,worker_id").in("source_id",ids).order("requested_at",{ascending:false}).limit(100),
++    db.from("data_source_jobs").select("id,source_id,report_date,status,phase,requested_at,started_at,finished_at,message,events,worker_id,retry_not_before,lease_until").in("source_id",ids).order("requested_at",{ascending:false}).limit(100),
+     db.from("data_source_workers").select("id,hostname,version,concurrency,last_seen_at").order("last_seen_at",{ascending:false}).limit(10),
+   ]);
+   if(settings.error||jobs.error||workers.error) return NextResponse.json({error:"Chưa tải được bảng điều khiển worker. Kiểm tra cấu hình máy chủ."},{status:503});
+-  return NextResponse.json({sources,settings:settings.data,jobs:jobs.data,workers:workers.data,canControl:sources.some(source=>source.canControl),serverTime:new Date().toISOString()},{headers:{"Cache-Control":"private, no-store"}});
++  const pickup=jobs.data?.find(j=>j.source_id==='pickup_inventory'&&['QUEUED','RUNNING'].includes(j.status));
++  const sync=pickup?await readPickupSync(db,pickup.id):undefined;
++  const visibleJobs=jobs.data?.map(j=>j.id===pickup?.id?{...j,sync}:j);
++  return NextResponse.json({sources,settings:settings.data,jobs:visibleJobs,workers:workers.data,canControl:sources.some(source=>source.canControl),viewerRole:context.profile.role,serverTime:new Date().toISOString()},{headers:{"Cache-Control":"private, no-store","X-SDD-Pickup-Sync":"pickup-sync-v1"}});
+ }
+ 
+ export async function POST(request:Request) {
+--- components/data-sources/data-sources-view.tsx
++++ components/data-sources/data-sources-view.tsx
+@@ -1,6 +1,7 @@
+ "use client";
+ import Link from "next/link";
+-import { useCallback, useEffect, useState } from "react";
++import { useCallback, useEffect, useRef, useState } from "react";
++import {pickupSyncDisplay,type PickupSync} from '@/lib/data-sources/pickup-sync';
+ import { Play, Square, Server, RefreshCw, ArrowUpRight, Clock3, Loader2, CheckCircle2, CircleAlert, Layers3, History, Search, KeyRound, ChevronDown } from "lucide-react";
+ import { DATA_SOURCES, vietnamDay, type DataSourceId } from "@/lib/data-sources/catalog";
+ import { jobDurationMs, sourceFailureRate } from "@/lib/data-sources/metrics";
+@@ -8,7 +9,7 @@
+ import { SpxSession } from "./spx-session";
+ import "./data-sources.css";
+ 
+-type Job={id:string;source_id:DataSourceId;report_date:string;status:string;phase:string;message:string;requested_at:string;started_at:string|null;finished_at:string|null;events:{at:string;message:string}[]};
++type Job={id:string;source_id:DataSourceId;report_date:string;status:string;phase:string;message:string;requested_at:string;started_at:string|null;finished_at:string|null;events:{at:string;message:string}[];sync?:PickupSync};
+ type Setting=SourceScheduleSetting;
+ type Worker={id:string;hostname:string;concurrency:number;last_seen_at:string};
+ type State={sources:Array<typeof DATA_SOURCES[number]&{canControl:boolean}>;settings:Setting[];jobs:Job[];workers:Worker[];serverTime:string;canControl:boolean};
+@@ -25,9 +26,11 @@
+   const [query,setQuery]=useState(''),[filter,setFilter]=useState<'all'|'running'|'failed'>('all'),[sessionLoaded,setSessionLoaded]=useState(false);
+   const [sessionOpen,setSessionOpen]=useState(false);
+   const pollMs=state?.jobs.some(active)?5000:30000;
++  const latestRequest=useRef(0);
+   const load=useCallback(async(signal?:AbortSignal)=>{
+-    try{const response=await fetch("/api/data-sources",{cache:"no-store",signal});const body=await response.json();if(!response.ok)throw new Error(body.error);setState(body);setError("");}
+-    catch(e){if(!(e instanceof Error&&e.name==="AbortError"))setError(e instanceof Error?e.message:"Không tải được dữ liệu");}
++    const request=++latestRequest.current;
++    try{const response=await fetch("/api/data-sources",{cache:"no-store",signal});const body=await response.json();if(request!==latestRequest.current||signal?.aborted)return;if(!response.ok)throw new Error(body.error);setState(body);setError("");}
++    catch(e){if(request===latestRequest.current&&!(e instanceof Error&&e.name==="AbortError"))setError(e instanceof Error?e.message:"Không tải được dữ liệu");}
+   },[]);
+   useEffect(()=>{
+     const controller=new AbortController();
+@@ -38,8 +41,8 @@
+     const controller=new AbortController();
+     const poll=()=>{if(!document.hidden)void load(controller.signal);};
+     const interval=setInterval(poll,pollMs);
+-    document.addEventListener("visibilitychange",poll);
+-    return()=>{controller.abort();clearInterval(interval);document.removeEventListener("visibilitychange",poll);};
++    document.addEventListener("visibilitychange",poll);window.addEventListener('focus',poll);
++    return()=>{controller.abort();clearInterval(interval);document.removeEventListener("visibilitychange",poll);window.removeEventListener('focus',poll);};
+   },[load,pollMs]);
+   async function command(source:DataSourceId,action:string,extra:object={}){
+     if(busy)return;setBusy(source);setNotice("");
+@@ -67,12 +70,13 @@
+       const setting=state.settings.find(s=>s.source_id===source.id),job=state.jobs.find(j=>j.source_id===source.id&&active(j))??state.jobs.find(j=>j.source_id===source.id),running=job&&active(job);
+       const tone=job?.status==="FAILED"?"error":running?"running":job?.status==="SUCCEEDED"?"success":"idle";
+       const StatusIcon=tone==="success"?CheckCircle2:tone==="error"?CircleAlert:running?Loader2:Clock3;
+-      const elapsed=jobDurationMs(job,state.serverTime),failures=sourceFailureRate(state.jobs,source.id);
++      const elapsed=jobDurationMs(job,state.serverTime),failures=sourceFailureRate(state.jobs,source.id),syncDisplay=job?pickupSyncDisplay(job):null;
+       return <section key={source.id} className="ds-source-card" style={{"--source-accent":source.color} as React.CSSProperties} aria-label={source.name}>
+         <div className="ds-card-main">
+           <div className="ds-card-heading"><span className="ds-source-icon"><Layers3 size={18} aria-hidden="true"/></span><div className="ds-source-title"><h3>{source.name}</h3><p className="ds-source-description" title={source.description}>{source.description}</p></div><Link href={source.href} aria-label={`Mở ${source.name}`} className="ds-open-link"><ArrowUpRight size={17} aria-hidden="true"/></Link></div>
+-          <div className="ds-status-cell"><div className={`ds-job-status is-${tone}`}><StatusIcon size={15} className={running?"animate-spin":undefined} aria-hidden="true"/><strong>{job?labels[job.status]:"Sẵn sàng"}{job?.phase==="publishing"&&" · Đang ghi"}</strong><span>{job?.finished_at?time(job.finished_at):running?"Đang xử lý":""}</span></div>
+-          <p className="ds-job-message">{job?.message??"Chưa có lượt chạy. Bắt đầu khi bạn sẵn sàng."}</p>
++          <div className="ds-status-cell"><div className={`ds-job-status is-${tone}`}><StatusIcon size={15} className={running?"animate-spin":undefined} aria-hidden="true"/><strong>{job?(syncDisplay?.label??labels[job.status]):"Sẵn sàng"}{!syncDisplay&&job?.phase==="publishing"&&" · Đang ghi"}</strong><span>{job?.finished_at?time(job.finished_at):running?"Đang xử lý":""}</span></div>
++          <p className="ds-job-message">{syncDisplay?.message??job?.message??"Chưa có lượt chạy. Bắt đầu khi bạn sẵn sàng."}</p>
++          {syncDisplay&&job?.sync&&<div className="space-y-1 text-xs text-blue-700" aria-live="polite">{syncDisplay.percent!==null&&<progress className="w-full accent-blue-600" aria-label="Tiến độ chuyển dữ liệu Cloudflare" max={100} value={syncDisplay.percent}/>}<p>Cập nhật {time(job.sync.checkedAt)} · Lượt {job.id.slice(0,8)}{job.sync.seq!==undefined&&` · #${job.sync.seq}`}</p></div>}
+           <div className="ds-job-history">{job?<button type="button" onClick={()=>setSelected(job.id)}><History size={14} aria-hidden="true"/>Nhật ký</button>:<span>Chưa có nhật ký</span>}</div></div>
+           <dl className="ds-source-metrics">
+             <div><dt>{running?"Đã chạy":"Thời gian chạy"}</dt><dd>{duration(elapsed)}</dd></div>

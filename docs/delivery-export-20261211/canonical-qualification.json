@@ -1,0 +1,37 @@
+{
+  "checked_at": 1796972153.6185312,
+  "task_id": 26135287,
+  "publication_calls": 0,
+  "part_cap_evidence": "Owner supplied Delivery export file maximum10000 data rows; not inferred unlimited from metadata0",
+  "transport": {
+    "http": 200,
+    "declared_content_length": "318014",
+    "downloaded_bytes": 318014,
+    "content_type": "text/csv; charset=utf-8",
+    "content_encoding": null,
+    "storage_host": "sdown-ws-vn.file.susercontent.com",
+    "same_sha256_as_checkpoint": true
+  },
+  "proof": {
+    "task_id": 26135287,
+    "physical_rows": 776,
+    "unique_rows": 776,
+    "parts": 1,
+    "part_cap": 10000,
+    "exact_cap_reached": false,
+    "sha256": "fa64b9a1e1224752c84b33354b1886120a2eeb9f9efe010d4abd686265550b8b",
+    "proof": "successful exact-scope export, all parts/records parsed, below owner-supplied physical row cap",
+    "independent_server_count_available": false,
+    "file_record_limit_zero_treated_as_unlimited": false,
+    "source_time_basis": "Received Time",
+    "source_export_created_at": 1796971614,
+    "source_export_updated_at": 1796971623
+  },
+  "condition_sha256": "8b5298581638037449b7ddd3005675da09b9ee6613488be3a5e8f73926c71237",
+  "header_count": 53,
+  "csv_terminal_newline": true,
+  "created_null": 776,
+  "kg_valid": 776,
+  "task_file_record_limit": 0,
+  "qualified": true
+}

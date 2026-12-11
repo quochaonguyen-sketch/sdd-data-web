@@ -1,0 +1,16 @@
+{
+  "python": {
+    "command": "python -m unittest tests.test_delivery_export_incident tests.test_delivery_received_source tests.test_delivery_export_files tests.test_delivery_export_ten_windows tests.test_delivery_export tests.test_delivery_inventory tests.test_source_worker tests.test_source_retry tests.test_source_control tests.test_pickup_export tests.test_pickup_inventory -q",
+    "candidate_tests": 124,
+    "promoted_tests": 124,
+    "exit_code": 0
+  },
+  "node": {
+    "command": "node --test tests/delivery-export-weight-roundtrip.test.mjs",
+    "tests": 1,
+    "exit_code": 0
+  },
+  "reader_model_sha256": "085631d0785ce3e36df736d65a3a5428492c858cd4734027a3de5421b6ef951a",
+  "reader_matches_previously_deployed_isolated_stage": true,
+  "actual_browser_paint_instrumented": false
+}

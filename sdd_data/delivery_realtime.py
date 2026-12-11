@@ -140,8 +140,19 @@ def sync_once(settings, *, root=ROOT, dry_run=False):
             try:
                 if not control.rpc('begin_data_source_publish', p_job=job['id'], p_worker=job['worker_id']):
                     raise RuntimeError('Không còn quyền ghi Delivery realtime.')
-                count = control.rpc('publish_central_delivery_realtime', p_job=job['id'],
-                                    p_worker=job['worker_id'], p_rows=rows, p_at=stamp.isoformat())
+                if (Path(root) / 'data' / 'delivery-dual.enabled').exists():
+                    from types import SimpleNamespace
+                    from .delivery_dual import DeliveryJournal, publish_delivery
+                    journal = DeliveryJournal(root)
+                    try:
+                        boundary = SimpleNamespace(job=job['id'], worker=job['worker_id'], control=control, begin=lambda: None)
+                        receipt = publish_delivery(boundary, journal, lambda: (rows, stamp))
+                        count = receipt['result']
+                    finally:
+                        journal.close()
+                else:
+                    count = control.rpc('publish_central_delivery_realtime', p_job=job['id'],
+                                        p_worker=job['worker_id'], p_rows=rows, p_at=stamp.isoformat())
             except BaseException:
                 control.rpc('finish_data_source_job', p_job=job['id'], p_worker=job['worker_id'], p_status='FAILED')
                 raise

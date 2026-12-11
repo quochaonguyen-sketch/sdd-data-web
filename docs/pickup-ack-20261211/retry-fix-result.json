@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-11T08:40:04.722Z",
+  "tests": [
+    "no_source_receipt_denies_success",
+    "pending_target_keeps_same_job_queued_and_bounds_poll_to_60_seconds_after_many_retries",
+    "complete_without_cloudflare_ack_still_queued",
+    "both_receipts_delegate_existing_success_path"
+  ],
+  "production_business_fixture_writes": 0,
+  "before_sha256": "e5044581e70f8e71f009024973349ba1a5c29dec6889eaa1da37e2c7a5f19456",
+  "after_sha256": "c9d9ba3119ea524d3c3a3a341d97707efd1c5276c3007b88a65226055f106dfb",
+  "isolated_test_cleanup_verified": true,
+  "applied": true
+}

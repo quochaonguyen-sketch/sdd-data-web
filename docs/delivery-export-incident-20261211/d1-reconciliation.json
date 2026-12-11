@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-11T08:25:47.444Z",
+  "expected_snapshot": "1e91d0f0-36f9-4425-9629-c3012c8f57a3",
+  "head": {
+    "snapshot_id": "1e91d0f0-36f9-4425-9629-c3012c8f57a3",
+    "snapshot_at": "2026-12-11T08:22:35.224Z",
+    "order_count": 7640
+  },
+  "read_only": true,
+  "ready": true,
+  "rows": 7640,
+  "unique": 7640,
+  "missing": 0,
+  "extra": 0,
+  "field_mismatches": 0,
+  "report_date_checked_from_received_utc7": true,
+  "ui_model_rows": 7640,
+  "ui_weight_matches_input": true,
+  "kg_is_exact_string": true,
+  "all_passed": true
+}

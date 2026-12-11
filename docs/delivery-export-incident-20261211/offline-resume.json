@@ -1,0 +1,12 @@
+{
+  "real_checkpoint_copy": true,
+  "source_job": "1e91d0f0-36f9-4425-9629-c3012c8f57a3",
+  "rows": 7640,
+  "same_records": true,
+  "network_calls": 0,
+  "resumed_windows": 10,
+  "local_fetch_callbacks": 0,
+  "actual_existing_task_ids": 1,
+  "seconds_local_only": 0.438,
+  "not_e2e": true
+}

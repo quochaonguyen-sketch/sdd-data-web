@@ -1,0 +1,247 @@
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 67ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+WARN OpenNext is not fully compatible with Windows.
+WARN For optimal performance, it is recommended to use Windows Subsystem for Linux (WSL).
+WARN While OpenNext may function on Windows, it could encounter unpredictable failures during runtime.
+App directory: C:\Users\SPXVN19681\AppData\Local\Temp\sdd-delivery-weight-web-20261211
+Next.js version : 16.4.6
+@opennextjs/cloudflare version: 1.20.18
+@opennextjs/aws version: 4.2.0
+workerd compatibility_date: 2026-11-21
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+
+> rider-ops-kv123456-lite@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 37ms
+- Experiments (use with caution):
+  ⨯ turbopackFileSystemCacheForDev
+
+  Creating an optimized production build ...
+(node:3532) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:3880) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18036) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✓ Compiled successfully in 21.0s
+  Running TypeScript ...
+  Finished TypeScript in 24.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/135) ...
+  Generating static pages using 7 workers (33/135) 
+  Generating static pages using 7 workers (67/135) 
+  Generating static pages using 7 workers (101/135) 
+✓ Generating static pages using 7 workers (135/135) in 566ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /admin/rider-volume-mask
+├ ƒ /api/activity
+├ ƒ /api/admin/activity
+├ ƒ /api/admin/members
+├ ƒ /api/admin/rider-volume-mask
+├ ƒ /api/admin/role-permissions
+├ ƒ /api/ai/analysis
+├ ƒ /api/ai/briefing
+├ ƒ /api/ai/chat
+├ ƒ /api/ai/connection
+├ ƒ /api/ai/hub-risk
+├ ƒ /api/ai/memory
+├ ƒ /api/attendance/riders/[id]
+├ ƒ /api/attendance/schedule
+├ ƒ /api/attendance/schedule/google-sheet
+├ ƒ /api/attendance/schedule/google-webhook
+├ ƒ /api/attendance/schedule/import
+├ ƒ /api/attendance/schedule/off-review
+├ ƒ /api/attendance/schedule/reconcile
+├ ƒ /api/attendance/schedule/sync
+├ ƒ /api/auth/login
+├ ƒ /api/backlog-history
+├ ƒ /api/dashboard/district-onhold
+├ ƒ /api/dashboard/failed-leaders
+├ ƒ /api/dashboard/hub-sheet
+├ ƒ /api/dashboard/oh-riders
+├ ƒ /api/dashboard/operations
+├ ƒ /api/dashboard/return-overdue
+├ ƒ /api/dashboard/rider-no-orders
+├ ƒ /api/dashboard/volume
+├ ƒ /api/data-sources
+├ ƒ /api/data-sources/session
+├ ƒ /api/driver-performance
+├ ƒ /api/feedback
+├ ƒ /api/feedback-notifications/[id]/read
+├ ƒ /api/feedback/[id]
+├ ƒ /api/geocode
+├ ƒ /api/gpt/rider-ops/overview
+├ ƒ /api/gpt/rider-ops/rider-realtime
+├ ƒ /api/gpt/rider-ops/riders
+├ ƒ /api/import/attendance
+├ ƒ /api/import/delivery-volume
+├ ƒ /api/import/pickup-assignments
+├ ƒ /api/import/pickup-volume
+├ ƒ /api/import/riders
+├ ƒ /api/inventory-delivery
+├ ƒ /api/linehaul
+├ ƒ /api/linehaul/eta
+├ ƒ /api/linehaul/route
+├ ƒ /api/lmhub-inventory/refresh
+├ ○ /api/locations/hcm
+├ ƒ /api/lost
+├ ƒ /api/morning-delivery
+├ ƒ /api/morning-delivery/default-routes
+├ ƒ /api/morning-delivery/export
+├ ƒ /api/notes
+├ ƒ /api/notes/[id]
+├ ƒ /api/onhold
+├ ƒ /api/onhold/orders
+├ ƒ /api/operations-sheet
+├ ƒ /api/overnight-holds
+├ ƒ /api/overnight-holds/capture
+├ ƒ /api/overnight-holds/sync
+├ ƒ /api/pickup-inventory
+├ ƒ /api/pickup-points
+├ ƒ /api/pickup-points/ado
+├ ƒ /api/pickup-realtime
+├ ƒ /api/pickup-realtime/cot-snapshots
+├ ƒ /api/pickup-realtime/onhold-snapshots
+├ ƒ /api/pickup-replacements
+├ ƒ /api/product-updates
+├ ƒ /api/product-updates/[id]/read
+├ ƒ /api/public/off-requests
+├ ƒ /api/realtime-delivery
+├ ƒ /api/return-orders
+├ ƒ /api/return-orders/assign
+├ ƒ /api/return-orders/assign-batch
+├ ƒ /api/return-orders/handover
+├ ƒ /api/return-orders/lookup
+├ ƒ /api/riders
+├ ƒ /api/riders/[id]/avatar
+├ ƒ /api/riders/[id]/performance
+├ ƒ /api/riders/churn
+├ ƒ /api/riders/hiring
+├ ƒ /api/riders/import
+├ ƒ /api/riders/sheet-sync
+├ ƒ /api/riders/template
+├ ƒ /api/riders/thi-cong-plan
+├ ƒ /api/riders/thi-cong-plan/write
+├ ƒ /api/team
+├ ƒ /api/team/import
+├ ƒ /api/team/planning
+├ ƒ /api/violations
+├ ƒ /api/violations/[id]/evidence
+├ ƒ /api/violations/[id]/history
+├ ƒ /api/violations/[id]/photos
+├ ƒ /api/violations/drive-content
+├ ƒ /api/web-vitals
+├ ƒ /api/wh-dashboard
+├ ƒ /api/wh-dashboard/seatalk
+├ ƒ /api/zones/plan
+├ ƒ /api/zones/volume
+├ ƒ /auth/callback
+├ ƒ /backlog-history
+├ ƒ /dashboard
+├ ƒ /data-sources
+├ ƒ /feedback
+├ ƒ /imports
+├ ƒ /inventory-delivery
+├ ƒ /linehaul
+├ ƒ /lmhub-inventory
+├ ƒ /login
+├ ƒ /lost
+├ ○ /morning-delivery
+├ ƒ /notes
+├ ƒ /off-registration
+├ ƒ /onhold
+├ ƒ /overnight-holds
+├ ƒ /performance
+├ ƒ /pickup-daily-report
+├ ƒ /pickup-management
+├ ƒ /pickup-onhold-snapshots
+├ ƒ /pickup-realtime
+├ ƒ /policy-center
+├ ƒ /policy-center/document
+├ ƒ /realtime-dashboard
+├ ƒ /return-orders
+├ ƒ /riders
+├ ƒ /riders/[id]/performance
+├ ƒ /riders/churn
+├ ƒ /role-permissions
+├ ƒ /route-sheet
+├ ƒ /settings
+├ ƒ /site-health
+├ ƒ /team
+├ ƒ /team/off-review
+├ ƒ /team/rider-schedule
+├ ƒ /team/rider-schedule/[id]
+├ ƒ /ticket-management
+├ ƒ /user-activity
+├ ƒ /violations
+├ ƒ /violations/overview
+├ ƒ /violations/scan
+├ ƒ /volume
+├ ƒ /volume/delivery
+├ ƒ /volume/pickup
+├ ƒ /volume/pickup/routes
+├ ƒ /wh-dashboard
+├ ƒ /zone-builder
+└ ƒ /zones
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+WARN Node.js middleware support is experimental in cloudflare, and not officially maintained by OpenNext maintainers. Use at your own risk.
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling Node.js middleware...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 5.482s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+▲ [WARNING] Comparison with -0 using the "===" operator will also match 0 [equals-negative-zero]
+
+    .open-next/server-functions/default/.next/server/chunks/ssr/[root-of-the-server]__0y-zxnx5aqeqc._.js:1:299058:
+      1 │ ....unsigned){if(h<0)h+=e;else if(-0===h)return 0}return h}}b.expor...
+        ╵                                   ~~
+
+  Floating-point equality is defined such that 0 and -0 are equal, so "x === -0" returns true for both 0 and -0. You need to use "Object.is(x, -0)" instead to test for -0.
+
+[35mWorker saved in `.open-next\worker.js` 🚀
+[0m
+OpenNext build complete.
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 212ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+

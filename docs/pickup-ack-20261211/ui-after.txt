@@ -1,0 +1,32 @@
+﻿page: a52c7839-744e-48b5-8d2f-7b0426fc89d6
+SDD Operations | Khu vực 1–5 — https://sdd-performance-project.sdd-ops-quochao.workers.dev/data-sources
+- region "Tồn Pickup" [ref=e16]
+  - heading "Tồn Pickup" [level=3, ref=e46]
+  - paragraph
+    - StaticText "Assigned và Created chưa gán trong kỳ"
+  - link "Mở Tồn Pickup" [ref=e47]
+  - strong
+    - StaticText "Thành công"
+  - StaticText "15:41:28 11/12/2026"
+  - paragraph
+    - StaticText "Đồng bộ thành công"
+  - button "Nhật ký" [ref=e48] hint="icon:lucide-history"
+  - DescriptionList
+    - term "Thời gian chạy"
+    - definition
+      - StaticText "2.120 ms"
+    - term "Tỷ lệ fail"
+    - definition
+      - StaticText "0%"
+    - term "Thất bại / lượt hoàn tất"
+    - definition
+      - StaticText "0/9"
+  - StaticText "Dữ liệu hiện tại"
+  - button "Chạy ngay" [ref=e49] hint="icon:lucide-play"
+  - button "Dừng" [disabled, ref=e50] hint="icon:lucide-square"
+  - group
+    - DisclosureTriangle "Lịch tự động Đang bật Mỗi 30 phút" [expanded=false]
+      - strong
+        - StaticText "Lịch tự động"
+        - StaticText "Đang bật"
+      - StaticText "Mỗi 30 phút"

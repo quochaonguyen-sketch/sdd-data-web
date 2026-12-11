@@ -1,0 +1,22 @@
+{
+  "captured_at": "2026-12-11T06:34:06.252Z",
+  "target_host": "pfqqxaflhefprilkotlu.supabase.co",
+  "routines": [
+    {
+      "signature": "publish_sdd_delivery_inventory(uuid,text,text,timestamp with time zone,jsonb,text[])",
+      "sha256": "dd37b2b1c58c9b1168d681acbb91846e98782d4d5a51d1f2bb4f27529f83623c"
+    },
+    {
+      "signature": "read_delivery_backlog_live(text)",
+      "sha256": "c38b0effc00abcc8958a204fcb5438cd018f6e2c9dac07e0a0d0abbba9c476f2"
+    },
+    {
+      "signature": "publish_sdd_delivery_compact(uuid,text,text,timestamp with time zone,jsonb,jsonb,text[],boolean)",
+      "sha256": "022fec1c33d30f484cc93ea209695f8ae462494e59503efec494d775c115ab72"
+    }
+  ],
+  "reader_before_sha256": "5f39980cab6e4e0ac3ab012411d2f2cf67eeed88fad944b98711796d11a05a3a",
+  "applied": false,
+  "authority_changed": false,
+  "sql_test_executed": false
+}

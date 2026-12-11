@@ -134,7 +134,7 @@ def inventory_cot(kind, received):
     return f"{day.isoformat()} COT {cot}"
 
 
-def build_inventory(orders, mapping, areas, ward_catalog=None):
+def build_inventory(orders, mapping, areas, ward_catalog=None, *, export_received_time=False):
     stats = Counter(input=len(orders))
     rows, seen, unmapped_zones = [], set(), Counter()
     ward_catalog = ward_catalog or {}
@@ -158,10 +158,14 @@ def build_inventory(orders, mapping, areas, ward_catalog=None):
         if assigned:
             stats["assigned_skipped"] += 1
             continue
-        received = as_datetime(order.get("current_station_received_time") or order.get("receive_time") or order.get("received_time"))
+        received = as_datetime(order.get("received_time")) if export_received_time else as_datetime(order.get("current_station_received_time") or order.get("receive_time") or order.get("received_time"))
         created = as_datetime(order.get("create_time") or order.get("ctime") or order.get("createTime"))
-        if not received or not created:
+        if not received or (not export_received_time and not created):
             raise ValueError("Tồn Delivery thiếu thời gian tạo/nhận hợp lệ; chưa ghi web.")
+        input_weight_kg = None
+        if export_received_time:
+            from .delivery_export_files import weight_kg
+            input_weight_kg = weight_kg(order.get('input_weight_kg'))
         zone = next((str(order[key]).strip() for key in ("zone_id", "receiver_zone_id", "buyer_zone_id") if order.get(key)), "")
         ward_name = (order.get("receiver_ward_name") or order.get("buyer_ward_name")
                      or order.get("lowest_buyer_address_name") or order.get("ward_name")
@@ -205,10 +209,12 @@ def build_inventory(orders, mapping, areas, ward_catalog=None):
             stats["outside_scope"] += 1
             continue
         kind = "WH" if "warehouse" in str(order.get("pickup_station_name") or "").casefold() else "MP"
-        rows.append({"shipment_id": sid, "create_time": created.isoformat(), "received_time": received.isoformat(),
+        rows.append({"shipment_id": sid, "create_time": created.isoformat() if created else None, "received_time": received.isoformat(),
                      "report_date": received.date().isoformat(), "ward": info.get("old_ward") or info.get("ward") or "",
                      "district": info.get("district") or "", "area": info["area"], "zone_id": zone,
                      "status": "LMHub_Received", "order_type": kind, "cot_group": inventory_cot(kind, received)})
+        if export_received_time:
+            rows[-1]['input_weight_kg'] = input_weight_kg
     stats["included"] = len(rows)
     return rows, {**dict(stats), "unmapped_zones": dict(unmapped_zones)}
 
@@ -266,13 +272,29 @@ def compact_inventory_payload(payload):
             indices[group] = len(groups)
             groups.append(group)
         records.append([row.get("shipment_id"),row.get("create_time"),row.get("received_time"),indices[group]])
+        if 'input_weight_kg' in row:
+            from .delivery_export_files import weight_kg
+            value=row.get('input_weight_kg')
+            records[-1].append(weight_kg(str(value)) if value is not None else None)
     return {**{key:value for key,value in payload.items() if key not in ("p_rows","p_complete")},
             "p_records":records,"p_groups":groups,"p_complete":payload.get("p_complete",False)}
 
 
-def prepare_inventory(settings, *, lookback_days=14, root, stop_event=None, mapping_csv=None, orders=None):
+def prepare_inventory(settings, *, lookback_days=14, root, stop_event=None, mapping_csv=None, orders=None, export_options=None, export_received_time=False, publication_job_id=None):
     if not 1 <= lookback_days <= 90:
         raise ValueError("Lookback tồn Delivery phải từ 1 đến 90 ngày.")
+    if orders is None and export_options is None:
+        from .delivery_received_source import received_export_config,prepare_received_inventory
+        if received_export_config(root) is not None:
+            return prepare_received_inventory(settings,root=root,publication_job_id=publication_job_id,lookback_days=lookback_days,stop_event=stop_event)
+    if export_received_time and orders is None:
+        raise ValueError('Received Time export path requires independently qualified normalized file records; tracking fallback is forbidden')
+    export_reader = False
+    if export_options is not None:
+        from .delivery_export_source import select_inventory_reader, validate_inventory_export_window
+        export_reader = select_inventory_reader(export_options, station_id=settings.station_id) == 'export'
+        if export_reader:
+            validate_inventory_export_window(export_options, lookback_days)
     source_complete = False
     started = clock.perf_counter()
     fetch_ms, fetch_stats = 0, {}
@@ -281,20 +303,26 @@ def prepare_inventory(settings, *, lookback_days=14, root, stop_event=None, mapp
         coverage_future = io_pool.submit(load_coverage, settings, mapping_csv, cache_dir=Path(root) / 'data')
         ward_future = io_pool.submit(load_seller_wards, settings) if orders is None else None
         if orders is None:
-            client = InventoryClient(replace(settings, inventory_workers=min(8, settings.delivery_workers)), stop_event)
-            try:
-                orders = client.fetch_inventory(lookback_days, cache_path=Path(root)/"data"/"delivery-window-plan.json")
-                source_complete = getattr(client, "source_complete", False) is True
+            if export_reader:
+                from .delivery_export_source import read_export_inventory
+                orders, fetch_stats = read_export_inventory(settings, root=root, options=export_options, stop_event=stop_event)
+                source_complete = fetch_stats.get('source_complete') is True
                 fetch_ms = round((clock.perf_counter()-started)*1000)
-                fetch_stats = getattr(client,"fetch_stats",{})
-            finally:
-                client.close()
+            else:
+                client = InventoryClient(replace(settings, inventory_workers=min(8, settings.delivery_workers)), stop_event)
+                try:
+                    orders = client.fetch_inventory(lookback_days, cache_path=Path(root)/"data"/"delivery-window-plan.json")
+                    source_complete = getattr(client, "source_complete", False) is True
+                    fetch_ms = round((clock.perf_counter()-started)*1000)
+                    fetch_stats = getattr(client,"fetch_stats",{})
+                finally:
+                    client.close()
         mapping = coverage_future.result()
         ward_catalog = ward_future.result() if ward_future else {}
     if not isinstance(orders, list):
         raise ValueError("Inventory fixture phải là danh sách đơn.")
     transform_started = clock.perf_counter()
-    rows, stats = build_inventory(orders, mapping, settings.areas, ward_catalog)
+    rows, stats = build_inventory(orders, mapping, settings.areas, ward_catalog, export_received_time=export_received_time)
     stats["source_complete"] = source_complete
     stats["fetch"] = fetch_stats
     stats["timings_ms"] = {"fetch":fetch_ms,"transform":round((clock.perf_counter()-transform_started)*1000),"prepare":round((clock.perf_counter()-started)*1000)}

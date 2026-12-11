@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-11T08:41:19.623Z",
+  "before": {
+    "id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+    "status": "QUEUED",
+    "worker_unowned": true,
+    "retry_not_before": "2026-12-11T08:43:07.798Z",
+    "state": "complete",
+    "cloudflare_at": "2026-12-11T08:39:14.650Z",
+    "source_checksum": "e0857a0b54285e45dceb015ae457d502b118a6430a736ac9d588b60ec01aa7e8"
+  },
+  "update": [
+    {
+      "id": "0544d6db-2b61-470a-8f13-3cb232d629e6",
+      "status": "QUEUED",
+      "retry_not_before": "2026-12-11T08:41:18.748Z"
+    }
+  ],
+  "scope": "Only release the existing unowned queued job after full two-destination readback; normal worker must finish it",
+  "business_data_modified": false,
+  "job_created": false
+}

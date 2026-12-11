@@ -1,0 +1,8 @@
+--- a/components/lmhub-inventory/lmhub-inventory-model.ts
++++ b/components/lmhub-inventory/lmhub-inventory-model.ts
+@@
+   received_time: string | null;
++  input_weight_kg?: number | string | null;
+@@
+-export const COLUMNS = "snapshot_id,snapshot_at,shipment_id,received_time,ward,district,area,zone_id,status,order_type,cot_group";
++export const COLUMNS = "snapshot_id,snapshot_at,shipment_id,received_time,ward,district,area,zone_id,status,order_type,cot_group,input_weight_kg::text";

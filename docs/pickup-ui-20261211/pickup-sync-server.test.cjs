@@ -1,0 +1,12 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const ts=require('C:/Users/SPXVN19681/orca/workspaces/sdd-performance-project/fusilier/node_modules/typescript');
+const file='C:/Users/SPXVN19681/AppData/Local/Temp/sdd-pickup-ui-20261211/lib/data-sources/pickup-sync-server.ts';
+const compiled=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+function fixture(source,target,error=null){const result={exports:{}},observed=[];new Function('require','module','exports',compiled)(name=>name==='server-only'?{}:{getCloudflareContext:async()=>({env:{RIDER_REGISTRY:{withSession(mode){observed.push(mode);return {prepare(sql){observed.push(sql);return {bind(job){observed.push(job);return {all:async()=>({success:true,results:target?[target]:[]})};}};}};}}}})},result,result.exports);return {read:()=>result.exports.readPickupSync({rpc:async()=>({data:source,error})},'job'),observed};}
+const source={seq:35,parts:2050,source_rows:14018,state:'pending',source_committed:true,cloudflare_committed:false};
+test('no source receipt retains normal worker queue',async()=>{assert.equal(await fixture(null).read(),undefined);});
+test('progress reads primary and same UUID, not current unrelated head',async()=>{const f=fixture(source,{next_part:1280});assert.equal((await f.read()).stagedParts,1280);assert.equal(f.observed[0],'first-primary');assert.equal(f.observed.at(-1),'job');});
+test('all parts alone is verification, not commit',async()=>{assert.equal((await fixture(source,{next_part:2050}).read()).state,'verifying');});
+test('target receipt without source ACK waits for ACK',async()=>{assert.equal((await fixture(source,{next_part:2050,seq:35,request_id:'job',rows:14018}).read()).state,'awaiting_ack');});
+test('both verified receipts wait for ordinary worker finish',async()=>{assert.equal((await fixture({...source,state:'complete',cloudflare_committed:true},{next_part:2050,seq:35,request_id:'job',rows:14018}).read()).state,'awaiting_finish');});
+test('mismatched or failed receipt cannot appear complete',async()=>{assert.equal((await fixture({...source,state:'complete',cloudflare_committed:true},{seq:36,request_id:'other',rows:14018}).read()).state,'unavailable');assert.equal((await fixture(source,null,{code:'unavailable'}).read()).state,'unavailable');});

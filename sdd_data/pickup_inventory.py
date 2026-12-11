@@ -526,7 +526,7 @@ class PickupStore(WebsiteStore):
         return len(rows)
 
 
-def prepare_pickup_inventory(settings, *, root, stop_event=None, lookback_days=7, orders=None):
+def prepare_pickup_inventory(settings, *, root, stop_event=None, lookback_days=7, orders=None, export_options=None):
     """Full execution pipeline for fetching and preparing pickup inventory."""
     mapping = load_coverage(settings)
     now = datetime.now(TZ)
@@ -538,40 +538,117 @@ def prepare_pickup_inventory(settings, *, root, stop_event=None, lookback_days=7
     timings = {}
     excluded_states = Counter()
     source_count = None
+    export_reader = False
+    if export_options is not None:
+        from .pickup_export_source import select_pickup_inventory_reader
+        export_reader = select_pickup_inventory_reader(export_options, station_id=settings.station_id) == 'export'
     if orders is None:
-        client = PickupInventoryClient(settings, stop_event)
-        client.cache_dir = cache_dir
-        client.order_window_cache = cache_dir / f"pickup-inventory-windows-{settings.station_id}.json"
-        try:
+        if export_reader:
+            from .pickup_export_source import read_pickup_export_inventory
             started = clock.monotonic()
+            # api2/3 run in parallel with export create/poll/download; api4 starts once point_ids are known.
+            client = PickupInventoryClient(settings, stop_event)
+            client.cache_dir = cache_dir
+            point_details = {}
+            routes = {}
+            task_info = {"point_riders": {}, "accepted_pids": set()}
+            point_ids_seen = set()
+            point_detail_lock = threading.Lock()
+            point_detail_futures = {}
             def measured(name, work, *args):
                 step_start = clock.monotonic()
                 try:
                     return work(*args)
                 finally:
                     timings[name + "_ms"] = round((clock.monotonic() - step_start) * 1000)
-            # Independent SPX reads overlap. Thread-local sessions isolate concurrent requests.
-            with ThreadPoolExecutor(max_workers=3) as pool:
-                task_future = pool.submit(measured, "tasks", client.fetch_today_tasks)
-                route_future = pool.submit(measured, "routes", client.routes)
-                order_future = pool.submit(measured, "orders", lambda: client.fetch_all_pickup_orders(lookback_days, snapshot=now))
-                raw_orders = order_future.result()
-                source_count = len(raw_orders)
-                orders = []
-                for order in raw_orders:
-                    state = pickup_order_status(order)
-                    if state in ("Assigned", "Created"):
-                        orders.append(order)
-                    else:
-                        excluded_states["excluded_" + state.lower().replace(" ", "_")] += 1
-                source_complete = bool(getattr(client, "assigned_source_complete", False))
-                point_ids = {str(r.get("pickup_point_id") or "").strip() for r in orders if r.get("pickup_point_id")}
-                point_details = measured("point_details", client.fetch_point_details, point_ids, cache_dir)
-                routes, _ = route_future.result()
-                task_info = task_future.result()
-            log.info("Tồn Pickup: đọc đơn, tuyến và task song song hoàn tất trong %.1fs.", clock.monotonic() - started)
-        finally:
-            client.close()
+            def submit_point_details(ids):
+                needed = []
+                with point_detail_lock:
+                    for pid in ids:
+                        pid = str(pid or '').strip()
+                        if not pid or pid in point_ids_seen:
+                            continue
+                        point_ids_seen.add(pid)
+                        needed.append(pid)
+                for pid in needed:
+                    point_detail_futures[pid] = detail_pool.submit(client.fetch_point_details, {pid}, cache_dir)
+            try:
+                with ThreadPoolExecutor(max_workers=3) as pool, ThreadPoolExecutor(max_workers=max(1, min(8, settings.inventory_workers))) as detail_pool:
+                    task_future = pool.submit(measured, "tasks", client.fetch_today_tasks)
+                    route_future = pool.submit(measured, "routes", client.routes)
+                    def on_leaf_rows(rows):
+                        submit_point_details([r.get('pickup_point_id') for r in rows])
+                    raw_orders, fetch_stats = read_pickup_export_inventory(settings, root=root, options=export_options, stop_event=stop_event, on_leaf_rows=on_leaf_rows)
+                    # ensure any remaining point_ids from full set are scheduled (no-op for seen)
+                    submit_point_details([r.get('pickup_point_id') for r in raw_orders])
+                    task_info = task_future.result()
+                    routes_result = route_future.result()
+                    routes = routes_result[0] if isinstance(routes_result, tuple) else (routes_result or {})
+                    # collect api4 results; fail closed if any required point detail is missing due to error.
+                    for pid, fut in point_detail_futures.items():
+                        try:
+                            res = fut.result()
+                        except Exception:
+                            res = {}
+                        if isinstance(res, dict):
+                            point_details.update(res)
+                    required = {str(r.get('pickup_point_id') or '').strip() for r in raw_orders if r.get('pickup_point_id')}
+                    missing = {pid for pid in required if pid and pid not in point_details}
+                    if missing:
+                        # one bounded retry for missing ids; still fail closed if incomplete
+                        retry = client.fetch_point_details(missing, cache_dir)
+                        if isinstance(retry, dict):
+                            point_details.update(retry)
+                        missing = {pid for pid in required if pid and pid not in point_details}
+                        if missing:
+                            raise RuntimeError(f'Incomplete pickup point details for {len(missing)} point_ids; keep previous snapshot.')
+            finally:
+                client.close()
+            timings['fetch_ms'] = round((clock.monotonic() - started) * 1000)
+            source_count = len(raw_orders)
+            orders = []
+            for order in raw_orders:
+                state = pickup_order_status(order)
+                if state in ("Assigned", "Created"):
+                    orders.append(order)
+                else:
+                    excluded_states["excluded_" + state.lower().replace(" ", "_")] += 1
+            source_complete = fetch_stats.get('source_complete') is True
+            timings.update({k: v for k, v in fetch_stats.items() if isinstance(v, (int, float, str, bool))})
+        else:
+            client = PickupInventoryClient(settings, stop_event)
+            client.cache_dir = cache_dir
+            client.order_window_cache = cache_dir / f"pickup-inventory-windows-{settings.station_id}.json"
+            try:
+                started = clock.monotonic()
+                def measured(name, work, *args):
+                    step_start = clock.monotonic()
+                    try:
+                        return work(*args)
+                    finally:
+                        timings[name + "_ms"] = round((clock.monotonic() - step_start) * 1000)
+                # Independent SPX reads overlap. Thread-local sessions isolate concurrent requests.
+                with ThreadPoolExecutor(max_workers=3) as pool:
+                    task_future = pool.submit(measured, "tasks", client.fetch_today_tasks)
+                    route_future = pool.submit(measured, "routes", client.routes)
+                    order_future = pool.submit(measured, "orders", lambda: client.fetch_all_pickup_orders(lookback_days, snapshot=now))
+                    raw_orders = order_future.result()
+                    source_count = len(raw_orders)
+                    orders = []
+                    for order in raw_orders:
+                        state = pickup_order_status(order)
+                        if state in ("Assigned", "Created"):
+                            orders.append(order)
+                        else:
+                            excluded_states["excluded_" + state.lower().replace(" ", "_")] += 1
+                    source_complete = bool(getattr(client, "assigned_source_complete", False))
+                    point_ids = {str(r.get("pickup_point_id") or "").strip() for r in orders if r.get("pickup_point_id")}
+                    point_details = measured("point_details", client.fetch_point_details, point_ids, cache_dir)
+                    routes, _ = route_future.result()
+                    task_info = task_future.result()
+                log.info("Pickup inventory read complete in %.1fs.", clock.monotonic() - started)
+            finally:
+                client.close()
     else:
         point_details = {}
         routes = {}
@@ -587,11 +664,14 @@ def prepare_pickup_inventory(settings, *, root, stop_event=None, lookback_days=7
     stats["transform_ms"] = round((clock.monotonic() - transform_started) * 1000)
     stats["source_complete"] = source_complete
     stats.update(timings)
-    if source_count is not None:
+    if source_count is not None and not export_reader:
         request_count = getattr(client, "request_count", 0)
         stats["spx_requests"] = request_count if isinstance(request_count, int) else 0
         request_counts = getattr(client, "request_counts", {})
         stats["spx_requests_by_endpoint"] = dict(request_counts) if isinstance(request_counts, dict) else {}
+    elif export_reader:
+        stats["spx_requests"] = 0
+        stats["spx_requests_by_endpoint"] = {}
     stats.update(excluded_states)
     if source_count is not None:
         stats["input"] = source_count

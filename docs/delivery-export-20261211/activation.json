@@ -1,0 +1,15 @@
+{
+  "checked_at": 1796972814.7266517,
+  "schedule_changed": false,
+  "daemon_restarted": false,
+  "source": "delivery_inventory",
+  "reader": "pure_export_received_time",
+  "station_id": 4232,
+  "weight_reader_cast_preflight": true,
+  "activation_file": "C:\\code\\sdd-web-data\\data\\delivery-received-export.json",
+  "active": true,
+  "run_response": {
+    "jobId": "18678e95-28ee-4e52-9006-673a66d36033",
+    "message": "Đã xếp lịch chạy trên máy chủ"
+  }
+}

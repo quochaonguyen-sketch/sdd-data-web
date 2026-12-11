@@ -1,0 +1,22 @@
+[
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "B957CB1E90C242290AE8DECBAA8B9E7646597F41329F91D701F106BB0BB34F7F",
+        "Path":  "C:\\code\\sdd-web-data\\sdd_data\\pickup_dual.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "D64B47F8998DA6BA7EFECA4F3405996D747CA61051C10441A71B1E3F0F83719A",
+        "Path":  "C:\\code\\sdd-web-data\\tests\\test_pickup_dual.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "CC6B55B815C5BE6AF042683A3FB4AE86C30AE0BADDBAC77D1E7A299D35B8F563",
+        "Path":  "C:\\code\\sdd-web-data\\sdd_data\\source_job.py"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "39577C828C0C516F15B297AC8FEB760C950BE04C7972C183EC6B601AEC8C6241",
+        "Path":  "C:\\code\\sdd-web-data\\sdd_data\\source_control.py"
+    }
+]

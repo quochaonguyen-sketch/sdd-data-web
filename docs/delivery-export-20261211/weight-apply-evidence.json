@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-11T06:39:25.113Z",
+  "target": "pfqqxaflhefprilkotlu.supabase.co",
+  "production_rows_written": 0,
+  "synthetic_external_http": 0,
+  "sql_applied": true,
+  "isolated_roundtrip": {
+    "rows": 2,
+    "null_create_time": 2,
+    "exact_decimal_kg": true,
+    "legacy_four_fields": true,
+    "new_five_fields": true,
+    "negative_rejected": true,
+    "reader_json_string": true
+  },
+  "migration_sha256": "0fca9a1d5aa7250624471e97ae40230b7ceace01ba77ded3b0a8f0ed02052318",
+  "acl_unchanged": true,
+  "column": [
+    {
+      "column_name": "input_weight_kg",
+      "data_type": "numeric",
+      "is_nullable": "YES"
+    }
+  ],
+  "production_null_weights": {
+    "rows": 258,
+    "nonnull_weight": 0
+  },
+  "catalog": [
+    {
+      "signature": "publish_sdd_delivery_compact(uuid,text,text,timestamp with time zone,jsonb,jsonb,text[],boolean)",
+      "sha256": "6ab9b7733887526e7cc8c1fb79fd823aa7617f62725ee0c9b85d2e8ce48ea447"
+    },
+    {
+      "signature": "publish_sdd_delivery_inventory(uuid,text,text,timestamp with time zone,jsonb,text[],boolean)",
+      "sha256": "6f17844b3eeee5b7623afb31062aa522b8a56db492d62178e025157f470267bc"
+    },
+    {
+      "signature": "publish_sdd_delivery_inventory(uuid,text,text,timestamp with time zone,jsonb,text[])",
+      "sha256": "2732b6c9f12a27f3fae9f4263da2c48f8c84342f8ee2f549dbc92d053dcaa01c"
+    },
+    {
+      "signature": "read_delivery_backlog_live(text)",
+      "sha256": "bfc8610bb01648684cefa381c805e4d2cfd36d2477201d299b4fe55c08dc2a97"
+    }
+  ]
+}

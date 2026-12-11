@@ -1,0 +1,98 @@
+[
+  {
+    "job_id": "9c74deca-5448-400e-ab62-c78c276c7e90",
+    "task_journal": [
+      [
+        26139745,
+        "submitted"
+      ]
+    ],
+    "rate_rejections": 0,
+    "files": [
+      {
+        "receipt": {
+          "task_id": 26139745,
+          "station_id": "4232",
+          "window": [
+            1795769169,
+            1796978768
+          ],
+          "condition_sha256": "64f448e987e16f51025a968a7d8488ce0230091973c5a58c337da68b683ae16b",
+          "export_status": 2,
+          "file_record_limit": 0,
+          "rows": 11701,
+          "unique": 11701,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 11701
+            }
+          ],
+          "bytes": 4595289,
+          "sha256": "24226bb6e986203a4f56b41d52e434578b8831ce2e988494b6a7d728d35e7127",
+          "has_create_time_column": false,
+          "export_created_at": 1796978768,
+          "export_updated_at": 1796978899,
+          "completeness_proven": false,
+          "publication_performed": false
+        },
+        "valid_received_station_status_weight_rows": 11701,
+        "unique_ids": 11701,
+        "null_create_time": 11701,
+        "csv_terminal_newline": true,
+        "checksum_matches": true,
+        "would_publish": false,
+        "completeness_proven": false
+      }
+    ]
+  },
+  {
+    "job_id": "f27f3945-f46c-4fcf-abc2-1b0974ccb8ec",
+    "task_journal": [
+      [
+        26139881,
+        "submitted"
+      ]
+    ],
+    "rate_rejections": 0,
+    "files": [
+      {
+        "receipt": {
+          "task_id": 26139881,
+          "station_id": "4232",
+          "window": [
+            1795769407,
+            1796979006
+          ],
+          "condition_sha256": "5858ef441e806d2f683d330c521f8bdbea8688d39798a63bad1a26bfde422b01",
+          "export_status": 2,
+          "file_record_limit": 0,
+          "rows": 13291,
+          "unique": 13291,
+          "parts": [
+            {
+              "part_index": 1,
+              "format": "csv",
+              "records": 13291
+            }
+          ],
+          "bytes": 5210609,
+          "sha256": "5343ab7b1f2e56fd7f9b4bb93e74d7ecf1ca81fb53f4363d4f353544ce414fe3",
+          "has_create_time_column": false,
+          "export_created_at": 1796979007,
+          "export_updated_at": 1796979153,
+          "completeness_proven": false,
+          "publication_performed": false
+        },
+        "valid_received_station_status_weight_rows": 13291,
+        "unique_ids": 13291,
+        "null_create_time": 13291,
+        "csv_terminal_newline": true,
+        "checksum_matches": true,
+        "would_publish": false,
+        "completeness_proven": false
+      }
+    ]
+  }
+]

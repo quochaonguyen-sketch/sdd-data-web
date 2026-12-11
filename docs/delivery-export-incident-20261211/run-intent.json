@@ -1,0 +1,8 @@
+{
+  "state": "acknowledged_reconciled_after_local_encoding_error",
+  "response": {
+    "jobId": "1e91d0f0-36f9-4425-9629-c3012c8f57a3"
+  },
+  "requested_at": "2026-12-11T08:20:46.979849+00:00",
+  "recovery": "Exactly one new source job confirmed by DB read; no second enqueue RPC performed"
+}

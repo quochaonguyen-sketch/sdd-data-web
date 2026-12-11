@@ -68,27 +68,37 @@ def execute(settings, source, day, boundary, *, root=ROOT):
                 raise SourceBusy('Nguồn tồn đang được worker khác chạy; đợi hoàn tất rồi chạy lại.')
             if source == 'pickup_inventory':
                 from .pickup_inventory import prepare_pickup_inventory
-                rows, stats = prepare_pickup_inventory(settings, root=root)
-                if not rows and not stats.get('source_complete'):
-                    raise RuntimeError('Incomplete empty pickup snapshot')
-                boundary.begin()
-                stamp = datetime.now(TZ)
-                boundary.control.rpc('publish_central_pickup', p_job=boundary.job, p_worker=boundary.worker,
-                    p_snapshot=boundary.job, p_at=stamp.isoformat(), p_rows=rows, p_areas=list(settings.areas),
-                    p_complete=bool(stats.get('source_complete')))
+                if (Path(root) / 'data' / 'pickup-dual.enabled').exists():
+                    from .pickup_dual import PickupJournal, publish_pickup
+                    journal = PickupJournal(root)
+                    stack.callback(journal.close)
+                    publish_pickup(boundary, journal, settings.areas, lambda: prepare_pickup_inventory(settings, root=root))
+                else:
+                    rows, stats = prepare_pickup_inventory(settings, root=root)
+                    if not rows and not stats.get('source_complete'):
+                        raise RuntimeError('Incomplete empty pickup snapshot')
+                    boundary.begin()
+                    stamp = datetime.now(TZ)
+                    boundary.control.rpc('publish_central_pickup', p_job=boundary.job, p_worker=boundary.worker,
+                        p_snapshot=boundary.job, p_at=stamp.isoformat(), p_rows=rows, p_areas=list(settings.areas),
+                        p_complete=bool(stats.get('source_complete')))
             else:
                 from .delivery_inventory import prepare_inventory, InventoryStore
-                rows, stats = prepare_inventory(settings, root=root)
+                rows, stats = prepare_inventory(settings, root=root, publication_job_id=boundary.job)
                 complete_empty = not rows and stats.get('source_complete') is True and not stats.get('unmapped')
                 if not rows and not complete_empty:
                     raise RuntimeError('Incomplete empty delivery snapshot')
+                publish_started = time.monotonic()
                 boundary.begin()
+                logging.info('Delivery publication lease boundary: %.6fs', time.monotonic() - publish_started)
                 store = InventoryStore(settings)
                 try:
+                    rpc_started = time.monotonic()
                     store.rpc('publish_sdd_delivery_inventory', {'p_job_id': legacy['id'],
                         'p_worker_id': legacy['worker_id'], 'p_snapshot_id': boundary.job,
                         'p_snapshot_at': datetime.now(TZ).isoformat(), 'p_rows': rows, 'p_areas': list(settings.areas),
                         **({'p_complete': True} if complete_empty else {})})
+                    logging.info('Delivery publish/DB RPC: %.6fs; prepare: %s; rows: %s', time.monotonic() - rpc_started, stats.get('prepare_seconds'), len(rows))
                 finally:
                     store.close()
         elif source == 'onhold_daily':
@@ -131,19 +141,31 @@ def execute(settings, source, day, boundary, *, root=ROOT):
         elif source == 'return_inventory':
             from .return_inventory import prepare_returns
             stack.enter_context(RunLock(Path(root) / 'data' / 'return-inventory-worker.lock'))
-            rows, stats = prepare_returns(settings, root=root)
-            if not stats.get('source_complete'):
-                raise RuntimeError('Incomplete return snapshot')
-            boundary.begin()
-            boundary.control.rpc('publish_central_returns', p_job=boundary.job, p_worker=boundary.worker,
-                p_rows=rows, p_complete=True, p_station=int(settings.station_id))
+            if (Path(root) / 'data' / 'return-dual.enabled').exists():
+                from .return_dual import ReturnJournal, publish_return
+                journal = ReturnJournal(root)
+                stack.callback(journal.close)
+                publish_return(boundary, journal, int(settings.station_id), lambda: prepare_returns(settings, root=root))
+            else:
+                rows, stats = prepare_returns(settings, root=root)
+                if not stats.get('source_complete'):
+                    raise RuntimeError('Incomplete return snapshot')
+                boundary.begin()
+                boundary.control.rpc('publish_central_returns', p_job=boundary.job, p_worker=boundary.worker,
+                    p_rows=rows, p_complete=True, p_station=int(settings.station_id))
         elif source == 'delivery_realtime':
             from .delivery_realtime import prepare_delivery_realtime
+            from .delivery_dual import DeliveryJournal, publish_delivery
             stack.enter_context(RunLock(Path(root) / 'data' / 'delivery-realtime-worker.lock'))
-            rows, stamp = prepare_delivery_realtime(settings)
-            boundary.begin()
-            boundary.control.rpc('publish_central_delivery_realtime', p_job=boundary.job,
-                p_worker=boundary.worker, p_rows=rows, p_at=stamp.isoformat())
+            if (Path(root) / 'data' / 'delivery-dual.enabled').exists():
+                journal = DeliveryJournal(root)
+                stack.callback(journal.close)
+                publish_delivery(boundary, journal, lambda: prepare_delivery_realtime(settings))
+            else:
+                rows, stamp = prepare_delivery_realtime(settings)
+                boundary.begin()
+                boundary.control.rpc('publish_central_delivery_realtime', p_job=boundary.job,
+                    p_worker=boundary.worker, p_rows=rows, p_at=stamp.isoformat())
         elif source == 'pickup_realtime':
             from .pickup_realtime import RealtimeStore, sync_once
             original = RealtimeStore.request
@@ -227,7 +249,8 @@ def main():
             logging.info('Cancelled before publication')
             status, code = 'CANCELLED', 2
     except Exception as error:
-        reason = retry_reason(error, publishing=boundary.publishing)
+        from .delivery_dual import DualPending
+        reason = 'dual_pending' if args.source in ('delivery_realtime', 'return_inventory', 'pickup_inventory') and isinstance(error, DualPending) else retry_reason(error, publishing=boundary.publishing)
         if reason:
             status, code = 'RETRY', ROLLED_BACK_EXIT if reason == 'rolled_back' else RETRY_EXIT
         logging.exception('Source failed')
